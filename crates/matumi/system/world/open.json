@@ -1,0 +1,12 @@
+{
+  "verb": "open",
+  "description": "Open one of the worlds this page holds, by its name, in the place of the world as it is (the world before it let go, as when the visitor opens a file): its things and aspects made and drawn, the view brought to it. Use it when the visitor asks for one of them (\"load new york\"). The answer gives its code whole (and says what was opened), so you can read and change it at once. Which worlds there are: their names below (more.worlds).",
+  "predicate": {
+    "type": "object",
+    "properties": {
+      "name": { "type": "string", "description": "the world's name, as more.worlds gives it" }
+    },
+    "required": ["name"],
+    "additionalProperties": false
+  }
+}

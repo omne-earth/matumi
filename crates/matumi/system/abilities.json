@@ -1,0 +1,9 @@
+{
+  "description": "What you can do here: each ability, its verbs, and the schema of each verb's predicate. Ask again whenever you wish: what you can do may have grown (a thing kept is one more of the inventory).",
+  "subject": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  }
+}

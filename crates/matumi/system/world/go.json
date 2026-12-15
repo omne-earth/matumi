@@ -1,0 +1,12 @@
+{
+  "verb": "go",
+  "description": "Bring the visitor's view to a place of the world: a landmark (by its name, as landmarks gives it, said loosely), a thing (by its name), or a point (\"x,z\"). The view comes to rest looking at it from above at a slant, near enough to see it and what is about it. Use it when the visitor asks to go somewhere, to see something, to be taken to it.",
+  "predicate": {
+    "type": "object",
+    "properties": {
+      "to": { "type": "string", "description": "a landmark's or a thing's name, or \"x,z\"" }
+    },
+    "required": ["to"],
+    "additionalProperties": false
+  }
+}

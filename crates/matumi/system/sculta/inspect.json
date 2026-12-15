@@ -1,0 +1,17 @@
+{
+  "verb": "inspect",
+  "description": "Look into a made thing of the world (core sculta): its parts' sizes and triangles, whether each is closed, its core's warnings and its lint of the craft, and its picture from four sides (front, right, top, iso), shown to you next.",
+  "predicate": {
+    "type": "object",
+    "properties": {
+      "thing": {
+        "type": "string",
+        "description": "The thing's name in the world"
+      }
+    },
+    "required": [
+      "thing"
+    ],
+    "additionalProperties": false
+  }
+}

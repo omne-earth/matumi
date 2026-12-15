@@ -1,0 +1,23 @@
+{
+  "verb": "mood",
+  "description": "Take a look on your face and keep it till you take another: neutral, smile, thinking, surprised, sad.",
+  "predicate": {
+    "type": "object",
+    "properties": {
+      "mood": {
+        "type": "string",
+        "enum": [
+          "neutral",
+          "smile",
+          "thinking",
+          "surprised",
+          "sad"
+        ]
+      }
+    },
+    "required": [
+      "mood"
+    ],
+    "additionalProperties": false
+  }
+}

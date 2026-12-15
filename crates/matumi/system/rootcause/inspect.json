@@ -1,0 +1,32 @@
+{
+  "verb": "inspect",
+  "description": "Look into what the core made for the world: an aspect (land, water, cliffs, roads, snow, growth, sky) or a thing of its core, by a detail the core gives — summary (any), terrain (a land: its relief, slopes, erosion), water, road, geology (rocks, cliffs), ecology (growth: what was planted where), atmosphere (a sky, a biome's land: sun, air, clouds), biomech and lods (a tree).",
+  "predicate": {
+    "type": "object",
+    "properties": {
+      "of": {
+        "type": "string",
+        "description": "An aspect's word (land, water, cliffs, roads, snow, growth, sky) or a thing's name in the world"
+      },
+      "detail": {
+        "type": "string",
+        "enum": [
+          "summary",
+          "terrain",
+          "water",
+          "road",
+          "geology",
+          "ecology",
+          "atmosphere",
+          "biomech",
+          "lods"
+        ]
+      }
+    },
+    "required": [
+      "of",
+      "detail"
+    ],
+    "additionalProperties": false
+  }
+}

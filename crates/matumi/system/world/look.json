@@ -1,0 +1,10 @@
+{
+  "verb": "look",
+  "description": "What stands in the world now, as facts: each thing (where it stands, its size in metres), each aspect, you (where you stand, where you face), and where the visitor's view is and what it looks at.",
+  "predicate": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  }
+}

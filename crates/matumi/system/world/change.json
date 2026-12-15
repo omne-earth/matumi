@@ -1,0 +1,35 @@
+{
+  "verb": "change",
+  "description": "Change the world by editing its code (the HCL file: in your memory, as it came to you with the world, and the blocks a change gave back to you). Each edit replaces one exact piece of the current file (old: copied exactly, found once) with new text; old empty appends new at the end — to add a thing you need nothing of the file. All edits apply together, or none. Each thing and aspect added or changed is made by its core first: the answer is the plan (+ added, ~ changed, - taken away), what was made (its size, its parts, what its core says of it) and the code after it — the whole file while the world is small, else each block added or changed as it now reads — or the error, with nothing changed.",
+  "predicate": {
+    "type": "object",
+    "properties": {
+      "edits": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "old": {
+              "type": "string",
+              "description": "An exact piece of the current file, found once; empty to append"
+            },
+            "new": {
+              "type": "string",
+              "description": "What replaces it"
+            }
+          },
+          "required": [
+            "old",
+            "new"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "edits"
+    ],
+    "additionalProperties": false
+  }
+}

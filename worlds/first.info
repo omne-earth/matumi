@@ -1,0 +1,84 @@
+{
+ "world": "first",
+ "file": "first.hcl",
+ "about": "A homestead on the level green of a gentle land: a house, a bench and a lamp before its door, birches, a pine and a beech about it, ferns and rocks at their feet, a stream below, under a clear day's sky.",
+ "made_by": "by hand",
+ "projection": {
+  "kind": "none: no place on the Earth",
+  "axes": "x east, -z north, y up; metres",
+  "origin": "the world's middle"
+ },
+ "holds": {
+  "things": 12,
+  "aspects": [
+   "sky",
+   "land",
+   "water"
+  ]
+ },
+ "landmarks": [
+  {
+   "name": "the house",
+   "kind": "thing:house",
+   "at": [
+    87,
+    -135
+   ],
+   "thing": "home"
+  },
+  {
+   "name": "the bench",
+   "kind": "thing:bench",
+   "at": [
+    92,
+    -130.5
+   ],
+   "thing": "bench"
+  },
+  {
+   "name": "the lamp",
+   "kind": "thing:lamp",
+   "at": [
+    88.5,
+    -131.5
+   ],
+   "thing": "lamp"
+  },
+  {
+   "name": "the birch",
+   "kind": "thing:tree",
+   "at": [
+    97,
+    -138
+   ],
+   "thing": "birch"
+  },
+  {
+   "name": "the pine",
+   "kind": "thing:tree",
+   "at": [
+    77,
+    -142
+   ],
+   "thing": "pine"
+  },
+  {
+   "name": "the beech",
+   "kind": "thing:tree",
+   "at": [
+    79,
+    -126
+   ],
+   "thing": "beech"
+  },
+  {
+   "name": "the boulder",
+   "kind": "thing:rock",
+   "at": [
+    98.5,
+    -128
+   ],
+   "thing": "boulder"
+  }
+ ]
+}

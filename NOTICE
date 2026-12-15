@@ -1,0 +1,18 @@
+matumi — an open world agent in a web page.
+Copyright (C) 2026 the matumi authors.
+
+matumi's own code (crates/, www/, scripts/) is free software under the GNU General Public License, version 3 or
+(at your option) any later version: see LICENSE. The cities in worlds/ are under the ODbL 1.0: see worlds/LICENSE.
+
+The page loads these too, fetched into artifacts/ (make fetch) from https://huggingface.co/omne-earth/matumi —
+each under its own licence:
+
+  threers (the renderer)                        MIT and Apache-2.0   https://github.com/eugenehp/threers
+  sculta (solid modelling)                      GPL-3.0-or-later     https://github.com/wrong-nebula/sculta
+  rootcause (terrain and nature)                MIT                  https://github.com/wrong-nebula/rootcause
+  the voice: Kokoro's weights                   Apache-2.0           https://huggingface.co/hexgrad/Kokoro-82M
+  the voice: its phonemizer, espeak-ng          GPL-3.0              https://github.com/espeak-ng/espeak-ng
+  the ear: Parakeet Realtime EOU 120M weights   NVIDIA's licence for it, on its model card
+  the avatars: Microsoft Rocketbox              MIT                  https://github.com/microsoft/Microsoft-Rocketbox
+
+The corpus compiled into the core (crates/matumi/corpus/cards.json) is made of sculta's and rootcause's own guides.

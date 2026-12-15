@@ -1,0 +1,28 @@
+{
+  "verb": "keep",
+  "description": "Keep a thing of the world that you wrote yourself (a thing with a pipe of its own) as a worldlet of the inventory, by a name: from then on any thing may name it (worldlet = \"<name>\") — placed again and again without its pipe written again. Keep what came out well.",
+  "predicate": {
+    "type": "object",
+    "properties": {
+      "thing": {
+        "type": "string",
+        "description": "The thing's name in the world: one with a pipe of its own"
+      },
+      "as": {
+        "type": "string",
+        "description": "The worldlet's name: lower-case letters, digits and hyphens, a letter first"
+      },
+      "about": {
+        "type": "string",
+        "maxLength": 240,
+        "description": "What it is, in a line"
+      }
+    },
+    "required": [
+      "thing",
+      "as",
+      "about"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "verb": "landmarks",
+  "description": "The open world's landmarks, from what is known of it (its .info): each one's name, what kind it is (a sight, a museum, the historic, a place of worship, a station, a park, a named building, a thing of a world made by hand), where it stands in the world ([x, z], metres: x east, -z north) and, for a world made from a map, on the Earth (lat, lon); a drawn building's or thing's name where it is one. Use it when the visitor asks what is in the world, what there is to see, or where something is. near: those nearest to a landmark, a thing or a place first; kind: those of a kind alone; limit: how many (40 unless said).",
+  "predicate": {
+    "type": "object",
+    "properties": {
+      "near": { "type": "string", "description": "a landmark's or a thing's name, or \"x,z\": those nearest it first" },
+      "kind": { "type": "string", "description": "a kind, or the start of one (\"tourism\", \"amenity:place_of_worship\", \"thing\")" },
+      "limit": { "type": "integer", "minimum": 1, "maximum": 400 }
+    },
+    "required": [],
+    "additionalProperties": false
+  }
+}

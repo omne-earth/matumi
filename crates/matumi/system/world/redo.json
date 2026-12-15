@@ -1,0 +1,10 @@
+{
+  "verb": "redo",
+  "description": "Make again the change that undo last took back: the world's code as it was after it, drawn again. The answer is the plan of going forward and the code after it (the whole file while the world is small, else what changed). (A new change after an undo ends what could be made again.)",
+  "predicate": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  }
+}

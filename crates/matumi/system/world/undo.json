@@ -1,0 +1,10 @@
+{
+  "verb": "undo",
+  "description": "Take back the last change applied to the world: its code as it was before, drawn again. The answer is the plan of going back and the code after it (the whole file while the world is small, else what changed). Again, for the change before it; redo makes a change taken back again: you can go back and forth over what you have done.",
+  "predicate": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  }
+}

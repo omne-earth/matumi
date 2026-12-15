@@ -1,0 +1,16 @@
+{
+  "verb": "gesture",
+  "description": "Make a gesture, once: one of your gestures by its name (they are listed with what you were given first); then you stand at rest again.",
+  "predicate": {
+    "type": "object",
+    "properties": {
+      "gesture": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "gesture"
+    ],
+    "additionalProperties": false
+  }
+}

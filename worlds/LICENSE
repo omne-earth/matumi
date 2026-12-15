@@ -1,0 +1,7 @@
+The cities in this folder (kyoto, new-york, paris: their .hcl and .info files) are made from OpenStreetMap data,
+© OpenStreetMap contributors, and are made available under the Open Database License (ODbL) 1.0:
+https://opendatacommons.org/licenses/odbl/1-0/ — see https://www.openstreetmap.org/copyright.
+
+Each city's .hcl says the extract it was cut from (Geofabrik's, its SHA-256 pinned in its .osm.sha256) and the box.
+
+The other worlds here (empty, first, valley) are matumi's own, under the repository's licence (GPL-3.0-or-later).

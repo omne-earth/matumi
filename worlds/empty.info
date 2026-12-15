@@ -1,0 +1,15 @@
+{
+ "world": "empty",
+ "file": "empty.hcl",
+ "about": "An empty world: nothing made yet — the grid alone, no sky. What it becomes is made in the page, by her and the visitor together.",
+ "made_by": "by hand",
+ "projection": {
+  "kind": "none: no place on the Earth",
+  "axes": "x east, -z north, y up; metres",
+  "origin": "the world's middle"
+ },
+ "holds": {
+  "things": 0
+ },
+ "landmarks": []
+}

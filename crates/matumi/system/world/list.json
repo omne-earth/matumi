@@ -1,0 +1,10 @@
+{
+  "verb": "list",
+  "description": "The worlds this page holds, which open can open: each one's name, what it is, and how large its code is. Use it when the visitor asks what worlds there are, or before opening one.",
+  "predicate": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  }
+}

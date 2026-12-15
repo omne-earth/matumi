@@ -1,0 +1,24 @@
+{
+  "description": "Do a verb of an ability, as abilities() gives them: {ability, verb, predicate}. A call that does not fit fails, its error the verb's own JSON: correct it and call again. Several calls in one message are done in their order.",
+  "subject": {
+    "type": "object",
+    "properties": {
+      "ability": {
+        "type": "string"
+      },
+      "verb": {
+        "type": "string"
+      },
+      "predicate": {
+        "type": "object",
+        "default": {}
+      }
+    },
+    "required": [
+      "ability",
+      "verb",
+      "predicate"
+    ],
+    "additionalProperties": false
+  }
+}

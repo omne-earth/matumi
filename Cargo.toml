@@ -1,0 +1,16 @@
+[workspace]
+resolver = "3"
+members = ["crates/matumi"]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+rust-version = "1.100"
+license = "GPL-3.0-or-later"
+
+# the cores for the page: small, whole-program optimised, no unwinding
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"

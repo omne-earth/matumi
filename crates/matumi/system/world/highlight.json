@@ -1,0 +1,13 @@
+{
+  "verb": "highlight",
+  "description": "Mark a place of the world for the visitor to see, without moving their view: a landmark (by its name, as landmarks gives it, said loosely), a thing (by its name), or a point (\"x,z\"). It glows (a drawn building or thing lit warm; a point, an orb of light where it stands), its name above. One place marked at a time: a new mark takes the old one's place; clear takes it away. (go marks where it brings the view, of itself.) Use it to show the visitor where something is, to point at what you speak of.",
+  "predicate": {
+    "type": "object",
+    "properties": {
+      "to": { "type": "string", "description": "a landmark's or a thing's name, or \"x,z\"" },
+      "clear": { "type": "boolean", "description": "true: the mark taken away" }
+    },
+    "required": [],
+    "additionalProperties": false
+  }
+}

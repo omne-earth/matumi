@@ -1,0 +1,4537 @@
+{
+ "world": "paris",
+ "file": "paris.hcl",
+ "made_by": "make world-city (scripts/world/city.mjs)",
+ "map": {
+  "source": "OpenStreetMap",
+  "credit": "© OpenStreetMap contributors",
+  "licence": "ODbL 1.0 — https://www.openstreetmap.org/copyright",
+  "extract": "Geofabrik: europe/france/ile-de-france",
+  "sha256": "fcb3ebd306e5ecbd3422f4ac441272ad34db18b2cc7d07545f12ba722cc80826"
+ },
+ "slice": {
+  "south": 48.85,
+  "west": 2.288,
+  "north": 48.865,
+  "east": 2.39,
+  "centre": {
+   "lat": 48.8575,
+   "lon": 2.339
+  },
+  "metres": {
+   "east_west": 7471,
+   "north_south": 1659
+  }
+ },
+ "projection": {
+  "kind": "equirectangular about the slice's centre",
+  "origin": "the slice's centre",
+  "axes": "x east, -z north, y up; metres",
+  "metres_per_degree": {
+   "lat": 110574,
+   "lon": 73241.216
+  },
+  "to_lat_lon": "lat = centre.lat - z / metres_per_degree.lat; lon = centre.lon + x / metres_per_degree.lon"
+ },
+ "holds": {
+  "buildings": 15164,
+  "parks": 111,
+  "water": 77,
+  "skipped": 448,
+  "things": 15352,
+  "unmeasured_building_height": 18,
+  "code_bytes": 4731045
+ },
+ "landmarks": [
+  {
+   "name": "Bateaux-Mouches",
+   "kind": "tourism:attraction",
+   "at": [
+    -2438.4,
+    -716
+   ],
+   "lat": 48.863976,
+   "lon": 2.305707,
+   "known": true
+  },
+  {
+   "name": "Brasserie Bofinger",
+   "kind": "tourism:attraction",
+   "at": [
+    2127.2,
+    397
+   ],
+   "lat": 48.85391,
+   "lon": 2.368043,
+   "known": true
+  },
+  {
+   "name": "Cathedral of Notre Dame",
+   "local": "Cathédrale Notre-Dame de Paris",
+   "kind": "tourism:attraction",
+   "at": [
+    800.4,
+    511
+   ],
+   "lat": 48.852878,
+   "lon": 2.349929,
+   "known": true
+  },
+  {
+   "name": "Champ-de-Mars",
+   "kind": "tourism:attraction",
+   "at": [
+    -2935,
+    217.4
+   ],
+   "lat": 48.855534,
+   "lon": 2.298927,
+   "known": true
+  },
+  {
+   "name": "Cour de l'Etoile d'Or",
+   "kind": "tourism:attraction",
+   "at": [
+    2631.9,
+    585.4
+   ],
+   "lat": 48.852205,
+   "lon": 2.374935,
+   "known": true
+  },
+  {
+   "name": "Dome of Les Invalids",
+   "local": "Église du Dôme",
+   "kind": "tourism:attraction",
+   "at": [
+    -1937.9,
+    269.7
+   ],
+   "lat": 48.855061,
+   "lon": 2.31254,
+   "known": true
+  },
+  {
+   "name": "Eiffel Tower",
+   "local": "Tour Eiffel",
+   "kind": "tourism:attraction",
+   "at": [
+    -3258.4,
+    -84.4
+   ],
+   "lat": 48.858264,
+   "lon": 2.294512,
+   "known": true
+  },
+  {
+   "name": "Gnomon astronomique",
+   "kind": "tourism:attraction",
+   "at": [
+    -296,
+    689.9
+   ],
+   "lat": 48.851261,
+   "lon": 2.334958,
+   "known": true
+  },
+  {
+   "name": "Hôtel de Lauzun",
+   "kind": "tourism:attraction",
+   "at": [
+    1458.5,
+    658.4
+   ],
+   "lat": 48.851546,
+   "lon": 2.358914,
+   "known": true
+  },
+  {
+   "name": "Hôtel de Ville",
+   "local": "Hôtel de ville",
+   "kind": "tourism:attraction",
+   "at": [
+    984.2,
+    131.5
+   ],
+   "lat": 48.856311,
+   "lon": 2.352438,
+   "thing": "building-a568179",
+   "known": true
+  },
+  {
+   "name": "Hôtel des Invalides",
+   "kind": "tourism:attraction",
+   "at": [
+    -1937.7,
+    142.8
+   ],
+   "lat": 48.856208,
+   "lon": 2.312543,
+   "thing": "building-a2927077",
+   "known": true
+  },
+  {
+   "name": "Jardin Catherine Labouré",
+   "kind": "tourism:attraction",
+   "at": [
+    -1348.6,
+    700.4
+   ],
+   "lat": 48.851165,
+   "lon": 2.320587,
+   "known": true
+  },
+  {
+   "name": "La Samaritaine",
+   "kind": "tourism:attraction",
+   "at": [
+    246.4,
+    -184
+   ],
+   "lat": 48.859164,
+   "lon": 2.342364,
+   "thing": "building-a6151265",
+   "known": true
+  },
+  {
+   "name": "Le Petit Bouillon Pharamond",
+   "kind": "tourism:attraction",
+   "at": [
+    696.6,
+    -608.8
+   ],
+   "lat": 48.863006,
+   "lon": 2.348511,
+   "known": true
+  },
+  {
+   "name": "Louvre Palace",
+   "local": "Palais du Louvre",
+   "kind": "tourism:attraction",
+   "at": [
+    -277.4,
+    -407
+   ],
+   "lat": 48.861181,
+   "lon": 2.335212,
+   "thing": "building-a6524595",
+   "known": true
+  },
+  {
+   "name": "Louvre Pyramid",
+   "local": "Pyramide du Louvre",
+   "kind": "tourism:attraction",
+   "at": [
+    -236.9,
+    -393.7
+   ],
+   "lat": 48.86106,
+   "lon": 2.335765,
+   "known": true
+  },
+  {
+   "name": "Maison à l'enseigne du Faucheur",
+   "kind": "tourism:attraction",
+   "at": [
+    1306.5,
+    181.3
+   ],
+   "lat": 48.85586,
+   "lon": 2.356838,
+   "known": true
+  },
+  {
+   "name": "Maison à l'enseigne du Mouton",
+   "kind": "tourism:attraction",
+   "at": [
+    1310.7,
+    182.5
+   ],
+   "lat": 48.855849,
+   "lon": 2.356896,
+   "known": true
+  },
+  {
+   "name": "Maison de Nicolas Flamel",
+   "kind": "tourism:attraction",
+   "at": [
+    1035,
+    -667.4
+   ],
+   "lat": 48.863536,
+   "lon": 2.353131,
+   "thing": "building-a1101763",
+   "known": true
+  },
+  {
+   "name": "Memorial to the Martyrs of the Deportation",
+   "local": "Mémorial des Martyrs de la Déportation",
+   "kind": "tourism:attraction",
+   "at": [
+    988.1,
+    641.7
+   ],
+   "lat": 48.851697,
+   "lon": 2.35249,
+   "thing": "building-a18792383",
+   "known": true
+  },
+  {
+   "name": "Military School",
+   "local": "École Militaire",
+   "kind": "tourism:attraction",
+   "at": [
+    -2574,
+    604
+   ],
+   "lat": 48.852037,
+   "lon": 2.303856,
+   "known": true
+  },
+  {
+   "name": "National Assembly",
+   "local": "Assemblée nationale",
+   "kind": "tourism:attraction",
+   "at": [
+    -1524.1,
+    -439.3
+   ],
+   "lat": 48.861472,
+   "lon": 2.31819,
+   "known": true
+  },
+  {
+   "name": "Palace of Justice",
+   "local": "Palais de Justice de Paris",
+   "kind": "tourism:attraction",
+   "at": [
+    400,
+    200.7
+   ],
+   "lat": 48.855685,
+   "lon": 2.344461,
+   "thing": "building-a1073965",
+   "known": true
+  },
+  {
+   "name": "PILI RATP",
+   "kind": "tourism:attraction",
+   "at": [
+    -1771.8,
+    -465.5
+   ],
+   "lat": 48.86171,
+   "lon": 2.314808,
+   "known": true
+  },
+  {
+   "name": "Point Zero for French Road Measurements",
+   "local": "Point zéro des Routes de France",
+   "kind": "tourism:attraction",
+   "at": [
+    716.9,
+    453.2
+   ],
+   "lat": 48.853402,
+   "lon": 2.348789,
+   "known": true
+  },
+  {
+   "name": "Pont au Change",
+   "kind": "tourism:attraction",
+   "at": [
+    577.7,
+    74.8
+   ],
+   "lat": 48.856824,
+   "lon": 2.346888,
+   "known": true
+  },
+  {
+   "name": "Pont du Carroussel",
+   "kind": "tourism:attraction",
+   "at": [
+    -447.7,
+    -198.7
+   ],
+   "lat": 48.859297,
+   "lon": 2.332888,
+   "known": true
+  },
+  {
+   "name": "Pont Neuf",
+   "kind": "tourism:attraction",
+   "at": [
+    133.2,
+    107.1
+   ],
+   "lat": 48.856531,
+   "lon": 2.340819,
+   "known": true
+  },
+  {
+   "name": "Richelieu Hall",
+   "local": "Salle Richelieu",
+   "kind": "tourism:attraction",
+   "at": [
+    -212.7,
+    -662.3
+   ],
+   "lat": 48.86349,
+   "lon": 2.336095,
+   "known": true
+  },
+  {
+   "name": "Robinier du square René Viviani",
+   "kind": "tourism:attraction",
+   "at": [
+    606.9,
+    587
+   ],
+   "lat": 48.852191,
+   "lon": 2.347287,
+   "known": true
+  },
+  {
+   "name": "Royal Palace",
+   "local": "Palais Royal",
+   "kind": "tourism:attraction",
+   "at": [
+    -148.1,
+    -626.9
+   ],
+   "lat": 48.86317,
+   "lon": 2.336978,
+   "thing": "building-a6600801",
+   "known": true
+  },
+  {
+   "name": "Royal Palace Garden",
+   "local": "Jardin du Palais Royal",
+   "kind": "tourism:attraction",
+   "at": [
+    -100,
+    -802.8
+   ],
+   "lat": 48.864761,
+   "lon": 2.337635,
+   "known": true
+  },
+  {
+   "name": "Rue des Rosiers",
+   "kind": "tourism:attraction",
+   "at": [
+    1401.6,
+    -32
+   ],
+   "lat": 48.857789,
+   "lon": 2.358137,
+   "known": true
+  },
+  {
+   "name": "Saint Louis of Les Invalids Cathedral",
+   "local": "Cathédrale Saint-Louis des Invalides",
+   "kind": "tourism:attraction",
+   "at": [
+    -1934.5,
+    220.6
+   ],
+   "lat": 48.855505,
+   "lon": 2.312587,
+   "known": true
+  },
+  {
+   "name": "Saint-Jacques Tower",
+   "local": "Tour Saint-Jacques",
+   "kind": "tourism:attraction",
+   "at": [
+    725.5,
+    -55.3
+   ],
+   "lat": 48.858,
+   "lon": 2.348905,
+   "known": true
+  },
+  {
+   "name": "Sainte-Chapelle",
+   "kind": "tourism:attraction",
+   "at": [
+    439,
+    233.2
+   ],
+   "lat": 48.855391,
+   "lon": 2.344994,
+   "thing": "building-a6689741",
+   "known": true
+  },
+  {
+   "name": "Square Louis-XIII",
+   "kind": "tourism:attraction",
+   "at": [
+    1948.4,
+    207.3
+   ],
+   "lat": 48.855625,
+   "lon": 2.365602,
+   "known": true
+  },
+  {
+   "name": "Tomb of Napoleon",
+   "local": "Tombeau de Napoleon Ier",
+   "kind": "tourism:attraction",
+   "at": [
+    -1938.1,
+    273.4
+   ],
+   "lat": 48.855027,
+   "lon": 2.312538,
+   "known": true
+  },
+  {
+   "name": "Tour de l'Horloge",
+   "kind": "tourism:attraction",
+   "at": [
+    529.7,
+    144.5
+   ],
+   "lat": 48.856193,
+   "lon": 2.346233,
+   "known": true
+  },
+  {
+   "name": "Triumphal Arch of the Carousel",
+   "local": "Arc de Triomphe du Carrousel",
+   "kind": "tourism:attraction",
+   "at": [
+    -446.6,
+    -466.7
+   ],
+   "lat": 48.861721,
+   "lon": 2.332903,
+   "known": true
+  },
+  {
+   "name": "Architecture and Heritage City Museum",
+   "local": "Cité de l'architecture et du patrimoine",
+   "kind": "tourism:museum",
+   "at": [
+    -3663.5,
+    -596
+   ],
+   "lat": 48.86289,
+   "lon": 2.288981,
+   "known": true
+  },
+  {
+   "name": "Bourse de Commerce",
+   "kind": "tourism:museum",
+   "at": [
+    280.6,
+    -588.1
+   ],
+   "lat": 48.862819,
+   "lon": 2.342831,
+   "known": true
+  },
+  {
+   "name": "Brancusi's Studio",
+   "local": "Atelier Brancusi",
+   "kind": "tourism:museum",
+   "at": [
+    950.6,
+    -432.8
+   ],
+   "lat": 48.861414,
+   "lon": 2.351979,
+   "known": true
+  },
+  {
+   "name": "Carnavalet Museum",
+   "local": "Musée Carnavalet",
+   "kind": "tourism:museum",
+   "at": [
+    1723.4,
+    36.2
+   ],
+   "lat": 48.857173,
+   "lon": 2.36253,
+   "known": true
+  },
+  {
+   "name": "Centre Pompidou",
+   "local": "Centre Georges Pompidou",
+   "kind": "tourism:museum",
+   "at": [
+    968.9,
+    -354.7
+   ],
+   "lat": 48.860708,
+   "lon": 2.352229,
+   "known": true
+  },
+  {
+   "name": "Conciergerie",
+   "kind": "tourism:museum",
+   "at": [
+    514.6,
+    171.5
+   ],
+   "lat": 48.855949,
+   "lon": 2.346026,
+   "known": true
+  },
+  {
+   "name": "Fondation Azzedine Alaïa",
+   "kind": "tourism:museum",
+   "at": [
+    1177.2,
+    -2.5
+   ],
+   "lat": 48.857523,
+   "lon": 2.355073,
+   "known": true
+  },
+  {
+   "name": "Fondation Cartier pour l'art contemporain",
+   "kind": "tourism:museum",
+   "at": [
+    -56.2,
+    -510.7
+   ],
+   "lat": 48.862119,
+   "lon": 2.338232,
+   "known": true
+  },
+  {
+   "name": "Fondation Henri Cartier-Bresson",
+   "kind": "tourism:museum",
+   "at": [
+    1528.9,
+    -630.7
+   ],
+   "lat": 48.863204,
+   "lon": 2.359875,
+   "thing": "building-a1102919",
+   "known": true
+  },
+  {
+   "name": "Grand Palais immersif",
+   "kind": "tourism:museum",
+   "at": [
+    2303,
+    695.8
+   ],
+   "lat": 48.851207,
+   "lon": 2.370445,
+   "known": true
+  },
+  {
+   "name": "Hôtel de la Monnaie",
+   "kind": "tourism:museum",
+   "at": [
+    -34.6,
+    127.6
+   ],
+   "lat": 48.856346,
+   "lon": 2.338528,
+   "thing": "building-a1935329",
+   "known": true
+  },
+  {
+   "name": "Hôtel de Sully",
+   "kind": "tourism:museum",
+   "at": [
+    1810.5,
+    315.9
+   ],
+   "lat": 48.854643,
+   "lon": 2.363719,
+   "thing": "building-a806293",
+   "known": true
+  },
+  {
+   "name": "Institut suédois",
+   "kind": "tourism:museum",
+   "at": [
+    1689.9,
+    -78.8
+   ],
+   "lat": 48.858213,
+   "lon": 2.362073,
+   "known": true
+  },
+  {
+   "name": "Le Musée du Fumeur",
+   "kind": "tourism:museum",
+   "at": [
+    3165.6,
+    -126.7
+   ],
+   "lat": 48.858646,
+   "lon": 2.382222,
+   "known": true
+  },
+  {
+   "name": "Louvre Museum",
+   "local": "Musée du Louvre",
+   "kind": "tourism:museum",
+   "at": [
+    -282.4,
+    -394.7
+   ],
+   "lat": 48.861069,
+   "lon": 2.335145,
+   "known": true
+  },
+  {
+   "name": "Maison d'Auguste Comte",
+   "kind": "tourism:museum",
+   "at": [
+    24.5,
+    714.2
+   ],
+   "lat": 48.851041,
+   "lon": 2.339334,
+   "known": true
+  },
+  {
+   "name": "Maison de la Culture du Japon",
+   "kind": "tourism:museum",
+   "at": [
+    -3611.6,
+    298.9
+   ],
+   "lat": 48.854797,
+   "lon": 2.289689,
+   "known": true
+  },
+  {
+   "name": "Maison de Victor Hugo",
+   "kind": "tourism:museum",
+   "at": [
+    1987.5,
+    298.7
+   ],
+   "lat": 48.854799,
+   "lon": 2.366136,
+   "known": true
+  },
+  {
+   "name": "Maison européenne de la Photographie",
+   "kind": "tourism:museum",
+   "at": [
+    1461.6,
+    263.1
+   ],
+   "lat": 48.855121,
+   "lon": 2.358956,
+   "known": true
+  },
+  {
+   "name": "Maison Gainsbourg",
+   "kind": "tourism:museum",
+   "at": [
+    -575.5,
+    6
+   ],
+   "lat": 48.857446,
+   "lon": 2.331143,
+   "known": true
+  },
+  {
+   "name": "Mémorial de la Shoah",
+   "kind": "tourism:museum",
+   "at": [
+    1248.8,
+    287.6
+   ],
+   "lat": 48.854899,
+   "lon": 2.35605,
+   "known": true
+  },
+  {
+   "name": "Modern Art Museum of Paris",
+   "local": "Musée d'Art Moderne de Paris",
+   "kind": "tourism:museum",
+   "at": [
+    -3036.8,
+    -757.2
+   ],
+   "lat": 48.864348,
+   "lon": 2.297538,
+   "known": true
+  },
+  {
+   "name": "Mundolingua",
+   "kind": "tourism:museum",
+   "at": [
+    -318.6,
+    808.8
+   ],
+   "lat": 48.850185,
+   "lon": 2.334649,
+   "known": true
+  },
+  {
+   "name": "Musée Adam Mickiewicz",
+   "kind": "tourism:museum",
+   "at": [
+    1214.9,
+    680.1
+   ],
+   "lat": 48.851349,
+   "lon": 2.355588,
+   "known": true
+  },
+  {
+   "name": "Musée Boleslas Biegas",
+   "kind": "tourism:museum",
+   "at": [
+    1217.3,
+    684.1
+   ],
+   "lat": 48.851313,
+   "lon": 2.35562,
+   "known": true
+  },
+  {
+   "name": "Musée Cognacq-Jay",
+   "kind": "tourism:museum",
+   "at": [
+    1663.2,
+    -66
+   ],
+   "lat": 48.858097,
+   "lon": 2.361708,
+   "known": true
+  },
+  {
+   "name": "Musée d'Art et d'Histoire du Judaïsme",
+   "kind": "tourism:museum",
+   "at": [
+    1204.6,
+    -420.8
+   ],
+   "lat": 48.861305,
+   "lon": 2.355446,
+   "known": true
+  },
+  {
+   "name": "Musée d'Histoire de la Médecine",
+   "kind": "tourism:museum",
+   "at": [
+    139.3,
+    682.8
+   ],
+   "lat": 48.851325,
+   "lon": 2.340902,
+   "known": true
+  },
+  {
+   "name": "Musée de la chasse et de la nature",
+   "kind": "tourism:museum",
+   "at": [
+    1445.1,
+    -415.2
+   ],
+   "lat": 48.861255,
+   "lon": 2.358731,
+   "known": true
+  },
+  {
+   "name": "Musée de la Légion d'Honneur et des Ordres de Chevalerie",
+   "kind": "tourism:museum",
+   "at": [
+    -1045.6,
+    -309
+   ],
+   "lat": 48.860295,
+   "lon": 2.324724,
+   "known": true
+  },
+  {
+   "name": "Musée de la Magie",
+   "kind": "tourism:museum",
+   "at": [
+    1623.5,
+    484.2
+   ],
+   "lat": 48.853121,
+   "lon": 2.361167,
+   "known": true
+  },
+  {
+   "name": "Musée des Archives nationales",
+   "kind": "tourism:museum",
+   "at": [
+    1377.8,
+    -326.2
+   ],
+   "lat": 48.86045,
+   "lon": 2.357812,
+   "known": true
+  },
+  {
+   "name": "Musée des Arts Décoratifs",
+   "kind": "tourism:museum",
+   "at": [
+    -443,
+    -626.9
+   ],
+   "lat": 48.863169,
+   "lon": 2.332951,
+   "known": true
+  },
+  {
+   "name": "Musée des égouts",
+   "kind": "tourism:museum",
+   "at": [
+    -2667.3,
+    -567.6
+   ],
+   "lat": 48.862633,
+   "lon": 2.302581,
+   "known": true
+  },
+  {
+   "name": "Musée Maillol",
+   "kind": "tourism:museum",
+   "at": [
+    -1032.5,
+    301.6
+   ],
+   "lat": 48.854772,
+   "lon": 2.324903,
+   "known": true
+  },
+  {
+   "name": "Musée national Eugène Delacroix",
+   "kind": "tourism:museum",
+   "at": [
+    -261,
+    313.8
+   ],
+   "lat": 48.854662,
+   "lon": 2.335437,
+   "known": true
+  },
+  {
+   "name": "Musée national Picasso-Paris",
+   "kind": "tourism:museum",
+   "at": [
+    1697.4,
+    -243.6
+   ],
+   "lat": 48.859703,
+   "lon": 2.362176,
+   "known": true
+  },
+  {
+   "name": "Musée social",
+   "kind": "tourism:museum",
+   "at": [
+    -1258.9,
+    -39.7
+   ],
+   "lat": 48.857859,
+   "lon": 2.321811,
+   "known": true
+  },
+  {
+   "name": "Musée-Librairie du Compagnonnage",
+   "kind": "tourism:museum",
+   "at": [
+    -292.6,
+    583.1
+   ],
+   "lat": 48.852227,
+   "lon": 2.335005,
+   "known": true
+  },
+  {
+   "name": "Museum of Orsay",
+   "local": "Musée d'Orsay",
+   "kind": "tourism:museum",
+   "at": [
+    -894.2,
+    -290.6
+   ],
+   "lat": 48.860128,
+   "lon": 2.326791,
+   "known": true
+  },
+  {
+   "name": "Museum of Relief Maps",
+   "local": "Musée des Plans-Reliefs",
+   "kind": "tourism:museum",
+   "at": [
+    -1886.9,
+    115.1
+   ],
+   "lat": 48.856459,
+   "lon": 2.313237,
+   "known": true
+  },
+  {
+   "name": "Museum of the Order of the Liberation",
+   "local": "Musée de l'Ordre de la Libération",
+   "kind": "tourism:museum",
+   "at": [
+    -2026.4,
+    199.8
+   ],
+   "lat": 48.855693,
+   "lon": 2.311332,
+   "known": true
+  },
+  {
+   "name": "Orangerie Museum",
+   "local": "Musée de l'Orangerie",
+   "kind": "tourism:museum",
+   "at": [
+    -1196.8,
+    -692.7
+   ],
+   "lat": 48.863765,
+   "lon": 2.322659,
+   "known": true
+  },
+  {
+   "name": "Palace of Tokyo",
+   "local": "Palais de Tokyo",
+   "kind": "tourism:museum",
+   "at": [
+    -3093.3,
+    -748.1
+   ],
+   "lat": 48.864266,
+   "lon": 2.296765,
+   "known": true
+  },
+  {
+   "name": "Pavillon de l'Arsenal",
+   "kind": "tourism:museum",
+   "at": [
+    1696.1,
+    761.5
+   ],
+   "lat": 48.850613,
+   "lon": 2.362157,
+   "known": true
+  },
+  {
+   "name": "Quai Branly Museum",
+   "local": "Musée du quai Branly",
+   "kind": "tourism:museum",
+   "at": [
+    -3031.5,
+    -392.9
+   ],
+   "lat": 48.861053,
+   "lon": 2.297609,
+   "known": true
+  },
+  {
+   "name": "Rodin Museum",
+   "local": "Musée Rodin",
+   "kind": "tourism:museum",
+   "at": [
+    -1683.6,
+    220.7
+   ],
+   "lat": 48.855504,
+   "lon": 2.316013,
+   "known": true
+  },
+  {
+   "name": "Salle des traditions de la Garde républicaine",
+   "kind": "tourism:museum",
+   "at": [
+    1821.1,
+    680.4
+   ],
+   "lat": 48.851346,
+   "lon": 2.363864,
+   "known": true
+  },
+  {
+   "name": "The Army Museum",
+   "local": "Musée de l'Armée",
+   "kind": "tourism:museum",
+   "at": [
+    -1986.5,
+    51.2
+   ],
+   "lat": 48.857037,
+   "lon": 2.311878,
+   "known": true
+  },
+  {
+   "name": "The Cluny Museum",
+   "local": "Musée de Cluny",
+   "kind": "tourism:museum",
+   "at": [
+    341.9,
+    759.4
+   ],
+   "lat": 48.850632,
+   "lon": 2.343668,
+   "known": true
+  },
+  {
+   "name": "Treasury of Notre Dame",
+   "local": "Trésor de Notre-Dame",
+   "kind": "tourism:museum",
+   "at": [
+    810.1,
+    538.4
+   ],
+   "lat": 48.852631,
+   "lon": 2.35006,
+   "known": true
+  },
+  {
+   "name": "Esplanade of Trocadero",
+   "local": "Esplanade du Trocadéro",
+   "kind": "tourism:viewpoint",
+   "at": [
+    -3681.7,
+    -497
+   ],
+   "lat": 48.861995,
+   "lon": 2.288733,
+   "known": true
+  },
+  {
+   "name": "Albert Ier de Belgique",
+   "kind": "historic:memorial",
+   "at": [
+    -1517.4,
+    -785.7
+   ],
+   "lat": 48.864605,
+   "lon": 2.318282,
+   "known": true
+  },
+  {
+   "name": "Archaeological Crypt of the Notre-Dame Forecourt",
+   "local": "Crypte archéologique du parvis Notre-Dame",
+   "kind": "historic:archaeological_site",
+   "at": [
+    657.2,
+    429.9
+   ],
+   "lat": 48.853612,
+   "lon": 2.347974,
+   "known": true
+  },
+  {
+   "name": "Aristide Briand",
+   "kind": "historic:memorial",
+   "at": [
+    -1631.8,
+    -573.3
+   ],
+   "lat": 48.862685,
+   "lon": 2.31672,
+   "known": true
+  },
+  {
+   "name": "Association Paris Historique",
+   "kind": "historic:house",
+   "at": [
+    1329.7,
+    213.7
+   ],
+   "lat": 48.855568,
+   "lon": 2.357156,
+   "known": true
+  },
+  {
+   "name": "Chapelle des Catéchismes",
+   "kind": "historic:yes",
+   "at": [
+    -1511.9,
+    -168.9
+   ],
+   "lat": 48.859028,
+   "lon": 2.318357,
+   "known": true
+  },
+  {
+   "name": "Christian Fechner",
+   "kind": "historic:tomb",
+   "at": [
+    3619.1,
+    -466.4
+   ],
+   "lat": 48.861718,
+   "lon": 2.388413,
+   "known": true
+  },
+  {
+   "name": "Colonne Médicis",
+   "kind": "historic:building",
+   "at": [
+    292.8,
+    -555.6
+   ],
+   "lat": 48.862525,
+   "lon": 2.342998,
+   "known": true
+  },
+  {
+   "name": "Daniel Defert",
+   "kind": "historic:memorial",
+   "at": [
+    1174.9,
+    -551.9
+   ],
+   "lat": 48.862491,
+   "lon": 2.355041,
+   "known": true
+  },
+  {
+   "name": "Dans cet immeuble habitaient Jean-Louis Carnot et Denis Allain",
+   "kind": "historic:memorial",
+   "at": [
+    85.4,
+    338.3
+   ],
+   "lat": 48.85444,
+   "lon": 2.340166,
+   "known": true
+  },
+  {
+   "name": "Enceinte de Philippe-Auguste",
+   "kind": "historic:citywalls",
+   "at": [
+    -25.5,
+    321.1
+   ],
+   "lat": 48.854596,
+   "lon": 2.338652,
+   "known": true
+  },
+  {
+   "name": "Famille Dumur",
+   "kind": "historic:tomb",
+   "at": [
+    3690.7,
+    -509.1
+   ],
+   "lat": 48.862104,
+   "lon": 2.389391,
+   "known": true
+  },
+  {
+   "name": "Famille Establie",
+   "kind": "historic:tomb",
+   "at": [
+    3679.4,
+    -505.6
+   ],
+   "lat": 48.862072,
+   "lon": 2.389237,
+   "known": true
+  },
+  {
+   "name": "Famille Fromond",
+   "kind": "historic:tomb",
+   "at": [
+    3689.3,
+    -508.7
+   ],
+   "lat": 48.862101,
+   "lon": 2.389372,
+   "known": true
+  },
+  {
+   "name": "Famille Grouffal",
+   "kind": "historic:tomb",
+   "at": [
+    3688.1,
+    -508.4
+   ],
+   "lat": 48.862098,
+   "lon": 2.389355,
+   "known": true
+  },
+  {
+   "name": "Famille Michelot - Delmer",
+   "kind": "historic:tomb",
+   "at": [
+    3686.7,
+    -507.8
+   ],
+   "lat": 48.862093,
+   "lon": 2.389336,
+   "known": true
+  },
+  {
+   "name": "Famille Prieur",
+   "kind": "historic:tomb",
+   "at": [
+    3681.1,
+    -506.1
+   ],
+   "lat": 48.862077,
+   "lon": 2.389261,
+   "known": true
+  },
+  {
+   "name": "Familles Albert et Jordain",
+   "kind": "historic:tomb",
+   "at": [
+    3693.4,
+    -509.9
+   ],
+   "lat": 48.862112,
+   "lon": 2.389428,
+   "known": true
+  },
+  {
+   "name": "Familles Chalon et Digeon",
+   "kind": "historic:tomb",
+   "at": [
+    3685.2,
+    -507.4
+   ],
+   "lat": 48.862088,
+   "lon": 2.389316,
+   "known": true
+  },
+  {
+   "name": "Folie Titon",
+   "kind": "historic:monument",
+   "at": [
+    3430.9,
+    771
+   ],
+   "lat": 48.850527,
+   "lon": 2.385844,
+   "known": true
+  },
+  {
+   "name": "Fontaine de Jarente",
+   "kind": "historic:monument",
+   "at": [
+    1791.7,
+    194.1
+   ],
+   "lat": 48.855745,
+   "lon": 2.363463,
+   "known": true
+  },
+  {
+   "name": "Fontaine des Innocents",
+   "kind": "historic:monument",
+   "at": [
+    660.4,
+    -347.7
+   ],
+   "lat": 48.860644,
+   "lon": 2.348016,
+   "known": true
+  },
+  {
+   "name": "Fontaine Saint-Michel",
+   "kind": "historic:yes",
+   "at": [
+    348.3,
+    471.6
+   ],
+   "lat": 48.853235,
+   "lon": 2.343755,
+   "known": true
+  },
+  {
+   "name": "Fountain of the Palm",
+   "local": "Fontaine du Palmier",
+   "kind": "historic:yes",
+   "at": [
+    606.9,
+    -0.2
+   ],
+   "lat": 48.857502,
+   "lon": 2.347286,
+   "known": true
+  },
+  {
+   "name": "Général Diego Brosset",
+   "kind": "historic:memorial",
+   "at": [
+    -3662.1,
+    270.1
+   ],
+   "lat": 48.855057,
+   "lon": 2.289,
+   "known": true
+  },
+  {
+   "name": "George Washington Statue",
+   "local": "Statue de George Washington",
+   "kind": "historic:memorial",
+   "at": [
+    -3302.7,
+    -800.1
+   ],
+   "lat": 48.864736,
+   "lon": 2.293907,
+   "known": true
+  },
+  {
+   "name": "Guerre",
+   "kind": "historic:tomb",
+   "at": [
+    3683.8,
+    -507.1
+   ],
+   "lat": 48.862086,
+   "lon": 2.389297,
+   "known": true
+  },
+  {
+   "name": "Gustave Eiffel",
+   "kind": "historic:memorial",
+   "at": [
+    -3260,
+    -136.1
+   ],
+   "lat": 48.858731,
+   "lon": 2.294489,
+   "known": true
+  },
+  {
+   "name": "Gustave Lambert",
+   "kind": "historic:tomb",
+   "at": [
+    3682.4,
+    -506.6
+   ],
+   "lat": 48.862082,
+   "lon": 2.389278,
+   "known": true
+  },
+  {
+   "name": "Henri IV",
+   "kind": "historic:statue",
+   "at": [
+    143.7,
+    40.3
+   ],
+   "lat": 48.857136,
+   "lon": 2.340962,
+   "known": true
+  },
+  {
+   "name": "Henri-François d'Aguesseau - L'unificateur",
+   "kind": "historic:memorial",
+   "at": [
+    -1491.8,
+    -551.1
+   ],
+   "lat": 48.862484,
+   "lon": 2.318632,
+   "known": true
+  },
+  {
+   "name": "Hommage à Arago",
+   "kind": "historic:memorial",
+   "at": [
+    -181.9,
+    -508.5
+   ],
+   "lat": 48.862099,
+   "lon": 2.336516,
+   "known": true
+  },
+  {
+   "name": "Hommage à Komitas et aux victimes du Génocide arménien",
+   "kind": "historic:memorial",
+   "at": [
+    -2137.4,
+    -765
+   ],
+   "lat": 48.864418,
+   "lon": 2.309817,
+   "known": true
+  },
+  {
+   "name": "Hôtel Arnaud",
+   "kind": "historic:manor",
+   "at": [
+    2006,
+    320.5
+   ],
+   "lat": 48.854601,
+   "lon": 2.366389,
+   "thing": "building-a1143453",
+   "known": true
+  },
+  {
+   "name": "Hôtel Beaubrun",
+   "kind": "historic:building",
+   "at": [
+    1217,
+    -518.6
+   ],
+   "lat": 48.86219,
+   "lon": 2.355616,
+   "known": true
+  },
+  {
+   "name": "Hôtel Biron",
+   "kind": "historic:manor",
+   "at": [
+    -1696.4,
+    246.3
+   ],
+   "lat": 48.855273,
+   "lon": 2.315838,
+   "known": true
+  },
+  {
+   "name": "Hôtel Colbert",
+   "kind": "historic:manor",
+   "at": [
+    691.8,
+    635.3
+   ],
+   "lat": 48.851755,
+   "lon": 2.348446,
+   "known": true
+  },
+  {
+   "name": "Hôtel Coulanges",
+   "kind": "historic:manor",
+   "at": [
+    1905.4,
+    291.2
+   ],
+   "lat": 48.854866,
+   "lon": 2.365016,
+   "thing": "building-a806295",
+   "known": true
+  },
+  {
+   "name": "Hôtel d'Almeyras",
+   "kind": "historic:manor",
+   "at": [
+    1540.1,
+    -76
+   ],
+   "lat": 48.858188,
+   "lon": 2.360028,
+   "thing": "building-a1102869",
+   "known": true
+  },
+  {
+   "name": "Hôtel d'Angennes de Rambouillet",
+   "kind": "historic:manor",
+   "at": [
+    2038,
+    192
+   ],
+   "lat": 48.855764,
+   "lon": 2.366826,
+   "known": true
+  },
+  {
+   "name": "Hôtel d'Asfeldt",
+   "kind": "historic:manor",
+   "at": [
+    2036.2,
+    222.6
+   ],
+   "lat": 48.855487,
+   "lon": 2.366801,
+   "known": true
+  },
+  {
+   "name": "Hôtel d'Assy",
+   "kind": "historic:manor",
+   "at": [
+    1368.9,
+    -261.4
+   ],
+   "lat": 48.859864,
+   "lon": 2.35769,
+   "known": true
+  },
+  {
+   "name": "Hôtel d'Aumont",
+   "kind": "historic:manor",
+   "at": [
+    1413.4,
+    327.3
+   ],
+   "lat": 48.85454,
+   "lon": 2.358298,
+   "thing": "building-a1115963",
+   "known": true
+  },
+  {
+   "name": "Hôtel d'Avaray",
+   "kind": "historic:manor",
+   "at": [
+    -1253.7,
+    174.9
+   ],
+   "lat": 48.855918,
+   "lon": 2.321883,
+   "known": true
+  },
+  {
+   "name": "Hôtel d'Ecquevilly",
+   "kind": "historic:manor",
+   "at": [
+    1896.4,
+    -179
+   ],
+   "lat": 48.859119,
+   "lon": 2.364892,
+   "thing": "building-a1103133",
+   "known": true
+  },
+  {
+   "name": "Hôtel d'Espinoy et Pavillon de la Reine",
+   "kind": "historic:manor",
+   "at": [
+    1973.1,
+    131.9
+   ],
+   "lat": 48.856307,
+   "lon": 2.36594,
+   "known": true
+  },
+  {
+   "name": "Hôtel d'Hallwyll",
+   "kind": "historic:manor",
+   "at": [
+    1183.7,
+    -586.2
+   ],
+   "lat": 48.862801,
+   "lon": 2.355162,
+   "thing": "building-a1101731",
+   "known": true
+  },
+  {
+   "name": "Hôtel d'Hesselin",
+   "kind": "historic:manor",
+   "at": [
+    1352.8,
+    722.4
+   ],
+   "lat": 48.850967,
+   "lon": 2.357471,
+   "thing": "building-a1108621",
+   "known": true
+  },
+  {
+   "name": "Hôtel d'Ourscamp",
+   "kind": "historic:building",
+   "at": [
+    1325.2,
+    215.3
+   ],
+   "lat": 48.855553,
+   "lon": 2.357093,
+   "known": true
+  },
+  {
+   "name": "Hôtel de Beauffremont",
+   "kind": "historic:manor",
+   "at": [
+    -1277.7,
+    169.5
+   ],
+   "lat": 48.855967,
+   "lon": 2.321555,
+   "known": true
+  },
+  {
+   "name": "Hôtel de Beauharnais",
+   "kind": "historic:manor",
+   "at": [
+    -1224.6,
+    -384.1
+   ],
+   "lat": 48.860973,
+   "lon": 2.32228,
+   "known": true
+  },
+  {
+   "name": "Hôtel de Béhague",
+   "kind": "historic:manor",
+   "at": [
+    -2632.3,
+    -94.9
+   ],
+   "lat": 48.858358,
+   "lon": 2.30306,
+   "known": true
+  },
+  {
+   "name": "Hôtel de Boisgelin",
+   "kind": "historic:manor",
+   "at": [
+    -1238.6,
+    370
+   ],
+   "lat": 48.854154,
+   "lon": 2.322088,
+   "known": true
+  },
+  {
+   "name": "Hôtel de Bonneval",
+   "kind": "historic:manor",
+   "at": [
+    1722.5,
+    -160.3
+   ],
+   "lat": 48.85895,
+   "lon": 2.362518,
+   "known": true
+  },
+  {
+   "name": "Hôtel de Breteuil",
+   "kind": "historic:manor",
+   "at": [
+    1383.5,
+    -248.1
+   ],
+   "lat": 48.859744,
+   "lon": 2.357889,
+   "thing": "building-a6741825",
+   "known": true
+  },
+  {
+   "name": "Hôtel de Broglie",
+   "kind": "historic:manor",
+   "at": [
+    -1497.2,
+    -216.3
+   ],
+   "lat": 48.859456,
+   "lon": 2.318558,
+   "known": true
+  },
+  {
+   "name": "Hôtel de Broglie-Haussonville",
+   "kind": "historic:manor",
+   "at": [
+    -1602.7,
+    237.2
+   ],
+   "lat": 48.855355,
+   "lon": 2.317118,
+   "known": true
+  },
+  {
+   "name": "Hôtel de Camillac",
+   "kind": "historic:manor",
+   "at": [
+    1830.2,
+    -113.4
+   ],
+   "lat": 48.858526,
+   "lon": 2.363988,
+   "thing": "building-a1103099",
+   "known": true
+  },
+  {
+   "name": "Hôtel de Cassini",
+   "kind": "historic:manor",
+   "at": [
+    -1318.4,
+    605.5
+   ],
+   "lat": 48.852024,
+   "lon": 2.320999,
+   "known": true
+  },
+  {
+   "name": "Hôtel de Castries",
+   "kind": "historic:manor",
+   "at": [
+    -1436.6,
+    248.5
+   ],
+   "lat": 48.855253,
+   "lon": 2.319386,
+   "thing": "building-a2153527",
+   "known": true
+  },
+  {
+   "name": "Hôtel de Chabannes",
+   "kind": "historic:manor",
+   "at": [
+    1870.1,
+    161.3
+   ],
+   "lat": 48.856041,
+   "lon": 2.364533,
+   "known": true
+  },
+  {
+   "name": "Hôtel de Chaulnes",
+   "kind": "historic:manor",
+   "at": [
+    1842.5,
+    235.9
+   ],
+   "lat": 48.855366,
+   "lon": 2.364157,
+   "known": true
+  },
+  {
+   "name": "Hôtel de Chavigny",
+   "kind": "historic:manor",
+   "at": [
+    1673.7,
+    183.3
+   ],
+   "lat": 48.855842,
+   "lon": 2.361853,
+   "known": true
+  },
+  {
+   "name": "Hôtel de Clermont",
+   "kind": "historic:manor",
+   "at": [
+    -1566.2,
+    286.2
+   ],
+   "lat": 48.854911,
+   "lon": 2.317615,
+   "known": true
+  },
+  {
+   "name": "Hôtel de Clermont-Tonnerre",
+   "kind": "historic:manor",
+   "at": [
+    2039,
+    207.7
+   ],
+   "lat": 48.855621,
+   "lon": 2.36684,
+   "known": true
+  },
+  {
+   "name": "Hôtel de Comans d'Astry",
+   "kind": "historic:manor",
+   "at": [
+    1409.2,
+    766.2
+   ],
+   "lat": 48.850571,
+   "lon": 2.358241,
+   "known": true
+  },
+  {
+   "name": "Hôtel de Croisilles",
+   "kind": "historic:manor",
+   "at": [
+    1751.7,
+    -154.3
+   ],
+   "lat": 48.858896,
+   "lon": 2.362916,
+   "thing": "building-a1103023",
+   "known": true
+  },
+  {
+   "name": "Hôtel de Fourcy",
+   "kind": "historic:manor",
+   "at": [
+    2010.2,
+    290
+   ],
+   "lat": 48.854878,
+   "lon": 2.366447,
+   "thing": "building-a1143455",
+   "known": true
+  },
+  {
+   "name": "Hôtel de Gillier",
+   "kind": "historic:manor",
+   "at": [
+    1414.1,
+    629.2
+   ],
+   "lat": 48.85181,
+   "lon": 2.358307,
+   "thing": "building-a1108093",
+   "known": true
+  },
+  {
+   "name": "Hôtel de Gourgues",
+   "kind": "historic:manor",
+   "at": [
+    1902.3,
+    -115.3
+   ],
+   "lat": 48.858543,
+   "lon": 2.364973,
+   "thing": "building-a1102977",
+   "known": true
+  },
+  {
+   "name": "Hôtel de Jassaud",
+   "kind": "historic:manor",
+   "at": [
+    1211.1,
+    527.4
+   ],
+   "lat": 48.85273,
+   "lon": 2.355536,
+   "thing": "building-a1111669",
+   "known": true
+  },
+  {
+   "name": "Hôtel de Jaucourt",
+   "kind": "historic:manor",
+   "at": [
+    1403.1,
+    -208.4
+   ],
+   "lat": 48.859385,
+   "lon": 2.358157,
+   "thing": "building-a1102811",
+   "known": true
+  },
+  {
+   "name": "Hôtel de la Salle",
+   "kind": "historic:manor",
+   "at": [
+    1861.5,
+    269.5
+   ],
+   "lat": 48.855062,
+   "lon": 2.364416,
+   "known": true
+  },
+  {
+   "name": "Hôtel de Lassay",
+   "kind": "historic:castle",
+   "at": [
+    -1586.4,
+    -512.2
+   ],
+   "lat": 48.862133,
+   "lon": 2.31734,
+   "known": true
+  },
+  {
+   "name": "Hôtel de Marle",
+   "kind": "historic:manor",
+   "at": [
+    1693.8,
+    -74.1
+   ],
+   "lat": 48.858171,
+   "lon": 2.362126,
+   "known": true
+  },
+  {
+   "name": "Hôtel de Matignon",
+   "kind": "historic:manor",
+   "at": [
+    -1335.1,
+    334.2
+   ],
+   "lat": 48.854477,
+   "lon": 2.320772,
+   "thing": "building-a2153761",
+   "known": true
+  },
+  {
+   "name": "Hôtel de Monaco",
+   "kind": "historic:manor",
+   "at": [
+    -1726.4,
+    -211.7
+   ],
+   "lat": 48.859414,
+   "lon": 2.315428,
+   "known": true
+  },
+  {
+   "name": "Hôtel de Montalivet",
+   "kind": "historic:manor",
+   "at": [
+    -1304.6,
+    275.4
+   ],
+   "lat": 48.855009,
+   "lon": 2.321188,
+   "known": true
+  },
+  {
+   "name": "Hôtel de Montbrun",
+   "kind": "historic:manor",
+   "at": [
+    1880,
+    142.5
+   ],
+   "lat": 48.856212,
+   "lon": 2.364668,
+   "known": true
+  },
+  {
+   "name": "Hôtel de Montmorin",
+   "kind": "historic:manor",
+   "at": [
+    1883.5,
+    278.2
+   ],
+   "lat": 48.854984,
+   "lon": 2.364717,
+   "known": true
+  },
+  {
+   "name": "Hôtel de Rohan",
+   "kind": "historic:manor",
+   "at": [
+    1516.3,
+    -228.8
+   ],
+   "lat": 48.859569,
+   "lon": 2.359703,
+   "known": true
+  },
+  {
+   "name": "Hôtel de Seignelay",
+   "kind": "historic:manor",
+   "at": [
+    -1254.4,
+    -401.8
+   ],
+   "lat": 48.861134,
+   "lon": 2.321873,
+   "known": true
+  },
+  {
+   "name": "Hôtel de Sens",
+   "kind": "historic:castle",
+   "at": [
+    1457,
+    443.6
+   ],
+   "lat": 48.853488,
+   "lon": 2.358893,
+   "known": true
+  },
+  {
+   "name": "Hôtel de Tresmes",
+   "kind": "historic:manor",
+   "at": [
+    2007.6,
+    124.7
+   ],
+   "lat": 48.856372,
+   "lon": 2.36641,
+   "thing": "building-a822809",
+   "known": true
+  },
+  {
+   "name": "Hôtel de Trudon",
+   "kind": "historic:manor",
+   "at": [
+    283.2,
+    -383
+   ],
+   "lat": 48.860964,
+   "lon": 2.342867,
+   "thing": "building-a1077953",
+   "known": true
+  },
+  {
+   "name": "Hôtel de Vigny",
+   "kind": "historic:manor",
+   "at": [
+    1773.6,
+    -141.3
+   ],
+   "lat": 48.858778,
+   "lon": 2.363216,
+   "known": true
+  },
+  {
+   "name": "Hôtel de Villeroy",
+   "kind": "historic:building",
+   "at": [
+    -1494.3,
+    197.2
+   ],
+   "lat": 48.855716,
+   "lon": 2.318597,
+   "known": true
+  },
+  {
+   "name": "Hôtel de Vitry",
+   "kind": "historic:manor",
+   "at": [
+    2035.2,
+    142.2
+   ],
+   "lat": 48.856214,
+   "lon": 2.366788,
+   "thing": "building-a822811",
+   "known": true
+  },
+  {
+   "name": "Hôtel dit Séguier",
+   "kind": "historic:manor",
+   "at": [
+    189.2,
+    409.4
+   ],
+   "lat": 48.853797,
+   "lon": 2.341583,
+   "thing": "building-a1144899",
+   "known": true
+  },
+  {
+   "name": "Hôtel du Cardinal de Richelieu",
+   "kind": "historic:manor",
+   "at": [
+    1907.4,
+    103.9
+   ],
+   "lat": 48.856561,
+   "lon": 2.365043,
+   "thing": "building-a37625009",
+   "known": true
+  },
+  {
+   "name": "Hôtel du ministre des Affaires étrangères",
+   "kind": "historic:castle",
+   "at": [
+    -1674.8,
+    -529.8
+   ],
+   "lat": 48.862292,
+   "lon": 2.316133,
+   "known": true
+  },
+  {
+   "name": "Hôtel Duret de Chevry",
+   "kind": "historic:manor",
+   "at": [
+    1795.9,
+    -129.2
+   ],
+   "lat": 48.858668,
+   "lon": 2.36352,
+   "thing": "building-a1103057",
+   "known": true
+  },
+  {
+   "name": "Hôtel Dyel des Hameaux",
+   "kind": "historic:manor",
+   "at": [
+    1863.2,
+    202.4
+   ],
+   "lat": 48.855669,
+   "lon": 2.364439,
+   "known": true
+  },
+  {
+   "name": "Hôtel Fieubet",
+   "kind": "historic:manor",
+   "at": [
+    1709.6,
+    639.7
+   ],
+   "lat": 48.851715,
+   "lon": 2.362343,
+   "known": true
+  },
+  {
+   "name": "Hôtel Genou de Guiberville",
+   "kind": "historic:manor",
+   "at": [
+    1952.3,
+    299.2
+   ],
+   "lat": 48.854794,
+   "lon": 2.365656,
+   "known": true
+  },
+  {
+   "name": "Hôtel Kinski",
+   "kind": "historic:manor",
+   "at": [
+    -1675.9,
+    -232.1
+   ],
+   "lat": 48.859599,
+   "lon": 2.316118,
+   "thing": "building-a2040081",
+   "known": true
+  },
+  {
+   "name": "Hôtel Lambert",
+   "kind": "historic:manor",
+   "at": [
+    1510.9,
+    723.2
+   ],
+   "lat": 48.85096,
+   "lon": 2.359629,
+   "thing": "building-a1108121",
+   "known": true
+  },
+  {
+   "name": "Hôtel Le Charron",
+   "kind": "historic:manor",
+   "at": [
+    1245,
+    557.5
+   ],
+   "lat": 48.852458,
+   "lon": 2.355998,
+   "thing": "building-a1111679",
+   "known": true
+  },
+  {
+   "name": "Hôtel Le Vau",
+   "kind": "historic:manor",
+   "at": [
+    1531.1,
+    715
+   ],
+   "lat": 48.851034,
+   "lon": 2.359904,
+   "thing": "building-a1108119",
+   "known": true
+  },
+  {
+   "name": "Hôtel Lefebure de la Malmaison",
+   "kind": "historic:manor",
+   "at": [
+    1388.8,
+    751.7
+   ],
+   "lat": 48.850702,
+   "lon": 2.357963,
+   "known": true
+  },
+  {
+   "name": "Hôtel Lesseville",
+   "kind": "historic:manor",
+   "at": [
+    552.2,
+    650.6
+   ],
+   "lat": 48.851616,
+   "lon": 2.346539,
+   "thing": "building-a1112495",
+   "known": true
+  },
+  {
+   "name": "Hôtel Mansart",
+   "kind": "historic:manor",
+   "at": [
+    2092.9,
+    246
+   ],
+   "lat": 48.855275,
+   "lon": 2.367575,
+   "known": true
+  },
+  {
+   "name": "Hôtel Marchand",
+   "kind": "historic:manor",
+   "at": [
+    1857,
+    178.9
+   ],
+   "lat": 48.855882,
+   "lon": 2.364355,
+   "known": true
+  },
+  {
+   "name": "Hôtel Pierrard",
+   "kind": "historic:manor",
+   "at": [
+    1863.9,
+    223.3
+   ],
+   "lat": 48.855481,
+   "lon": 2.364448,
+   "known": true
+  },
+  {
+   "name": "Hôtel Regnouart",
+   "kind": "historic:manor",
+   "at": [
+    1970.2,
+    295.1
+   ],
+   "lat": 48.854831,
+   "lon": 2.3659,
+   "known": true
+  },
+  {
+   "name": "Jean-Baptiste Colbert - L'organisateur",
+   "kind": "historic:memorial",
+   "at": [
+    -1501.2,
+    -555.6
+   ],
+   "lat": 48.862525,
+   "lon": 2.318503,
+   "known": true
+  },
+  {
+   "name": "Jeanne d'Arc",
+   "kind": "historic:memorial",
+   "at": [
+    -499,
+    -705.3
+   ],
+   "lat": 48.863878,
+   "lon": 2.332187,
+   "known": true
+  },
+  {
+   "name": "Joseph Joffo",
+   "kind": "historic:tomb",
+   "at": [
+    3694.8,
+    -510.4
+   ],
+   "lat": 48.862116,
+   "lon": 2.389447,
+   "known": true
+  },
+  {
+   "name": "Jules Ferry",
+   "kind": "historic:memorial",
+   "at": [
+    -576.6,
+    -685.7
+   ],
+   "lat": 48.863702,
+   "lon": 2.331127,
+   "known": true
+  },
+  {
+   "name": "July Column",
+   "local": "Colonne de Juillet",
+   "kind": "historic:monument",
+   "at": [
+    2207.7,
+    479.1
+   ],
+   "lat": 48.853167,
+   "lon": 2.369143,
+   "known": true
+  },
+  {
+   "name": "L'Archive",
+   "kind": "historic:memorial",
+   "at": [
+    -2232.7,
+    -583.6
+   ],
+   "lat": 48.862778,
+   "lon": 2.308515,
+   "known": true
+  },
+  {
+   "name": "L'Épopée de Défense Polonaise",
+   "kind": "historic:memorial",
+   "at": [
+    -2495,
+    -754.4
+   ],
+   "lat": 48.864323,
+   "lon": 2.304934,
+   "known": true
+  },
+  {
+   "name": "La Seine",
+   "kind": "historic:memorial",
+   "at": [
+    -2670.7,
+    -770.5
+   ],
+   "lat": 48.864468,
+   "lon": 2.302536,
+   "known": true
+  },
+  {
+   "name": "Lafayette",
+   "kind": "historic:memorial",
+   "at": [
+    -1987.1,
+    -770.9
+   ],
+   "lat": 48.864471,
+   "lon": 2.311869,
+   "known": true
+  },
+  {
+   "name": "Liberté Tower",
+   "local": "Tour de la Liberté",
+   "kind": "historic:ruins",
+   "at": [
+    1661.3,
+    703.1
+   ],
+   "lat": 48.851141,
+   "lon": 2.361682,
+   "known": true
+  },
+  {
+   "name": "Louis XIII",
+   "kind": "historic:monument",
+   "at": [
+    1943.5,
+    207.1
+   ],
+   "lat": 48.855627,
+   "lon": 2.365536,
+   "known": true
+  },
+  {
+   "name": "Maréchal Hubert Lyautey",
+   "kind": "historic:memorial",
+   "at": [
+    -2138,
+    412.1
+   ],
+   "lat": 48.853773,
+   "lon": 2.309809,
+   "known": true
+  },
+  {
+   "name": "Maximilien de Sully - Le réformateur",
+   "kind": "historic:memorial",
+   "at": [
+    -1446.4,
+    -529.1
+   ],
+   "lat": 48.862285,
+   "lon": 2.319251,
+   "known": true
+  },
+  {
+   "name": "Mémorial Gilbert Baker",
+   "kind": "historic:memorial",
+   "at": [
+    1135.7,
+    -65.9
+   ],
+   "lat": 48.858096,
+   "lon": 2.354506,
+   "known": true
+  },
+  {
+   "name": "Mémorial national de la guerre d'Algérie et des combats du Maroc et de la Tunisie",
+   "kind": "historic:memorial",
+   "at": [
+    -3222.7,
+    -342.1
+   ],
+   "lat": 48.860593,
+   "lon": 2.294999,
+   "known": true
+  },
+  {
+   "name": "Michel de L'Hospital - Le conciliateur",
+   "kind": "historic:memorial",
+   "at": [
+    -1455.5,
+    -533.7
+   ],
+   "lat": 48.862327,
+   "lon": 2.319127,
+   "known": true
+  },
+  {
+   "name": "Monument à Barye",
+   "kind": "historic:monument",
+   "at": [
+    1514.6,
+    821.2
+   ],
+   "lat": 48.850073,
+   "lon": 2.359679,
+   "known": true
+  },
+  {
+   "name": "Monument aux combattants polonais pour la défense et la libération de la France",
+   "kind": "historic:memorial",
+   "at": [
+    -3458.1,
+    -421.1
+   ],
+   "lat": 48.861308,
+   "lon": 2.291785,
+   "known": true
+  },
+  {
+   "name": "monument aux médaillés militaires",
+   "kind": "historic:memorial",
+   "at": [
+    -1874.1,
+    381.1
+   ],
+   "lat": 48.854054,
+   "lon": 2.313412,
+   "known": true
+  },
+  {
+   "name": "Monument aux morts de la guerre de 1870",
+   "kind": "historic:memorial",
+   "at": [
+    -2412.2,
+    735.6
+   ],
+   "lat": 48.850847,
+   "lon": 2.306065,
+   "known": true
+  },
+  {
+   "name": "Monument commémoratif de la campagne de Tunisie 1942-1943",
+   "kind": "historic:memorial",
+   "at": [
+    -2380.6,
+    -571.9
+   ],
+   "lat": 48.862672,
+   "lon": 2.306496,
+   "known": true
+  },
+  {
+   "name": "Monument de la reconnaissance de la Belgique à la France",
+   "kind": "historic:memorial",
+   "at": [
+    -2642.3,
+    -821.1
+   ],
+   "lat": 48.864926,
+   "lon": 2.302923,
+   "known": true
+  },
+  {
+   "name": "Monument des Droits de l'Homme",
+   "kind": "historic:monument",
+   "at": [
+    -2774.9,
+    249.7
+   ],
+   "lat": 48.855241,
+   "lon": 2.301114,
+   "known": true
+  },
+  {
+   "name": "Monument du Corps expéditionnaire russe",
+   "kind": "historic:memorial",
+   "at": [
+    -2070.4,
+    -766.6
+   ],
+   "lat": 48.864433,
+   "lon": 2.310731,
+   "known": true
+  },
+  {
+   "name": "Monument to Charles Perrault",
+   "local": "Monument à Charles Perrault",
+   "kind": "historic:memorial",
+   "at": [
+    -968.7,
+    -819.1
+   ],
+   "lat": 48.864908,
+   "lon": 2.325774,
+   "known": true
+  },
+  {
+   "name": "Mur de Charles V",
+   "kind": "historic:archaeological_site",
+   "at": [
+    -376.6,
+    -480.6
+   ],
+   "lat": 48.861846,
+   "lon": 2.333858,
+   "known": true
+  },
+  {
+   "name": "Mur des Justes",
+   "kind": "historic:memorial",
+   "at": [
+    1268.6,
+    285.1
+   ],
+   "lat": 48.854922,
+   "lon": 2.356321,
+   "known": true
+  },
+  {
+   "name": "Noviciat des Dominicains",
+   "kind": "historic:monastery",
+   "at": [
+    -773.4,
+    143.5
+   ],
+   "lat": 48.856202,
+   "lon": 2.32844,
+   "thing": "building-a2004237",
+   "known": true
+  },
+  {
+   "name": "Orme de Saint-Gervais",
+   "kind": "historic:tree",
+   "at": [
+    1098,
+    192.4
+   ],
+   "lat": 48.85576,
+   "lon": 2.353992,
+   "known": true
+  },
+  {
+   "name": "Palais Bourbon",
+   "kind": "historic:castle",
+   "at": [
+    -1517.8,
+    -451.8
+   ],
+   "lat": 48.861586,
+   "lon": 2.318277,
+   "thing": "building-a2038737",
+   "known": true
+  },
+  {
+   "name": "Pavillon du Roi",
+   "kind": "historic:manor",
+   "at": [
+    1924.4,
+    282.7
+   ],
+   "lat": 48.854943,
+   "lon": 2.365274,
+   "known": true
+  },
+  {
+   "name": "Perrin",
+   "kind": "historic:tomb",
+   "at": [
+    3662.6,
+    -330.5
+   ],
+   "lat": 48.860489,
+   "lon": 2.389008,
+   "known": true
+  },
+  {
+   "name": "Petit hôtel d'Estrées",
+   "kind": "historic:manor",
+   "at": [
+    1161.9,
+    -779.8
+   ],
+   "lat": 48.864552,
+   "lon": 2.354864,
+   "thing": "building-a1101821",
+   "known": true
+  },
+  {
+   "name": "Pierre et Claude Brasseur",
+   "kind": "historic:tomb",
+   "at": [
+    3676.7,
+    -364.3
+   ],
+   "lat": 48.860794,
+   "lon": 2.389201,
+   "known": true
+  },
+  {
+   "name": "Ruins of Bastille",
+   "local": "Ruines de la Bastille",
+   "kind": "historic:castle",
+   "at": [
+    2180.9,
+    530.9
+   ],
+   "lat": 48.852699,
+   "lon": 2.368777,
+   "known": true
+  },
+  {
+   "name": "Ruya Grodnicki née Hedzberg",
+   "kind": "historic:memorial",
+   "at": [
+    1728.7,
+    -702.7
+   ],
+   "lat": 48.863855,
+   "lon": 2.362603,
+   "known": true
+  },
+  {
+   "name": "Statue de Beaumarchais",
+   "kind": "historic:statue",
+   "at": [
+    2059.4,
+    436.3
+   ],
+   "lat": 48.853554,
+   "lon": 2.367118,
+   "known": true
+  },
+  {
+   "name": "Statue équestre du maréchal Joffre",
+   "kind": "historic:memorial",
+   "at": [
+    -2648.6,
+    507.4
+   ],
+   "lat": 48.852911,
+   "lon": 2.302838,
+   "known": true
+  },
+  {
+   "name": "Temple de l'Amitié",
+   "kind": "historic:folly",
+   "at": [
+    -264,
+    216.6
+   ],
+   "lat": 48.855541,
+   "lon": 2.335395,
+   "known": true
+  },
+  {
+   "name": "Thermes de Cluny",
+   "kind": "historic:archaeological_site",
+   "at": [
+    313.1,
+    762.8
+   ],
+   "lat": 48.850602,
+   "lon": 2.343274,
+   "known": true
+  },
+  {
+   "name": "Thomas Jefferson",
+   "kind": "historic:memorial",
+   "at": [
+    -1085.9,
+    -412
+   ],
+   "lat": 48.861226,
+   "lon": 2.324173,
+   "known": true
+  },
+  {
+   "name": "To the Forgotten Ones!",
+   "local": "Aux oubliées et oubliés !",
+   "kind": "historic:memorial",
+   "at": [
+    2144.7,
+    746.2
+   ],
+   "lat": 48.850751,
+   "lon": 2.368283,
+   "known": true
+  },
+  {
+   "name": "Tombeau de Napoléon Ier",
+   "kind": "historic:tomb",
+   "at": [
+    -1940.5,
+    273.1
+   ],
+   "lat": 48.85503,
+   "lon": 2.312505,
+   "known": true
+  },
+  {
+   "name": "Tour de Jean-sans-Peur",
+   "kind": "historic:tower",
+   "at": [
+    663,
+    -752.1
+   ],
+   "lat": 48.864302,
+   "lon": 2.348052,
+   "known": true
+  },
+  {
+   "name": "Yılmaz Güney",
+   "kind": "historic:tomb",
+   "at": [
+    3598.8,
+    -529.9
+   ],
+   "lat": 48.862292,
+   "lon": 2.388137,
+   "known": true
+  },
+  {
+   "name": "Adath Shalom",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -3373,
+    590.9
+   ],
+   "lat": 48.852157,
+   "lon": 2.292946,
+   "known": true
+  },
+  {
+   "name": "Basilique Notre-Dame du Perpétuel Secours",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    3504.5,
+    -469.6
+   ],
+   "lat": 48.861747,
+   "lon": 2.386849,
+   "known": true
+  },
+  {
+   "name": "Basilique Sainte-Clotilde",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -1452.2,
+    -88.6
+   ],
+   "lat": 48.858301,
+   "lon": 2.319173,
+   "known": true
+  },
+  {
+   "name": "Cathédrale de la Sainte-Trinité",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -2781.6,
+    -484.8
+   ],
+   "lat": 48.861885,
+   "lon": 2.301021,
+   "known": true
+  },
+  {
+   "name": "Cathédrale Sainte-Croix de Paris des Arméniens",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    1576.3,
+    -380.5
+   ],
+   "lat": 48.860941,
+   "lon": 2.360523,
+   "known": true
+  },
+  {
+   "name": "Cathédrale Ukrainienne Saint-Vladimir-le-Grand",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -592.8,
+    307.8
+   ],
+   "lat": 48.854716,
+   "lon": 2.330907,
+   "known": true
+  },
+  {
+   "name": "Chapel of Our Lady of the Miraculous Medal",
+   "local": "Chapelle Notre-Dame de la Médaille Miraculeuse",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -1173,
+    749.9
+   ],
+   "lat": 48.850718,
+   "lon": 2.322985,
+   "known": true
+  },
+  {
+   "name": "Chapelle de l'Épiphanie",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -1168.4,
+    625.5
+   ],
+   "lat": 48.851843,
+   "lon": 2.323048,
+   "known": true
+  },
+  {
+   "name": "Chapelle de l'Humanité",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    1682.5,
+    -31.4
+   ],
+   "lat": 48.857784,
+   "lon": 2.361972,
+   "known": true
+  },
+  {
+   "name": "Chapelle Saint-Louis",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -2595.3,
+    527.3
+   ],
+   "lat": 48.852731,
+   "lon": 2.303565,
+   "known": true
+  },
+  {
+   "name": "Chapelle Saint-Symphorien",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -371.9,
+    392.6
+   ],
+   "lat": 48.853949,
+   "lon": 2.333922,
+   "known": true
+  },
+  {
+   "name": "Chapelle Saint-Vincent-de-Paul",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -2442.9,
+    -145.8
+   ],
+   "lat": 48.858819,
+   "lon": 2.305646,
+   "known": true
+  },
+  {
+   "name": "Église Américaine",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -2349.4,
+    -508.1
+   ],
+   "lat": 48.862095,
+   "lon": 2.306922,
+   "known": true
+  },
+  {
+   "name": "Église du Bon Secours",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    3484.3,
+    610.3
+   ],
+   "lat": 48.851981,
+   "lon": 2.386573,
+   "known": true
+  },
+  {
+   "name": "Église évangélique baptiste",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -712.2,
+    -156.9
+   ],
+   "lat": 48.858919,
+   "lon": 2.329276,
+   "known": true
+  },
+  {
+   "name": "Église Luthérienne des Billettes",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    1186.2,
+    -49.4
+   ],
+   "lat": 48.857946,
+   "lon": 2.355196,
+   "known": true
+  },
+  {
+   "name": "Église Luthérienne Saint-Jean",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -2265.7,
+    4.8
+   ],
+   "lat": 48.857457,
+   "lon": 2.308066,
+   "known": true
+  },
+  {
+   "name": "Église Notre-Dame d'Espérance",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    2598.2,
+    194.5
+   ],
+   "lat": 48.855741,
+   "lon": 2.374474,
+   "known": true
+  },
+  {
+   "name": "Église Notre-Dame-des-Blancs-Manteaux",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    1371.4,
+    -155.6
+   ],
+   "lat": 48.858907,
+   "lon": 2.357724,
+   "known": true
+  },
+  {
+   "name": "Église Saint-Ambroise",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    2714.7,
+    -421.9
+   ],
+   "lat": 48.861315,
+   "lon": 2.376065,
+   "known": true
+  },
+  {
+   "name": "Église Saint-Denis du Saint-Sacrement",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    1905,
+    -273.2
+   ],
+   "lat": 48.859971,
+   "lon": 2.36501,
+   "known": true
+  },
+  {
+   "name": "Église Saint-Eustache",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    451.5,
+    -661
+   ],
+   "lat": 48.863478,
+   "lon": 2.345165,
+   "known": true
+  },
+  {
+   "name": "Église Saint-François-Xavier",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -1884.9,
+    766.2
+   ],
+   "lat": 48.850571,
+   "lon": 2.313264,
+   "known": true
+  },
+  {
+   "name": "Église Saint-Germain des Prés",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -326.5,
+    392.2
+   ],
+   "lat": 48.853953,
+   "lon": 2.334542,
+   "known": true
+  },
+  {
+   "name": "Église Saint-Germain l'Auxerrois",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    167.1,
+    -221.2
+   ],
+   "lat": 48.8595,
+   "lon": 2.341282,
+   "known": true
+  },
+  {
+   "name": "Église Saint-Gervais",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    1144.4,
+    217.9
+   ],
+   "lat": 48.85553,
+   "lon": 2.354625,
+   "known": true
+  },
+  {
+   "name": "Église Saint-Ignace",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -933.6,
+    766.5
+   ],
+   "lat": 48.850568,
+   "lon": 2.326254,
+   "known": true
+  },
+  {
+   "name": "Église Saint-Julien-le-Pauvre",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    599.4,
+    606.2
+   ],
+   "lat": 48.852018,
+   "lon": 2.347183,
+   "known": true
+  },
+  {
+   "name": "Église Saint-Léon",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -3099.3,
+    732
+   ],
+   "lat": 48.85088,
+   "lon": 2.296683,
+   "known": true
+  },
+  {
+   "name": "Église Saint-Leu - Saint-Gilles",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    812.4,
+    -593.8
+   ],
+   "lat": 48.86287,
+   "lon": 2.350092,
+   "known": true
+  },
+  {
+   "name": "Église Saint-Louis-en-l'Île",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    1358.3,
+    682.8
+   ],
+   "lat": 48.851325,
+   "lon": 2.357546,
+   "known": true
+  },
+  {
+   "name": "Église Saint-Paul-Saint-Louis",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    1644.7,
+    311.8
+   ],
+   "lat": 48.85468,
+   "lon": 2.361456,
+   "known": true
+  },
+  {
+   "name": "Église Saint-Pierre du Gros Caillou",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -2486.8,
+    -263.8
+   ],
+   "lat": 48.859886,
+   "lon": 2.305046,
+   "known": true
+  },
+  {
+   "name": "Église Saint-Séverin",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    485.3,
+    596.7
+   ],
+   "lat": 48.852104,
+   "lon": 2.345625,
+   "known": true
+  },
+  {
+   "name": "Église Saint-Sulpice",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -298,
+    718.9
+   ],
+   "lat": 48.850998,
+   "lon": 2.334931,
+   "known": true
+  },
+  {
+   "name": "Église Saint-Thomas d'Aquin",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -836.2,
+    123.1
+   ],
+   "lat": 48.856386,
+   "lon": 2.327583,
+   "known": true
+  },
+  {
+   "name": "Église Sainte-Marguerite",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    3100.2,
+    506
+   ],
+   "lat": 48.852924,
+   "lon": 2.381328,
+   "known": true
+  },
+  {
+   "name": "Saint-Merri",
+   "local": "Église Saint-Merri",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    860.3,
+    -170.4
+   ],
+   "lat": 48.859041,
+   "lon": 2.350746,
+   "known": true
+  },
+  {
+   "name": "Synagogue Charles Liché",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    2016.4,
+    235.5
+   ],
+   "lat": 48.855371,
+   "lon": 2.366531,
+   "known": true
+  },
+  {
+   "name": "Synagogue de la rue des Tournelles",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    2051.3,
+    242.3
+   ],
+   "lat": 48.855308,
+   "lon": 2.367008,
+   "known": true
+  },
+  {
+   "name": "Synagogue Don Isaac Abravanel",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    2731.7,
+    164.6
+   ],
+   "lat": 48.856011,
+   "lon": 2.376298,
+   "known": true
+  },
+  {
+   "name": "Synagogue Etz Haim-Beit Hamidrach",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    2941.5,
+    213.8
+   ],
+   "lat": 48.855566,
+   "lon": 2.379162,
+   "known": true
+  },
+  {
+   "name": "Temple de l'Oratoire du Louvre",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    70.4,
+    -458.6
+   ],
+   "lat": 48.861647,
+   "lon": 2.339961,
+   "known": true
+  },
+  {
+   "name": "Temple de Pentemont",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -1247.9,
+    106.6
+   ],
+   "lat": 48.856536,
+   "lon": 2.321962,
+   "known": true
+  },
+  {
+   "name": "Temple du Marais",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    1994.3,
+    461.8
+   ],
+   "lat": 48.853323,
+   "lon": 2.366229,
+   "known": true
+  },
+  {
+   "name": "Temple protestant du Foyer de l'Âme",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    2247.1,
+    176.1
+   ],
+   "lat": 48.855908,
+   "lon": 2.369681,
+   "known": true
+  },
+  {
+   "name": "Aktéon Théâtre",
+   "kind": "amenity:theatre",
+   "at": [
+    2866.9,
+    -469
+   ],
+   "lat": 48.861741,
+   "lon": 2.378143,
+   "known": true
+  },
+  {
+   "name": "Café de la Danse",
+   "kind": "amenity:theatre",
+   "at": [
+    2481.2,
+    372.3
+   ],
+   "lat": 48.854133,
+   "lon": 2.372878,
+   "known": true
+  },
+  {
+   "name": "Café de la Gare",
+   "kind": "amenity:theatre",
+   "at": [
+    1038.6,
+    -255
+   ],
+   "lat": 48.859806,
+   "lon": 2.353181,
+   "known": true
+  },
+  {
+   "name": "Chaillot Theater",
+   "local": "Théâtre de Chaillot",
+   "kind": "amenity:theatre",
+   "at": [
+    -3694.6,
+    -572.6
+   ],
+   "lat": 48.862678,
+   "lon": 2.288555,
+   "known": true
+  },
+  {
+   "name": "Cirque d'Hiver",
+   "kind": "amenity:theatre",
+   "at": [
+    2080.2,
+    -649.1
+   ],
+   "lat": 48.86337,
+   "lon": 2.367403,
+   "known": true
+  },
+  {
+   "name": "Comédie Bastille",
+   "kind": "amenity:theatre",
+   "at": [
+    2276.2,
+    -154.3
+   ],
+   "lat": 48.858895,
+   "lon": 2.370078,
+   "known": true
+  },
+  {
+   "name": "Le Bataclan",
+   "kind": "amenity:theatre",
+   "at": [
+    2317.8,
+    -612.1
+   ],
+   "lat": 48.863036,
+   "lon": 2.370647,
+   "known": true
+  },
+  {
+   "name": "Le Duc des Lombards",
+   "kind": "amenity:theatre",
+   "at": [
+    703.5,
+    -242.5
+   ],
+   "lat": 48.859693,
+   "lon": 2.348605,
+   "known": true
+  },
+  {
+   "name": "Le Point Virgule",
+   "kind": "amenity:theatre",
+   "at": [
+    1306.3,
+    -43.7
+   ],
+   "lat": 48.857895,
+   "lon": 2.356835,
+   "known": true
+  },
+  {
+   "name": "Ménagerie de Verre",
+   "kind": "amenity:theatre",
+   "at": [
+    2773.4,
+    -627.5
+   ],
+   "lat": 48.863175,
+   "lon": 2.376866,
+   "known": true
+  },
+  {
+   "name": "Opéra Bastille",
+   "kind": "amenity:theatre",
+   "at": [
+    2309.2,
+    622.2
+   ],
+   "lat": 48.851873,
+   "lon": 2.370529,
+   "known": true
+  },
+  {
+   "name": "Théâtre Artistic Athévains",
+   "kind": "amenity:theatre",
+   "at": [
+    3070.3,
+    95.4
+   ],
+   "lat": 48.856637,
+   "lon": 2.380921,
+   "known": true
+  },
+  {
+   "name": "Théâtre Chochotte",
+   "kind": "amenity:theatre",
+   "at": [
+    210.2,
+    454.8
+   ],
+   "lat": 48.853387,
+   "lon": 2.341871,
+   "known": true
+  },
+  {
+   "name": "Théâtre de la Bastille",
+   "kind": "amenity:theatre",
+   "at": [
+    2679.2,
+    184.9
+   ],
+   "lat": 48.855828,
+   "lon": 2.37558,
+   "known": true
+  },
+  {
+   "name": "Théâtre de la Huchette",
+   "kind": "amenity:theatre",
+   "at": [
+    465.8,
+    496.8
+   ],
+   "lat": 48.853007,
+   "lon": 2.345359,
+   "known": true
+  },
+  {
+   "name": "Théâtre de la Main d'Or",
+   "kind": "amenity:theatre",
+   "at": [
+    2856.1,
+    577.2
+   ],
+   "lat": 48.85228,
+   "lon": 2.377995,
+   "known": true
+  },
+  {
+   "name": "Théâtre de la Tour Eiffel",
+   "kind": "amenity:theatre",
+   "at": [
+    -2777.1,
+    -125.3
+   ],
+   "lat": 48.858633,
+   "lon": 2.301083,
+   "known": true
+  },
+  {
+   "name": "Théâtre de la Ville",
+   "kind": "amenity:theatre",
+   "at": [
+    665,
+    24.4
+   ],
+   "lat": 48.85728,
+   "lon": 2.348079,
+   "known": true
+  },
+  {
+   "name": "Théâtre du Châtelet",
+   "kind": "amenity:theatre",
+   "at": [
+    534.3,
+    -35.8
+   ],
+   "lat": 48.857824,
+   "lon": 2.346294,
+   "known": true
+  },
+  {
+   "name": "Théâtre du Temps",
+   "kind": "amenity:theatre",
+   "at": [
+    3116.1,
+    -287.7
+   ],
+   "lat": 48.860102,
+   "lon": 2.381546,
+   "known": true
+  },
+  {
+   "name": "Théâtre du Vieux-Colombier",
+   "kind": "amenity:theatre",
+   "at": [
+    -644.3,
+    647.1
+   ],
+   "lat": 48.851648,
+   "lon": 2.330203,
+   "known": true
+  },
+  {
+   "name": "Théâtre Essaïon",
+   "kind": "amenity:theatre",
+   "at": [
+    1044.4,
+    -241.9
+   ],
+   "lat": 48.859687,
+   "lon": 2.353259,
+   "known": true
+  },
+  {
+   "name": "Théâtre Les Blancs Manteaux",
+   "kind": "amenity:theatre",
+   "at": [
+    1347.4,
+    -136.3
+   ],
+   "lat": 48.858733,
+   "lon": 2.357397,
+   "known": true
+  },
+  {
+   "name": "École du Louvre",
+   "kind": "amenity:university",
+   "at": [
+    -587.9,
+    -379.6
+   ],
+   "lat": 48.860933,
+   "lon": 2.330974,
+   "known": true
+  },
+  {
+   "name": "École nationale supérieure d'architecture Paris-Malaquais",
+   "kind": "amenity:university",
+   "at": [
+    -388.4,
+    86
+   ],
+   "lat": 48.856723,
+   "lon": 2.333696,
+   "known": true
+  },
+  {
+   "name": "École nationale supérieure des beaux-arts",
+   "kind": "amenity:university",
+   "at": [
+    -354,
+    80.8
+   ],
+   "lat": 48.856769,
+   "lon": 2.334167,
+   "known": true
+  },
+  {
+   "name": "École Supérieure d'Art Dramatique de Paris",
+   "kind": "amenity:university",
+   "at": [
+    478.6,
+    -525.7
+   ],
+   "lat": 48.862254,
+   "lon": 2.345534,
+   "known": true
+  },
+  {
+   "name": "Institut d'Études Politiques",
+   "kind": "amenity:university",
+   "at": [
+    -89.2,
+    558.8
+   ],
+   "lat": 48.852447,
+   "lon": 2.337782,
+   "known": true
+  },
+  {
+   "name": "Institut d'études politiques de Paris - site Richard Descoings",
+   "kind": "amenity:university",
+   "at": [
+    -844.9,
+    542.4
+   ],
+   "lat": 48.852595,
+   "lon": 2.327464,
+   "known": true
+  },
+  {
+   "name": "Maison de la Recherche",
+   "kind": "amenity:university",
+   "at": [
+    184.2,
+    548.6
+   ],
+   "lat": 48.852539,
+   "lon": 2.341515,
+   "known": true
+  },
+  {
+   "name": "Maison de la Recherche - INaLCO",
+   "kind": "amenity:university",
+   "at": [
+    -467.7,
+    -34.1
+   ],
+   "lat": 48.857809,
+   "lon": 2.332614,
+   "known": true
+  },
+  {
+   "name": "Paris Cité University",
+   "local": "Université Paris Cité",
+   "kind": "amenity:university",
+   "at": [
+    142.4,
+    655
+   ],
+   "lat": 48.851577,
+   "lon": 2.340945,
+   "known": true
+  },
+  {
+   "name": "SciencesPo Campus 1",
+   "kind": "amenity:university",
+   "at": [
+    -780.6,
+    145.5
+   ],
+   "lat": 48.856184,
+   "lon": 2.328342,
+   "known": true
+  },
+  {
+   "name": "Siège de Sorbonne Université",
+   "kind": "amenity:university",
+   "at": [
+    126.5,
+    712.8
+   ],
+   "lat": 48.851054,
+   "lon": 2.340728,
+   "known": true
+  },
+  {
+   "name": "UFR Odontologie de l'Université Paris Cité",
+   "kind": "amenity:university",
+   "at": [
+    -224.2,
+    743.4
+   ],
+   "lat": 48.850777,
+   "lon": 2.33594,
+   "known": true
+  },
+  {
+   "name": "Université Paris Cité – Campus Saint-Germain-des-Prés",
+   "kind": "amenity:university",
+   "at": [
+    -534,
+    256.7
+   ],
+   "lat": 48.855179,
+   "lon": 2.331709,
+   "known": true
+  },
+  {
+   "name": "Université PSL",
+   "kind": "amenity:university",
+   "at": [
+    -82.3,
+    313.1
+   ],
+   "lat": 48.854668,
+   "lon": 2.337876,
+   "known": true
+  },
+  {
+   "name": "Université Sorbonne Nouvelle - Paris 3",
+   "kind": "amenity:university",
+   "at": [
+    205.9,
+    776.6
+   ],
+   "lat": 48.850477,
+   "lon": 2.341811,
+   "known": true
+  },
+  {
+   "name": "Bibliothèque de l'Arsenal",
+   "kind": "amenity:library",
+   "at": [
+    1794.2,
+    800.1
+   ],
+   "lat": 48.850265,
+   "lon": 2.363497,
+   "known": true
+  },
+  {
+   "name": "Bibliothèque de l'Hôtel de Ville",
+   "kind": "amenity:library",
+   "at": [
+    1040.1,
+    86.3
+   ],
+   "lat": 48.85672,
+   "lon": 2.353202,
+   "known": true
+  },
+  {
+   "name": "Bibliothèque de SciencesPo",
+   "kind": "amenity:library",
+   "at": [
+    -750.6,
+    364.8
+   ],
+   "lat": 48.854201,
+   "lon": 2.328751,
+   "known": true
+  },
+  {
+   "name": "Bibliothèque des Amis de l'instruction",
+   "kind": "amenity:library",
+   "at": [
+    1893,
+    -115.2
+   ],
+   "lat": 48.858542,
+   "lon": 2.364846,
+   "known": true
+  },
+  {
+   "name": "Bibliothèque du cinéma François-Truffaut",
+   "kind": "amenity:library",
+   "at": [
+    420.2,
+    -544.3
+   ],
+   "lat": 48.862422,
+   "lon": 2.344737,
+   "known": true
+  },
+  {
+   "name": "Bibliothèque du protestantisme français",
+   "kind": "amenity:library",
+   "at": [
+    -685.8,
+    391.1
+   ],
+   "lat": 48.853963,
+   "lon": 2.329636,
+   "known": true
+  },
+  {
+   "name": "Bibliothèque Forney",
+   "kind": "amenity:library",
+   "at": [
+    1460.7,
+    456.2
+   ],
+   "lat": 48.853374,
+   "lon": 2.358943,
+   "known": true
+  },
+  {
+   "name": "Bibliothèque Heure Joyeuse",
+   "kind": "amenity:library",
+   "at": [
+    436.5,
+    607
+   ],
+   "lat": 48.852011,
+   "lon": 2.34496,
+   "known": true
+  },
+  {
+   "name": "Bibliothèque historique de la Ville de Paris",
+   "kind": "amenity:library",
+   "at": [
+    1675.8,
+    66.2
+   ],
+   "lat": 48.856901,
+   "lon": 2.361881,
+   "known": true
+  },
+  {
+   "name": "Bibliothèque Mazarine",
+   "kind": "amenity:library",
+   "at": [
+    -120.2,
+    25.3
+   ],
+   "lat": 48.857271,
+   "lon": 2.337359,
+   "known": true
+  },
+  {
+   "name": "Bibliothèque Polonaise de Paris",
+   "kind": "amenity:library",
+   "at": [
+    1221.3,
+    683.2
+   ],
+   "lat": 48.851321,
+   "lon": 2.355675,
+   "known": true
+  },
+  {
+   "name": "Bibliothèque Serpente",
+   "kind": "amenity:library",
+   "at": [
+    186.5,
+    552.7
+   ],
+   "lat": 48.852502,
+   "lon": 2.341547,
+   "known": true
+  },
+  {
+   "name": "Bibliothèque Toni Morrison",
+   "kind": "amenity:library",
+   "at": [
+    2942,
+    -302.5
+   ],
+   "lat": 48.860236,
+   "lon": 2.379168,
+   "known": true
+  },
+  {
+   "name": "BIU Santé Médecine",
+   "kind": "amenity:library",
+   "at": [
+    160.1,
+    649.1
+   ],
+   "lat": 48.85163,
+   "lon": 2.341186,
+   "known": true
+  },
+  {
+   "name": "Médiathèque de la Canopée la fontaine",
+   "kind": "amenity:library",
+   "at": [
+    572.7,
+    -547.2
+   ],
+   "lat": 48.862449,
+   "lon": 2.34682,
+   "known": true
+  },
+  {
+   "name": "Médiathèque musicale de Paris",
+   "kind": "amenity:library",
+   "at": [
+    497.2,
+    -573.2
+   ],
+   "lat": 48.862684,
+   "lon": 2.345789,
+   "known": true
+  },
+  {
+   "name": "Médiathèque Violette Leduc",
+   "kind": "amenity:library",
+   "at": [
+    3303.3,
+    657.1
+   ],
+   "lat": 48.851558,
+   "lon": 2.384102,
+   "known": true
+  },
+  {
+   "name": "The American Library in Paris",
+   "kind": "amenity:library",
+   "at": [
+    -2925.8,
+    -154.5
+   ],
+   "lat": 48.858897,
+   "lon": 2.299053,
+   "known": true
+  },
+  {
+   "name": "Alma-Marceau",
+   "kind": "railway:station",
+   "at": [
+    -2835,
+    -814.7
+   ],
+   "lat": 48.864868,
+   "lon": 2.300292,
+   "known": true
+  },
+  {
+   "name": "Assemblée Nationale",
+   "kind": "railway:station",
+   "at": [
+    -1305.8,
+    -340.1
+   ],
+   "lat": 48.860576,
+   "lon": 2.321171,
+   "known": true
+  },
+  {
+   "name": "Bastille",
+   "kind": "railway:station",
+   "at": [
+    2186.8,
+    499
+   ],
+   "lat": 48.852987,
+   "lon": 2.368858,
+   "known": true
+  },
+  {
+   "name": "Bir-Hakeim",
+   "kind": "railway:station",
+   "at": [
+    -3634.1,
+    399.2
+   ],
+   "lat": 48.85389,
+   "lon": 2.289381,
+   "known": true
+  },
+  {
+   "name": "Bréguet-Sabin",
+   "kind": "railway:station",
+   "at": [
+    2300.9,
+    95.6
+   ],
+   "lat": 48.856636,
+   "lon": 2.370416,
+   "known": true
+  },
+  {
+   "name": "Champ de Mars - Tour Eiffel",
+   "kind": "railway:station",
+   "at": [
+    -3606.7,
+    87.5
+   ],
+   "lat": 48.856708,
+   "lon": 2.289756,
+   "known": true
+  },
+  {
+   "name": "Charonne",
+   "kind": "railway:station",
+   "at": [
+    3391.4,
+    305.1
+   ],
+   "lat": 48.854741,
+   "lon": 2.385304,
+   "known": true
+  },
+  {
+   "name": "Châtelet",
+   "kind": "railway:station",
+   "at": [
+    616,
+    -141.3
+   ],
+   "lat": 48.858778,
+   "lon": 2.347411,
+   "known": true
+  },
+  {
+   "name": "Châtelet - Les Halles",
+   "kind": "railway:station",
+   "at": [
+    589.2,
+    -457.5
+   ],
+   "lat": 48.861637,
+   "lon": 2.347044,
+   "known": true
+  },
+  {
+   "name": "Chemin Vert",
+   "kind": "railway:station",
+   "at": [
+    2134.3,
+    6.3
+   ],
+   "lat": 48.857443,
+   "lon": 2.368141,
+   "known": true
+  },
+  {
+   "name": "Cité",
+   "kind": "railway:station",
+   "at": [
+    625.6,
+    240.6
+   ],
+   "lat": 48.855325,
+   "lon": 2.347542,
+   "known": true
+  },
+  {
+   "name": "Cluny-La Sorbonne",
+   "kind": "railway:station",
+   "at": [
+    377.8,
+    708.4
+   ],
+   "lat": 48.851094,
+   "lon": 2.344159,
+   "known": true
+  },
+  {
+   "name": "Dupleix",
+   "kind": "railway:station",
+   "at": [
+    -3320.7,
+    784
+   ],
+   "lat": 48.85041,
+   "lon": 2.293661,
+   "known": true
+  },
+  {
+   "name": "École Militaire",
+   "kind": "railway:station",
+   "at": [
+    -2411.6,
+    313.5
+   ],
+   "lat": 48.854665,
+   "lon": 2.306073,
+   "known": true
+  },
+  {
+   "name": "Étienne Marcel",
+   "kind": "railway:station",
+   "at": [
+    734.6,
+    -704.6
+   ],
+   "lat": 48.863872,
+   "lon": 2.34903,
+   "known": true
+  },
+  {
+   "name": "Faidherbe — Chaligny",
+   "kind": "railway:station",
+   "at": [
+    3312.1,
+    811.5
+   ],
+   "lat": 48.850161,
+   "lon": 2.384222,
+   "known": true
+  },
+  {
+   "name": "Filles du Calvaire",
+   "kind": "railway:station",
+   "at": [
+    2023.8,
+    -643.5
+   ],
+   "lat": 48.863319,
+   "lon": 2.366632,
+   "known": true
+  },
+  {
+   "name": "Hôtel de Ville",
+   "kind": "railway:station",
+   "at": [
+    918.4,
+    -4.5
+   ],
+   "lat": 48.857541,
+   "lon": 2.35154,
+   "known": true
+  },
+  {
+   "name": "Iéna",
+   "kind": "railway:station",
+   "at": [
+    -3315.4,
+    -786.5
+   ],
+   "lat": 48.864613,
+   "lon": 2.293734,
+   "known": true
+  },
+  {
+   "name": "Invalides",
+   "kind": "railway:station",
+   "at": [
+    -1842.9,
+    -588.9
+   ],
+   "lat": 48.862826,
+   "lon": 2.313837,
+   "known": true
+  },
+  {
+   "name": "La Tour Maubourg",
+   "kind": "railway:station",
+   "at": [
+    -2100.3,
+    -6.7
+   ],
+   "lat": 48.85756,
+   "lon": 2.310323,
+   "known": true
+  },
+  {
+   "name": "Ledru-Rollin",
+   "kind": "railway:station",
+   "at": [
+    2711.9,
+    686.2
+   ],
+   "lat": 48.851295,
+   "lon": 2.376027,
+   "known": true
+  },
+  {
+   "name": "Les Halles",
+   "kind": "railway:station",
+   "at": [
+    517.1,
+    -547.9
+   ],
+   "lat": 48.862455,
+   "lon": 2.34606,
+   "known": true
+  },
+  {
+   "name": "Louvre - Rivoli",
+   "kind": "railway:station",
+   "at": [
+    156.1,
+    -365.9
+   ],
+   "lat": 48.860809,
+   "lon": 2.341132,
+   "known": true
+  },
+  {
+   "name": "Mabillon",
+   "kind": "railway:station",
+   "at": [
+    -297.4,
+    510.2
+   ],
+   "lat": 48.852886,
+   "lon": 2.334939,
+   "known": true
+  },
+  {
+   "name": "Maubert - Mutualité",
+   "kind": "railway:station",
+   "at": [
+    690.7,
+    822.1
+   ],
+   "lat": 48.850065,
+   "lon": 2.34843,
+   "known": true
+  },
+  {
+   "name": "Musée d'Orsay",
+   "kind": "railway:station",
+   "at": [
+    -958.8,
+    -341.5
+   ],
+   "lat": 48.860589,
+   "lon": 2.32591,
+   "known": true
+  },
+  {
+   "name": "Oberkampf",
+   "kind": "railway:station",
+   "at": [
+    2228.2,
+    -731.2
+   ],
+   "lat": 48.864112,
+   "lon": 2.369423,
+   "known": true
+  },
+  {
+   "name": "Odéon",
+   "kind": "railway:station",
+   "at": [
+    27.1,
+    574.5
+   ],
+   "lat": 48.852304,
+   "lon": 2.339371,
+   "known": true
+  },
+  {
+   "name": "Palais Royal - Musée du Louvre",
+   "kind": "railway:station",
+   "at": [
+    -216.6,
+    -551.8
+   ],
+   "lat": 48.862491,
+   "lon": 2.336043,
+   "known": true
+  },
+  {
+   "name": "Père Lachaise",
+   "kind": "railway:station",
+   "at": [
+    3545.8,
+    -599.7
+   ],
+   "lat": 48.862924,
+   "lon": 2.387413,
+   "known": true
+  },
+  {
+   "name": "Pont de l'Alma",
+   "kind": "railway:station",
+   "at": [
+    -2857,
+    -558.2
+   ],
+   "lat": 48.862548,
+   "lon": 2.299992,
+   "known": true
+  },
+  {
+   "name": "Pont Marie",
+   "kind": "railway:station",
+   "at": [
+    1288.3,
+    410.5
+   ],
+   "lat": 48.853787,
+   "lon": 2.356591,
+   "known": true
+  },
+  {
+   "name": "Pont Neuf",
+   "kind": "railway:station",
+   "at": [
+    235.9,
+    -119.2
+   ],
+   "lat": 48.858578,
+   "lon": 2.34222,
+   "known": true
+  },
+  {
+   "name": "Rambuteau",
+   "kind": "railway:station",
+   "at": [
+    1082.9,
+    -471.6
+   ],
+   "lat": 48.861765,
+   "lon": 2.353785,
+   "known": true
+  },
+  {
+   "name": "Richard Lenoir",
+   "kind": "railway:station",
+   "at": [
+    2420.6,
+    -300.5
+   ],
+   "lat": 48.860218,
+   "lon": 2.37205,
+   "known": true
+  },
+  {
+   "name": "Rue des Boulets",
+   "kind": "railway:station",
+   "at": [
+    3646.8,
+    543.9
+   ],
+   "lat": 48.852581,
+   "lon": 2.388791,
+   "known": true
+  },
+  {
+   "name": "Rue du Bac",
+   "kind": "railway:station",
+   "at": [
+    -968.7,
+    256.4
+   ],
+   "lat": 48.855181,
+   "lon": 2.325774,
+   "known": true
+  },
+  {
+   "name": "Rue Saint-Maur",
+   "kind": "railway:station",
+   "at": [
+    2964.9,
+    -755.8
+   ],
+   "lat": 48.864335,
+   "lon": 2.379482,
+   "known": true
+  },
+  {
+   "name": "Saint-Ambroise",
+   "kind": "railway:station",
+   "at": [
+    2616.6,
+    -391.8
+   ],
+   "lat": 48.861043,
+   "lon": 2.374726,
+   "known": true
+  },
+  {
+   "name": "Saint-François-Xavier",
+   "kind": "railway:station",
+   "at": [
+    -1800.2,
+    668.8
+   ],
+   "lat": 48.851452,
+   "lon": 2.314421,
+   "known": true
+  },
+  {
+   "name": "Saint-Germain-des-Prés",
+   "kind": "railway:station",
+   "at": [
+    -331.7,
+    427.9
+   ],
+   "lat": 48.85363,
+   "lon": 2.334471,
+   "known": true
+  },
+  {
+   "name": "Saint-Michel",
+   "kind": "railway:station",
+   "at": [
+    330.2,
+    465.9
+   ],
+   "lat": 48.853286,
+   "lon": 2.343508,
+   "known": true
+  },
+  {
+   "name": "Saint-Michel Notre-Dame",
+   "kind": "railway:station",
+   "at": [
+    496.9,
+    458.5
+   ],
+   "lat": 48.853354,
+   "lon": 2.345784,
+   "known": true
+  },
+  {
+   "name": "Saint-Paul",
+   "kind": "railway:station",
+   "at": [
+    1567.9,
+    233.9
+   ],
+   "lat": 48.855384,
+   "lon": 2.360407,
+   "known": true
+  },
+  {
+   "name": "Saint-Sébastien - Froissart",
+   "kind": "railway:station",
+   "at": [
+    2067.9,
+    -407.1
+   ],
+   "lat": 48.861182,
+   "lon": 2.367234,
+   "known": true
+  },
+  {
+   "name": "Saint-Sulpice",
+   "kind": "railway:station",
+   "at": [
+    -607.7,
+    707.6
+   ],
+   "lat": 48.851101,
+   "lon": 2.330703,
+   "known": true
+  },
+  {
+   "name": "Sèvres-Babylone",
+   "kind": "railway:station",
+   "at": [
+    -879.5,
+    690.9
+   ],
+   "lat": 48.851252,
+   "lon": 2.326992,
+   "known": true
+  },
+  {
+   "name": "Solférino",
+   "kind": "railway:station",
+   "at": [
+    -1172.8,
+    -127.7
+   ],
+   "lat": 48.858655,
+   "lon": 2.322987,
+   "known": true
+  },
+  {
+   "name": "Sully - Morland",
+   "kind": "railway:station",
+   "at": [
+    1671.2,
+    675
+   ],
+   "lat": 48.851395,
+   "lon": 2.361817,
+   "known": true
+  },
+  {
+   "name": "Tuileries",
+   "kind": "railway:station",
+   "at": [
+    -686.2,
+    -776.2
+   ],
+   "lat": 48.864519,
+   "lon": 2.329631,
+   "known": true
+  },
+  {
+   "name": "Varenne",
+   "kind": "railway:station",
+   "at": [
+    -1760.4,
+    140.9
+   ],
+   "lat": 48.856226,
+   "lon": 2.314965,
+   "known": true
+  },
+  {
+   "name": "Voltaire",
+   "kind": "railway:station",
+   "at": [
+    2989.9,
+    -75.1
+   ],
+   "lat": 48.858179,
+   "lon": 2.379822,
+   "known": true
+  },
+  {
+   "name": "Louvre",
+   "kind": "public_transport:station",
+   "at": [
+    -540.5,
+    -287.5
+   ],
+   "lat": 48.8601,
+   "lon": 2.331621,
+   "known": true
+  },
+  {
+   "name": "Pont Neuf",
+   "kind": "public_transport:station",
+   "at": [
+    208,
+    -129.9
+   ],
+   "lat": 48.858675,
+   "lon": 2.341839,
+   "known": true
+  },
+  {
+   "name": "Saint-Michel Notre-Dame",
+   "kind": "public_transport:station",
+   "at": [
+    451.9,
+    480.2
+   ],
+   "lat": 48.853157,
+   "lon": 2.345171,
+   "known": true
+  },
+  {
+   "name": "Jardin Albert-Schweitzer",
+   "kind": "leisure:park",
+   "at": [
+    1383.7,
+    407.2
+   ],
+   "lat": 48.853818,
+   "lon": 2.357892,
+   "known": true
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+  "verb": "list",
+  "description": "Every worldlet and worldlike by name: what it is, its core, its inputs with their defaults (the catalogue you were given first, as it is now — with what you have kept since).",
+  "predicate": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  }
+}

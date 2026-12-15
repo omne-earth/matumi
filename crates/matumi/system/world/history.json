@@ -1,0 +1,10 @@
+{
+  "verb": "history",
+  "description": "The changes applied to the world in this conversation, in order, each with its plan — and where you stand among them: what undo would take back next, what redo would make again.",
+  "predicate": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,24 @@
+[package]
+name = "matumi"
+description = "matumi's core: the world as code (a world file and its inventory, resolved, checked, planned against another), and all of her that is not the browser"
+edition.workspace = true
+version.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+hcl-rs = "0.20.2"
+serde = { version = "1", features = ["derive"] }
+# (objects in the order they are written, as JSON.stringify keeps them: the prompt the same bytes the page made)
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+# (the CLI that makes the page's glue is the build toolbox's: the library must match it exactly)
+wasm-bindgen = "=0.2.130"
+# (Promises awaited in Rust: the shim's host — a provider asked, a thing made, a change drawn — the versions the
+# vendored crates hold, each held to wasm-bindgen's)
+wasm-bindgen-futures = "=0.4.80"
+js-sys = "=0.3.107"
+# (the IPA as the voice reads it, in NFD: the mouth's shapes by its codepoints)
+unicode-normalization = "=0.1.26"

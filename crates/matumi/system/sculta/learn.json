@@ -1,0 +1,21 @@
+{
+  "verb": "learn",
+  "description": "Read topics of the language and its craft, whole (its core's own words and its guide's, as they are): what you read stays with you for the conversation. Read what a thing needs before you write it; several topics are one call.",
+  "predicate": {
+    "type": "object",
+    "properties": {
+      "topics": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 12,
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "topics"
+    ],
+    "additionalProperties": false
+  }
+}
