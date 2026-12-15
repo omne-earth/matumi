@@ -868,6 +868,12 @@ const modelsAt = (role) => {
   const code = new URL(`${pageBase()}models/${role}/`, location.href).href;
   return { code, files: filesBase ? `${filesBase.replace(/\/?$/, "/")}models/${role}/` : code };
 };
+// (how many threads a core's pool made, as its steps said it — "7 threads up" — and, where none, whether the page was
+// isolated: shared memory, threads, need it)
+const threadsSaid = (steps, isolated) => {
+  const n = Math.max(0, ...(steps ?? []).map((s) => Number(/^(\d+) threads up$/.exec(s)?.[1] ?? 0)));
+  return n ? `${n} threads` : isolated ? "1 thread" : "1 thread, not isolated";
+};
 /// A worker of this shim's started: its role, its models' folders (their code, their files).
 function workerOf(role) {
   const { code, files } = modelsAt(role);
@@ -915,7 +921,7 @@ export const { mouthOf } = (() => {
       worker.onmessage = ({ data }) => {
         if (data.type === "step") state.steps.push(data.step);
         else if (data.type === "progress") told("wait", data.total ? `loading ${Math.round((100 * data.done) / data.total)}%` : "loading");
-        else if (data.type === "loaded") { Object.assign(state, { loaded: true, voice: data.voice, dtype: data.dtype, isolated: data.isolated }); told("on", voiceLabel(data.voice)); ok(); }
+        else if (data.type === "loaded") { Object.assign(state, { loaded: true, voice: data.voice, dtype: data.dtype, isolated: data.isolated }); told("on", `${voiceLabel(data.voice)} · ${threadsSaid(state.steps, data.isolated)}`); ok(); }
         else if (data.type === "memory") { for (const w of memoryWaits.splice(0)) w(data); }
         else if (data.type === "failed") { state.failed = data.message; told("bad", "failed"); no(new Error(data.message)); }
         else if (data.type === "said") { const a = asked.get(data.id); asked.delete(data.id); if (a) (data.error ? a.no(new Error(data.error)) : a.ok(data)); }
@@ -1020,7 +1026,7 @@ export const { earOf } = (() => {
       worker.onmessage = ({ data }) => {
         if (data.type === "step") state.steps.push(data.step);
         else if (data.type === "progress") told("wait", data.total ? `loading ${Math.round((100 * data.done) / data.total)}%` : "loading");
-        else if (data.type === "loaded") { Object.assign(state, { loaded: true, model: data.model, dtype: data.dtype, isolated: data.isolated }); told("on", "loaded"); ok(); }
+        else if (data.type === "loaded") { Object.assign(state, { loaded: true, model: data.model, dtype: data.dtype, isolated: data.isolated }); told("on", `loaded · ${threadsSaid(state.steps, data.isolated)}`); ok(); }
         else if (data.type === "memory") { for (const w of memoryWaits.splice(0)) w(data); }
         else if (data.type === "failed") { state.failed = data.message; told("bad", "failed"); no(new Error(data.message)); }
         else if (data.type === "level") { if (state.speaking !== data.speaking) { state.speaking = data.speaking; level(data.speaking); } }
