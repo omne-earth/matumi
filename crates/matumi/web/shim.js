@@ -1793,25 +1793,25 @@ export async function mountMatumi(document = globalThis.document) {
       zoomTo(e.deltaY < 0 ? view.focus * f : view.focus / f);
     }, { passive: false });
     // (two fingers on a touch screen: drawn apart, the view toward what it looks at, as far as they part; brought
-    // together, away from it — the turn of one finger let be while two are down)
-    const touches = new Map();
+    // together, away from it — the turn of one finger let be while two are down. Read of touch events, as phones give
+    // two fingers alike; the browser's own zoom of the page kept from them)
     let pinched = 0;
-    const apart = () => { const [a, b] = [...touches.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
-    canvas.addEventListener("pointerdown", (e) => {
-      if (e.pointerType !== "touch") return;
-      touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (touches.size === 2) { drag = null; flight = null; pinched = apart(); }
-    });
-    canvas.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "touch" || !touches.has(e.pointerId)) return;
-      touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (touches.size !== 2 || !pinched) return;
-      const now = apart();
+    const apart = (ts) => Math.hypot(ts[0].clientX - ts[1].clientX, ts[0].clientY - ts[1].clientY);
+    canvas.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 2) { e.preventDefault(); drag = null; flight = null; pinched = apart(e.touches); }
+    }, { passive: false });
+    canvas.addEventListener("touchmove", (e) => {
+      if (e.touches.length !== 2) return;
+      e.preventDefault();
+      const now = apart(e.touches);
+      if (!pinched) { pinched = now; drag = null; return; }
       if (now > 0 && Math.abs(now - pinched) > 0.5) { zoomTo(view.focus * (pinched / now)); pinched = now; }
-    });
-    const lift = (e) => { if (!touches.delete(e.pointerId)) return; if (touches.size < 2) pinched = 0; };
-    canvas.addEventListener("pointerup", lift);
-    canvas.addEventListener("pointercancel", lift);
+    }, { passive: false });
+    const lift = (e) => { if (e.touches.length < 2) pinched = 0; };
+    canvas.addEventListener("touchend", lift);
+    canvas.addEventListener("touchcancel", lift);
+    // (Safari's own pinch of the page, which it gives whatever the page asks: not here)
+    for (const g of ["gesturestart", "gesturechange"]) document.addEventListener(g, (e) => e.preventDefault(), { passive: false });
     world.orbit = true;
     // the view brought somewhere, eased (two thirds of a second): the camera and what it turns about
     // moved together; a visitor's own drag takes the view back at once
