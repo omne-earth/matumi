@@ -1957,8 +1957,10 @@ export async function mountMatumi(document = globalThis.document) {
           // (to a little under the chat's edge: she may touch it, the chat over her)
           const to = (!chat.hidden && !chat.classList.contains("folded") ? chat.getBoundingClientRect().left + 16 : r.right - 16) - r.left - pad;
           const room = Math.max(0, to - from) * px;
-          size = Math.min(size, room / wide);
-          x = -w / 2 + from * px + (room - wide * size) / 2 - lo * size;
+          // (half again as large as the strip holds — reaching under the chat, which is over her — her left edge where
+          // the strip begins, clear of the buttons; never larger than elsewhere)
+          size = Math.min(size, (1.5 * room) / wide);
+          x = -w / 2 + from * px - lo * size;
         }
         figure.scale.set(size * Math.cos(Math.atan2(-x, NEAR)), size, size);
         figure.position.set(x, -h / 2 + 0.03 * h, -NEAR);
