@@ -1946,7 +1946,20 @@ export async function mountMatumi(document = globalThis.document) {
       const NEAR = 0.3, OFF = 0.618, turned = (22 * Math.PI) / 180;
       gltf.scene.rotation.y = turned;
       // (how wide it is, turned, at its own size, and how far its left reaches: what a phone's strip must hold)
-      const across = new Box3().setFromObject(gltf.scene), wide = Math.max(1e-3, across.max.x - across.min.x), lo = across.min.x;
+      const across = new Box3().setFromObject(gltf.scene), wide = Math.max(1e-3, across.max.x - across.min.x);
+      // (where her left reaches as she stands — her idle pose, not her model's rest with its arms out: measured once she
+      // has stood a moment, her own skin's bounds, in her frame's terms; till then, her rest's)
+      let lo = across.min.x, posed = false;
+      const since = performance.now();
+      const measurePose = () => {
+        if (posed || !avatar?.state?.gesture || performance.now() - since < 1200 || !figure.visible) return;
+        figure.updateMatrixWorld(true);
+        const b = new Box3();
+        for (const o of avatar.skinned ?? []) b.union(new Box3().setFromObject(o, true));
+        if (b.isEmpty() || !figure.scale.x) return;
+        lo = (b.min.x - figure.position.x) / figure.scale.x;
+        posed = true;
+      };
       let shown = localStorage.getItem("matumi.avatar") !== "hidden";
       const whoButton = $("who");
       placeFigure = () => {
@@ -1958,6 +1971,7 @@ export async function mountMatumi(document = globalThis.document) {
         // to a little under the chat — as large as fits it, no larger than elsewhere, its feet at the view's foot)
         const cw = canvas.clientWidth;
         if (cw > 0 && cw <= 720) {
+          measurePose();
           const r = canvas.getBoundingClientRect(), px = h / canvas.clientHeight, pad = 12, chat = $("chat");
           // (her left edge 5 px after the view's buttons)
           const from = $("views").getBoundingClientRect().right - r.left + 5;
