@@ -47,7 +47,10 @@ main:not(.open) aside { display: none; }
 /* (its toggles: dim when off, lit when on; a gap an icon tall between its kinds) */
 .views button[aria-pressed="false"] { color: var(--dim); background: rgba(23, 26, 33, 0.55); }
 .views button.on { border-color: color-mix(in srgb, var(--ok) 45%, transparent); color: var(--ok); }
-.views .gap { display: block; height: 32px; }
+.views .gap { display: block; height: 14px; flex: none; }
+/* (on a short screen the buttons scroll, all of them in reach) */
+.views { max-height: calc(100% - 24px); overflow-y: auto; scrollbar-width: none; }
+.views > * { flex: none; }
 aside { border-left: 1px solid var(--line); background: var(--panel); padding: 14px; overflow: auto; }
 aside h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dim); margin: 0 0 8px; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -107,7 +110,7 @@ td:last-child { text-align: right; color: var(--dim); white-space: nowrap; paddi
 /* the chat: over the world's foot, at its right, translucent; its words above, its field below — both as tall as
    what they hold, the words up to a part of the view (then they scroll, their scrollbar the page's thin one; the
    field scrolls past its tallest with no scrollbar drawn) */
-.chat { position: absolute; right: 16px; bottom: 16px; width: min(560px, calc(100% - 32px));
+.chat { position: absolute; right: 16px; bottom: 16px; width: min(560px, calc(100% - 68px));
   display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
 .chat > * { pointer-events: auto; }
 /* a landmark's sheet: its name, what is known of it — opened by clicking its orb */
@@ -299,8 +302,12 @@ td:last-child { text-align: right; color: var(--dim); white-space: nowrap; paddi
 .think button { width: 8px; height: 8px; padding: 0; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.22); cursor: pointer; transition: background .15s, transform .1s; }
 .think button.lit { background: var(--ok); }
 .think button:hover { transform: scale(1.35); }
-/* help: its button at the world's bottom left corner, its lines above it */
+/* help: its button in the view's buttons, below the list, its lines beside them */
 .key.corner { position: absolute; left: 12px; bottom: 10px; margin: 0; background: rgba(15, 17, 21, 0.6); backdrop-filter: blur(8px); }
+.views .key.corner, .views .who { position: static; width: 32px; height: 32px; }
+.keys { left: 56px; top: 12px; bottom: auto; }
+/* a phone's: the chat at the right, room at its left for her — clear of the view's buttons — and for its fold */
+@media (max-width: 720px) { .chat { width: calc(100% - 16px - 36px - 56px - max(96px, 26vw)); } }
 /* (the dots while it works, after its words: a little apart from them) */
 .words:not(:empty) + .dots { margin-left: 8px; }
 </style>

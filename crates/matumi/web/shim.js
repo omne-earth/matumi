@@ -1776,18 +1776,42 @@ export async function mountMatumi(document = globalThis.document) {
     canvas.addEventListener("pointercancel", letGo);
     // (the wheel: toward what is looked at, or away from it — a part of the way each notch, never through it, and of
     // no size assumed: as near or as far as the visitor goes)
-    canvas.addEventListener("wheel", (e) => {
-      e.preventDefault();
-      flight = null;
-      const notches = Math.min(3, Math.max(1, Math.abs(e.deltaY) / 100)), f = Math.pow(0.88, notches);
-      const step = view.focus - reachable(e.deltaY < 0 ? view.focus * f : view.focus / f);
+    // (the view brought to look from `focus` away from what it looks at: as near or as far as may be reached)
+    const zoomTo = (focus) => {
+      const step = view.focus - reachable(focus);
       if (!step) return;
       const to = view.target.clone();
       camera.position.add(ahead().multiplyScalar(step));
       view.target.copy(to);
       view.update();
       if (!pivotHeld) pivot = null;
+    };
+    canvas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      flight = null;
+      const notches = Math.min(3, Math.max(1, Math.abs(e.deltaY) / 100)), f = Math.pow(0.88, notches);
+      zoomTo(e.deltaY < 0 ? view.focus * f : view.focus / f);
     }, { passive: false });
+    // (two fingers on a touch screen: drawn apart, the view toward what it looks at, as far as they part; brought
+    // together, away from it — the turn of one finger let be while two are down)
+    const touches = new Map();
+    let pinched = 0;
+    const apart = () => { const [a, b] = [...touches.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+    canvas.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "touch") return;
+      touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (touches.size === 2) { drag = null; flight = null; pinched = apart(); }
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "touch" || !touches.has(e.pointerId)) return;
+      touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (touches.size !== 2 || !pinched) return;
+      const now = apart();
+      if (now > 0 && Math.abs(now - pinched) > 0.5) { zoomTo(view.focus * (pinched / now)); pinched = now; }
+    });
+    const lift = (e) => { if (!touches.delete(e.pointerId)) return; if (touches.size < 2) pinched = 0; };
+    canvas.addEventListener("pointerup", lift);
+    canvas.addEventListener("pointercancel", lift);
     world.orbit = true;
     // the view brought somewhere, eased (two thirds of a second): the camera and what it turns about
     // moved together; a visitor's own drag takes the view back at once
@@ -1915,12 +1939,26 @@ export async function mountMatumi(document = globalThis.document) {
       // would at the view's middle)
       const NEAR = 0.3, OFF = 0.618, turned = (22 * Math.PI) / 180;
       gltf.scene.rotation.y = turned;
+      // (how wide it is, turned, at its own size, and how far its left reaches: what a phone's strip must hold)
+      const across = new Box3().setFromObject(gltf.scene), wide = Math.max(1e-3, across.max.x - across.min.x), lo = across.min.x;
       let shown = localStorage.getItem("matumi.avatar") !== "hidden";
       const whoButton = $("who");
       placeFigure = () => {
         figure.visible = shown;
         if (!shown) return;
-        const h = 2 * NEAR * Math.tan((figureCamera.fov * Math.PI) / 360), w = h * figureCamera.aspect, x = -OFF * (w / 2), size = (0.464 * h) / tall;
+        const h = 2 * NEAR * Math.tan((figureCamera.fov * Math.PI) / 360), w = h * figureCamera.aspect;
+        let x = -OFF * (w / 2), size = (0.464 * h) / tall;
+        // (on a phone's narrow view: in the strip the chat leaves at its left — from the view's buttons, a little apart,
+        // to the chat's fold — as large as fits it, no larger than elsewhere, its feet at the view's foot)
+        const cw = canvas.clientWidth;
+        if (cw > 0 && cw <= 720) {
+          const r = canvas.getBoundingClientRect(), px = h / canvas.clientHeight, pad = 12, chat = $("chat");
+          const from = $("views").getBoundingClientRect().right - r.left + pad;
+          const to = (!chat.hidden && !chat.classList.contains("folded") ? chat.getBoundingClientRect().left - 36 : r.right - 16) - r.left - pad;
+          const room = Math.max(0, to - from) * px;
+          size = Math.min(size, room / wide);
+          x = -w / 2 + from * px + (room - wide * size) / 2 - lo * size;
+        }
         figure.scale.set(size * Math.cos(Math.atan2(-x, NEAR)), size, size);
         figure.position.set(x, -h / 2 + 0.03 * h, -NEAR);
       };
@@ -2001,6 +2039,9 @@ export async function mountMatumi(document = globalThis.document) {
     gap();
     choice("new", "a new conversation", () => newConversation());
     choice("list", "the conversations", () => listConversations());
+    // (and, after a gap, help and the avatar's toggle: below the list)
+    gap();
+    views.append($("help"), $("who"));
 
     // the view flown with the keys, as in a first-person game, free in all its ways: W and S ahead and back the way
     // the view looks (up into the air when it looks up, down when it looks down), A and D to its sides, Q and E
