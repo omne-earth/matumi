@@ -1949,12 +1949,13 @@ export async function mountMatumi(document = globalThis.document) {
         const h = 2 * NEAR * Math.tan((figureCamera.fov * Math.PI) / 360), w = h * figureCamera.aspect;
         let x = -OFF * (w / 2), size = (0.464 * h) / tall;
         // (on a phone's narrow view: in the strip the chat leaves at its left — from the view's buttons, a little apart,
-        // to the chat's fold — as large as fits it, no larger than elsewhere, its feet at the view's foot)
+        // to a little under the chat — as large as fits it, no larger than elsewhere, its feet at the view's foot)
         const cw = canvas.clientWidth;
         if (cw > 0 && cw <= 720) {
           const r = canvas.getBoundingClientRect(), px = h / canvas.clientHeight, pad = 12, chat = $("chat");
           const from = $("views").getBoundingClientRect().right - r.left + pad;
-          const to = (!chat.hidden && !chat.classList.contains("folded") ? chat.getBoundingClientRect().left - 36 : r.right - 16) - r.left - pad;
+          // (to a little under the chat's edge: she may touch it, the chat over her)
+          const to = (!chat.hidden && !chat.classList.contains("folded") ? chat.getBoundingClientRect().left + 16 : r.right - 16) - r.left - pad;
           const room = Math.max(0, to - from) * px;
           size = Math.min(size, room / wide);
           x = -w / 2 + from * px + (room - wide * size) / 2 - lo * size;

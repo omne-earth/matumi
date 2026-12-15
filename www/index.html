@@ -306,8 +306,9 @@ td:last-child { text-align: right; color: var(--dim); white-space: nowrap; paddi
 .key.corner { position: absolute; left: 12px; bottom: 10px; margin: 0; background: rgba(15, 17, 21, 0.6); backdrop-filter: blur(8px); }
 .views .key.corner, .views .who { position: static; width: 32px; height: 32px; }
 .keys { left: 56px; top: 12px; bottom: auto; }
-/* a phone's: the chat at the right, room at its left for her — clear of the view's buttons — and for its fold */
-@media (max-width: 720px) { .chat { width: calc(100% - 16px - 36px - 56px - max(96px, 26vw)); } }
+/* a phone's: the chat at the right, room at its left for her — clear of the view's buttons — and for its fold; the chat
+   over her where she reaches under it */
+@media (max-width: 720px) { .chat { width: calc(100% - 16px - 36px - 56px - max(72px, 18vw)); } }
 /* (the dots while it works, after its words: a little apart from them) */
 .words:not(:empty) + .dots { margin-left: 8px; }
 </style>
