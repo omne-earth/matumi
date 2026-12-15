@@ -722,13 +722,13 @@ export const { loadEar } = (() => {
 
 // --- the workers, started from Blob URLs that import this shim (so they come from wherever it does) -----------------
 
-function serveMouth(base) {
+function serveMouth(base, files = base) {
   // The mouth's worker: the voice made off the page's thread (mouth-core.js: the text core, the phonemizer, the
   // voice's core with its pool of threads, its weights) — loaded once, then each sentence said in its turn: its
   // samples (given over, not copied), their rate, its phonemes, how long the voice held each. Its files are the page's own server's
   // (/models/mouth/: what make mouth-models copied in).
 
-  const got = async (name) => { const r = await fetch(base + name); if (!r.ok) throw new Error(`the mouth's ${name}: ${r.status}`); return r; };
+  const got = async (name) => { const r = await fetch(files + name); if (!r.ok) throw new Error(`the mouth's ${name}: ${r.status}`); return r; };
   const bytes = async (name) => new Uint8Array(await (await got(name)).arrayBuffer());
   // (a file a piece at a time, as it comes: how far it has come told to the page)
   const pieces = async (name, each) => {
@@ -764,14 +764,14 @@ function serveMouth(base) {
   };
 }
 
-function serveEar(base) {
+function serveEar(base, files = base) {
   // The ear's worker: the visitor heard off the page's thread (ear-core.js: the dictation core, the ear's core with
   // its pool of threads, its weights) — loaded once; then a microphone's samples, come straight from the sound's
   // thread over a port the page hands on, cut at their pauses into pieces, each piece heard: its words and whether
   // its utterance has ended. Shut (the avatar speaking, the brain at work), it hears nothing and keeps nothing.
   // Its files are the page's own server's (/models/ear/: what make ear-models copied in).
 
-  const got = async (name) => { const r = await fetch(base + name); if (!r.ok) throw new Error(`the ear's ${name}: ${r.status}`); return r; };
+  const got = async (name) => { const r = await fetch(files + name); if (!r.ok) throw new Error(`the ear's ${name}: ${r.status}`); return r; };
   const bytes = async (name) => new Uint8Array(await (await got(name)).arrayBuffer());
   const pieces = async (name, each) => {
     const r = await got(name), total = Number(r.headers.get("content-length")) || 0, reader = r.body.getReader();
@@ -834,9 +834,9 @@ function serveEar(base) {
 
 /// A worker's side (in the worker this shim was imported into): the voice's ("mouth"), the ear's, its models' folder
 /// `base` — or the reader's: worlds read by the core, off the page's thread.
-export function serveWorker(role, base) {
-  if (role === "mouth") serveMouth(base);
-  else if (role === "ear") serveEar(base);
+export function serveWorker(role, base, files = base) {
+  if (role === "mouth") serveMouth(base, files);
+  else if (role === "ear") serveEar(base, files);
   else if (role === "reader") serveReader();
   else throw new Error(`no worker ${role}`);
 }
@@ -859,10 +859,19 @@ function readApart(file, text, inventory) {
   }
   return new Promise((ok) => { const id = ++readId; readWaits.set(id, ok); reader.postMessage({ id, file, text, inventory }); });
 }
-/// A worker of this shim's started: its role, its models' folder (the page's /models/<role>/).
+// (where the page is: the folder its world/ is in — "/" where it is served alone, "/<repo>/" on a project's Pages)
+const pageBase = () => (typeof location === "undefined" ? "/" : location.pathname.replace(/world\/.*$/, "").replace(/[^/]*$/, ""));
+// (where the models' files are fetched from: the page's own folder, unless its settings say another — a host of large
+// files; their code, the scripts imported, always the page's own: a host of files may not serve them as scripts)
+let filesBase = null;
+const modelsAt = (role) => {
+  const code = new URL(`${pageBase()}models/${role}/`, location.href).href;
+  return { code, files: filesBase ? `${filesBase.replace(/\/?$/, "/")}models/${role}/` : code };
+};
+/// A worker of this shim's started: its role, its models' folders (their code, their files).
 function workerOf(role) {
-  const base = new URL(`/models/${role}/`, location.href).href;
-  const src = `import { serveWorker } from ${JSON.stringify(import.meta.url)};\nserveWorker(${JSON.stringify(role)}, ${JSON.stringify(base)});\n`;
+  const { code, files } = modelsAt(role);
+  const src = `import { serveWorker } from ${JSON.stringify(import.meta.url)};\nserveWorker(${JSON.stringify(role)}, ${JSON.stringify(code)}, ${JSON.stringify(files)});\n`;
   return new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })), { type: "module", name: role });
 }
 // (the ear's tap: its processor, run on the sound's own thread, added from a Blob URL)
@@ -897,7 +906,7 @@ export const { mouthOf } = (() => {
     const voicing = () => { const on = sources.size > 0; state.sounding = on; state.making = waiting > 0; if (on !== voiced) { voiced = on; state.voicing = on; sounds(on); } };
 
     /// Whether the voice's models are here (asked of the server once).
-    const there = () => (state.there ??= fetch("/models/mouth/mouth.json", { method: "HEAD" }).then((r) => r.ok, () => false).then((ok) => { state.there = ok; if (!ok) told("", "none"); return ok; }));
+    const there = () => (state.there ??= fetch(`${modelsAt("mouth").files}mouth.json`, { method: "HEAD" }).then((r) => r.ok, () => false).then((ok) => { state.there = ok; if (!ok) told("", "none"); return ok; }));
     /// The voice loaded (once): its worker, its core, its weights.
     const load = () => (loading ??= new Promise((ok, no) => {
       told("wait", "loading");
@@ -1002,7 +1011,7 @@ export const { earOf } = (() => {
     let worker = null, loading = null, ctx = null, stream = null, node = null, gate = null;
 
     /// Whether the ear's models are here (asked of the server once).
-    const there = () => (state.there ??= fetch("/models/ear/ear.json", { method: "HEAD" }).then((r) => r.ok, () => false).then((ok) => { state.there = ok; if (!ok) told("", "none"); return ok; }));
+    const there = () => (state.there ??= fetch(`${modelsAt("ear").files}ear.json`, { method: "HEAD" }).then((r) => r.ok, () => false).then((ok) => { state.there = ok; if (!ok) told("", "none"); return ok; }));
     /// The ear loaded (once): its worker, its core, its weights.
     const load = () => (loading ??= new Promise((ok, no) => {
       told("wait", "loading");
@@ -1130,7 +1139,7 @@ export async function mountMatumi(document = globalThis.document) {
     const file = params.get("world") || "empty.hcl";
     const worldCore = await step("loaded matumi core", () => initMatumi());
     // (the inventory the core's own, compiled into it)
-    const src = await fetch(`/worlds/${file}`).then((r) => r.text()), shipped = inventoryShipped();
+    const src = await fetch(`${pageBase()}worlds/${file}`).then((r) => r.text()), shipped = inventoryShipped();
     // (the inventory: what is shipped and, with it, what this visitor's brain kept — the worldlets it made of its
     // own things, held in this browser; left out whole if the engine does not take the inventory with them)
     const KEPT = "matumi.kept";
@@ -1861,7 +1870,9 @@ export async function mountMatumi(document = globalThis.document) {
     // shape, a mood, speech, blinks and glances), its head toward the view. A toggle at its foot shows and hides
     // it (kept in this browser). What it can do is the page's to drive (window.matumiAvatar): a check, the mouth.
     // (its body: ?avatar=, else .env's, as /settings.json says it)
-    const settings = await fetch("/settings.json").then((r) => r.json()).catch(() => ({}));
+    const settings = await fetch(`${pageBase()}settings.json`).then((r) => r.json()).catch(() => ({}));
+    // (and where the voice's and the ear's files are fetched from, where it says: a host of large files)
+    filesBase = typeof settings.files === "string" && /^https:\/\//.test(settings.files) ? settings.files : null;
     const body = params.get("avatar") || settings.avatar;
     let avatar = null, figure = null, placeFigure = () => {};
     // (the avatar drawn over the world, in a scene of its own seen by a camera of its own that never moves: it stays at
@@ -1884,7 +1895,7 @@ export async function mountMatumi(document = globalThis.document) {
       if (figureCamera.fov !== camera.fov || figureCamera.aspect !== camera.aspect) { figureCamera.fov = camera.fov; figureCamera.aspect = camera.aspect; figureCamera.updateProjectionMatrix(); }
     };
     const gltf = await step(`loaded ${body} avatar`, async () => {
-      const r = await fetch(`/avatar/${encodeURIComponent(body)}.glb`);
+      const r = await fetch(`${pageBase()}avatar/${encodeURIComponent(body)}.glb`);
       if (!r.ok) return null;
       const bytes = await r.arrayBuffer();
       world.avatar = { name: "matumi", body, bytes: bytes.byteLength };
@@ -2446,7 +2457,7 @@ export async function mountMatumi(document = globalThis.document) {
       const name = String(file ?? "").replace(/\.hcl$/, "");
       worldInfo = null;
       if (!/^[\w.-]+$/.test(name)) return;
-      try { const r = await fetch(`/worlds/${encodeURIComponent(name)}.info`); if (r.ok) worldInfo = await r.json(); } catch { /* (none) */ }
+      try { const r = await fetch(`${pageBase()}worlds/${encodeURIComponent(name)}.info`); if (r.ok) worldInfo = await r.json(); } catch { /* (none) */ }
       // (only the .info of this very world: a city's code says the box it was cut to, its .info the same — one made
       // again since, of another box, its places no longer the world's: none, rather than places in the wrong spots)
       const box = /cut to the box (-?[\d.]+),(-?[\d.]+),(-?[\d.]+),(-?[\d.]+)/.exec(world2.text.slice(0, 2000));
@@ -2565,7 +2576,7 @@ export async function mountMatumi(document = globalThis.document) {
     // (one of the page's own worlds opened at her asking, by its name: fetched, then opened as a file is — but in her
     // turn, her voice let be; her answer what was opened; its code given her with it, by the core)
     const openNamed = async (name) => {
-      const r = await fetch(`/worlds/${encodeURIComponent(name)}.hcl`);
+      const r = await fetch(`${pageBase()}worlds/${encodeURIComponent(name)}.hcl`);
       if (!r.ok) return { ok: false, answer: `world open: ${name}: not here (${r.status})` };
       const done = await openWorld(JSON.stringify({ format: "world", version: 1, file: `${name}.hcl`, world: await r.text(), kept: world2.bundle().kept }), `the world "${name}"`, { byHer: true });
       if (!done) return { ok: false, answer: `world open: ${name}: not opened (said in the chat)` };
@@ -2621,8 +2632,9 @@ export async function mountMatumi(document = globalThis.document) {
     // (its address, /world/<its id>: where the page is, so a reload, a link or the browser's back opens it)
     const history_ = window.history;
     // (its id read of the address, its address made: the core's)
-    const idInAddress = () => MATUMI.convIdIn(location.pathname) ?? null;
-    const addressOf = (id) => MATUMI.convAddress(id, location.search, location.hash);
+    // (the address read and made within the page's own folder: "/" served alone, "/<repo>/" on a project's Pages)
+    const idInAddress = () => MATUMI.convIdIn(`/${location.pathname.slice(pageBase().length)}`) ?? null;
+    const addressOf = (id) => `${pageBase().slice(0, -1)}${MATUMI.convAddress(id, location.search, location.hash)}`;
     // (a conversation opened: kept, its world, words, history, view and grid as they were; one not in this browser,
     // or none, begun empty under its id)
     const empty = () => ({ format: "world", version: 1, file: "empty.hcl", world: "", kept: world2.bundle().kept });

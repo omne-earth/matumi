@@ -432,8 +432,16 @@ td:last-child { text-align: right; color: var(--dim); white-space: nowrap; paddi
     </div>
   </form>
 </dialog>
+<script>
+// (the page isolated where its host cannot isolate it — GitHub Pages: a service worker of its own folder adds the
+// headers, once, and the page comes again)
+// (it does nothing where the page is isolated already: served with the headers itself)
+{ const s = document.createElement("script"); s.src = `${location.pathname.replace(/world\/.*$/, "").replace(/[^/]*$/, "")}coi-serviceworker.js`; document.head.append(s); }
+</script>
 <script type="module">
-import { mountMatumi } from "/cores/matumi/shim.js";
+// (the shim from the page's own folder: "/" served alone, "/<repo>/" on a project's Pages)
+const base = location.pathname.replace(/world\/.*$/, "").replace(/[^/]*$/, "");
+const { mountMatumi } = await import(`${base}cores/matumi/shim.js`);
 mountMatumi(document);
 </script>
 </body>

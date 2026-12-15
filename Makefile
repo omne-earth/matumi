@@ -10,6 +10,9 @@
 #                and the ear's models, the avatars — each folder's SHA256SUMS first, then each of its files, all
 #                held to their sums (a folder already whole is kept)
 #   make serve   the page at http://127.0.0.1:$(PORT)/world/
+#   make site    the page as a static site (site/: GitHub Pages): the page, its isolation's service worker, the cores,
+#                the worlds, the avatars and the models' scripts — their files fetched from Hugging Face
+#   make deploy  site/ pushed as the gh-pages branch (signed, as the repository's commits are)
 #
 # artifacts/ (not in git) holds every core and model the page loads: matumi's, made here; the rest, fetched.
 
@@ -25,7 +28,9 @@ FETCHED  ?= cores/threers cores/sculta cores/rootcause models/mouth models/ear a
 
 WASM := target/wasm/wasm32-unknown-unknown/release/matumi.wasm
 
-.PHONY: build test fetch serve clean
+SITE ?= site
+
+.PHONY: build test fetch serve site deploy clean
 
 build:
 	CARGO_TARGET_DIR=target/wasm RUSTFLAGS="--remap-path-prefix=$(CURDIR)=/src" \
@@ -55,5 +60,30 @@ fetch:
 serve:
 	node scripts/serve.mjs $(PORT) $(AVATAR)
 
+site: build
+	rm -rf $(SITE) && mkdir -p $(SITE)/world $(SITE)/cores $(SITE)/avatar $(SITE)/models/mouth $(SITE)/models/ear
+	cp www/index.html $(SITE)/world/index.html
+	# (a conversation's address, world/<its id>: no file of its own — the host's 404 page, the page itself, opens it)
+	cp www/index.html $(SITE)/404.html
+	printf '<!doctype html>\n<meta charset="utf-8">\n<title>matumi</title>\n<meta http-equiv="refresh" content="0; url=world/">\n' > $(SITE)/index.html
+	cp www/coi-serviceworker.js $(SITE)/
+	cp -r $(CORES)/matumi $(CORES)/threers $(CORES)/sculta $(CORES)/rootcause $(SITE)/cores/
+	cp -r worlds $(SITE)/
+	cp $(ARTIFACTS)/avatar/*.glb $(SITE)/avatar/
+	# (the voice's and the ear's scripts here, the page's own; their files — the weights, their cores — from Hugging Face)
+	for m in mouth ear; do cp $(ARTIFACTS)/models/$$m/*.js $(SITE)/models/$$m/; done
+	node scripts/settings.mjs $(AVATAR) $(HF_FILES)/ > $(SITE)/settings.json
+	touch $(SITE)/.nojekyll
+	@echo "site: $(SITE)/ ($$(du -sh $(SITE) | cut -f1))"
+
+deploy: site
+	rm -rf $(SITE)/.git
+	git -C $(SITE) init -q -b gh-pages
+	git -C $(SITE) add -A
+	git -C $(SITE) -c user.signingkey="$$(git config user.signingkey)" -c commit.gpgsign="$$(git config commit.gpgsign || echo false)" \
+	  commit -q -m "matumi's page, as built from $$(git rev-parse --short HEAD)"
+	git -C $(SITE) -c core.sshCommand="$$(git config core.sshCommand || echo ssh)" push -f "$$(git remote get-url origin)" gh-pages
+	rm -rf $(SITE)/.git
+
 clean:
-	rm -rf target $(CORES)/matumi $(CORES)/matumi.part
+	rm -rf target $(SITE) $(CORES)/matumi $(CORES)/matumi.part

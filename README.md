@@ -37,11 +37,17 @@ make build   # the matumi core into artifacts/cores/matumi/
 make test    # its tests
 make fetch   # the other cores, the voice's and the ear's models, the avatars (from Hugging Face)
 make serve   # http://127.0.0.1:1790/world/
+make site    # the page as a static site (site/), for GitHub Pages
+make deploy  # site/ pushed as the gh-pages branch
 ```
 
 `artifacts/` (not in git) holds everything the page loads: the core made here, and what is fetched from
 [omne-earth/matumi](https://huggingface.co/omne-earth/matumi) on Hugging Face, at the commit the Makefile pins,
 each file held to its folder's `SHA256SUMS`.
+
+On GitHub Pages the page isolates itself with a service worker (`coi-serviceworker.js`), since Pages cannot send
+the COOP/COEP headers its threads need. The voice's and the ear's scripts come from the site, and their files
+(weights, cores) from Hugging Face.
 
 ## What is here
 
