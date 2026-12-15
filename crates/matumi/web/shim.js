@@ -1954,8 +1954,10 @@ export async function mountMatumi(document = globalThis.document) {
         if (cw > 0 && cw <= 720) {
           const r = canvas.getBoundingClientRect(), px = h / canvas.clientHeight, pad = 12, chat = $("chat");
           const from = $("views").getBoundingClientRect().right - r.left + pad;
-          // (to a little under the chat's edge: she may touch it, the chat over her)
-          const to = (!chat.hidden && !chat.classList.contains("folded") ? chat.getBoundingClientRect().left + 16 : r.right - 16) - r.left - pad;
+          // (to a little under the chat's edge: she may touch it, the chat over her — the chat's place whether it is
+          // folded or not, its box staying where it is: her size and her place the same either way)
+          const at = chat.getBoundingClientRect();
+          const to = (at.width > 0 ? at.left + 16 : r.right - 16) - r.left - pad;
           const room = Math.max(0, to - from) * px;
           // (half again as large as the strip holds — reaching under the chat, which is over her — her left edge where
           // the strip begins, clear of the buttons; never larger than elsewhere)
