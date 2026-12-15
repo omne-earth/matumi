@@ -1953,7 +1953,8 @@ export async function mountMatumi(document = globalThis.document) {
         const cw = canvas.clientWidth;
         if (cw > 0 && cw <= 720) {
           const r = canvas.getBoundingClientRect(), px = h / canvas.clientHeight, pad = 12, chat = $("chat");
-          const from = $("views").getBoundingClientRect().right - r.left + pad;
+          // (her left edge 5 px after the view's buttons)
+          const from = $("views").getBoundingClientRect().right - r.left + 5;
           // (to a little under the chat's edge: she may touch it, the chat over her — the chat's place whether it is
           // folded or not, its box staying where it is: her size and her place the same either way)
           const at = chat.getBoundingClientRect();
