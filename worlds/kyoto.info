@@ -1,0 +1,4429 @@
+{
+ "world": "kyoto",
+ "file": "kyoto.hcl",
+ "made_by": "make world-city (scripts/world/city.mjs)",
+ "map": {
+  "source": "OpenStreetMap",
+  "credit": "© OpenStreetMap contributors",
+  "licence": "ODbL 1.0 — https://www.openstreetmap.org/copyright",
+  "extract": "Geofabrik: asia/japan/kansai",
+  "sha256": "b636fca406830dae074081787c1b3f7a76869fd3a88a2a4a2c4cc2c5a1100c4c"
+ },
+ "slice": {
+  "south": 34.993,
+  "west": 135.774,
+  "north": 35.006,
+  "east": 135.788,
+  "centre": {
+   "lat": 34.9995,
+   "lon": 135.781
+  },
+  "metres": {
+   "east_west": 1277,
+   "north_south": 1437
+  }
+ },
+ "projection": {
+  "kind": "equirectangular about the slice's centre",
+  "origin": "the slice's centre",
+  "axes": "x east, -z north, y up; metres",
+  "metres_per_degree": {
+   "lat": 110574,
+   "lon": 91188.563
+  },
+  "to_lat_lon": "lat = centre.lat - z / metres_per_degree.lat; lon = centre.lon + x / metres_per_degree.lon"
+ },
+ "naming": "A thing's name says what it is and where. A named place has its name (kiyomizu-dera). A building with an address has what it is, its number and its street (apartments-12-rue-de-rivoli). Another thing has what it is, the landmark it is by if one is within 120 m, and where it stands in metres east or west and north or south of the middle (house-by-kiyomizu-dera-186e-78n, building-186e-78n).",
+ "holds": {
+  "buildings": 4764,
+  "parks": 4,
+  "water": 26,
+  "skipped": 35,
+  "things": 4794,
+  "unmeasured_building_height": 7,
+  "code_bytes": 1111114
+ },
+ "landmarks": [
+  {
+   "name": "Daiun-in",
+   "kind": "tourism:attraction",
+   "at": [
+    -85.8,
+    -288.5
+   ],
+   "lat": 35.002109,
+   "lon": 135.780059,
+   "known": true
+  },
+  {
+   "name": "Kiyomizu-dera",
+   "local": "清水寺",
+   "kind": "tourism:attraction",
+   "at": [
+    276.9,
+    516.2
+   ],
+   "lat": 34.994832,
+   "lon": 135.784037,
+   "known": true
+  },
+  {
+   "name": "Otani Sobyo",
+   "kind": "tourism:attraction",
+   "at": [
+    108,
+    -352.2
+   ],
+   "lat": 35.002685,
+   "lon": 135.782185,
+   "known": true
+  },
+  {
+   "name": "Three-year Slope",
+   "local": "産寧坂",
+   "kind": "tourism:attraction",
+   "at": [
+    -11,
+    348.8
+   ],
+   "lat": 34.996346,
+   "lon": 135.780879,
+   "known": true
+  },
+  {
+   "name": "Two-year Slope",
+   "local": "二寧坂",
+   "kind": "tourism:attraction",
+   "at": [
+    -14.7,
+    154.5
+   ],
+   "lat": 34.998103,
+   "lon": 135.780839,
+   "known": true
+  },
+  {
+   "name": "Kōdai-ji Shō Art Museum",
+   "local": "高台寺掌美術館",
+   "kind": "tourism:museum",
+   "at": [
+    -109.1,
+    -124.3
+   ],
+   "lat": 35.000624,
+   "lon": 135.779804,
+   "known": true
+  },
+  {
+   "name": "Ryozen Museum of History",
+   "local": "幕末維新ミュージアム霊山歴史館",
+   "kind": "tourism:museum",
+   "at": [
+    156.6,
+    48.8
+   ],
+   "lat": 34.999059,
+   "lon": 135.782717,
+   "known": true
+  },
+  {
+   "name": "何必館・京都現代美術館",
+   "kind": "tourism:museum",
+   "at": [
+    -508,
+    -498.4
+   ],
+   "lat": 35.004007,
+   "lon": 135.775429,
+   "known": true
+  },
+  {
+   "name": "清水三年坂美術館",
+   "kind": "tourism:museum",
+   "at": [
+    31.5,
+    233.1
+   ],
+   "lat": 34.997392,
+   "lon": 135.781345,
+   "known": true
+  },
+  {
+   "name": "漢検 漢字博物館・図書館 漢字ミュージアム",
+   "kind": "tourism:museum",
+   "at": [
+    -402.8,
+    -448.7
+   ],
+   "lat": 35.003558,
+   "lon": 135.776583,
+   "known": true
+  },
+  {
+   "name": "Kan'non bosatsu",
+   "local": "観音菩薩",
+   "kind": "historic:memorial",
+   "at": [
+    91.1,
+    -530
+   ],
+   "lat": 35.004294,
+   "lon": 135.781999,
+   "known": true
+  },
+  {
+   "name": "Main Gate",
+   "local": "三門",
+   "kind": "historic:yes",
+   "at": [
+    73.8,
+    -586.7
+   ],
+   "lat": 35.004806,
+   "lon": 135.781809,
+   "known": true
+  },
+  {
+   "name": "Main Hall",
+   "local": "本堂",
+   "kind": "historic:yes",
+   "at": [
+    359.6,
+    521.6
+   ],
+   "lat": 34.994783,
+   "lon": 135.784944,
+   "known": true
+  },
+  {
+   "name": "Anyo Temple",
+   "local": "安養寺",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    319.9,
+    -478.4
+   ],
+   "lat": 35.003827,
+   "lon": 135.784508,
+   "known": true
+  },
+  {
+   "name": "Chion-in",
+   "local": "知恩院",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    212.9,
+    -648.1
+   ],
+   "lat": 35.005362,
+   "lon": 135.783334,
+   "known": true
+  },
+  {
+   "name": "Chōraku-ji Temple",
+   "local": "長楽寺",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    233.3,
+    -343.3
+   ],
+   "lat": 35.002605,
+   "lon": 135.783558,
+   "known": true
+  },
+  {
+   "name": "Entokuin",
+   "local": "圓徳院",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -134.1,
+    -138.9
+   ],
+   "lat": 35.000757,
+   "lon": 135.77953,
+   "known": true
+  },
+  {
+   "name": "Hōkan Temple",
+   "local": "法観寺",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -146.3,
+    107.7
+   ],
+   "lat": 34.998526,
+   "lon": 135.779396,
+   "known": true
+  },
+  {
+   "name": "Jishu Shrine",
+   "local": "地主神社",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    361.5,
+    476.7
+   ],
+   "lat": 34.995189,
+   "lon": 135.784965,
+   "known": true
+  },
+  {
+   "name": "Kennin-ji",
+   "local": "建仁寺",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -610.2,
+    -45.7
+   ],
+   "lat": 34.999914,
+   "lon": 135.774308,
+   "known": true
+  },
+  {
+   "name": "Kōdai-ji",
+   "local": "高台寺",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    4.6,
+    -98
+   ],
+   "lat": 35.000387,
+   "lon": 135.781051,
+   "known": true
+  },
+  {
+   "name": "Kyoto Ryōzen-Gokoku Shrine",
+   "local": "京都霊山護國神社",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    192.9,
+    14.4
+   ],
+   "lat": 34.99937,
+   "lon": 135.783116,
+   "known": true
+  },
+  {
+   "name": "Rokudouchin-nouji",
+   "local": "六道珍皇寺",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -510.1,
+    123.4
+   ],
+   "lat": 34.998384,
+   "lon": 135.775406,
+   "known": true
+  },
+  {
+   "name": "Ryosokuin",
+   "local": "両足院",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -572.4,
+    -64.4
+   ],
+   "lat": 35.000082,
+   "lon": 135.774723,
+   "known": true
+  },
+  {
+   "name": "Ryōzen Kannon",
+   "local": "霊山観音",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    47.4,
+    -27.3
+   ],
+   "lat": 34.999747,
+   "lon": 135.781519,
+   "known": true
+  },
+  {
+   "name": "Shogunzuka Seiryuden",
+   "local": "将軍塚青龍殿",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    586.9,
+    -316
+   ],
+   "lat": 35.002358,
+   "lon": 135.787436,
+   "known": true
+  },
+  {
+   "name": "Sorin-ji Temple",
+   "local": "宗林寺",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    60.4,
+    -304.2
+   ],
+   "lat": 35.002251,
+   "lon": 135.781663,
+   "known": true
+  },
+  {
+   "name": "Yasaka Shrine",
+   "local": "八坂神社",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -252.8,
+    -436.2
+   ],
+   "lat": 35.003445,
+   "lon": 135.778228,
+   "known": true
+  },
+  {
+   "name": "Yasui Konpira-gu",
+   "local": "安井金比羅宮",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -441.2,
+    -42.7
+   ],
+   "lat": 34.999886,
+   "lon": 135.776162,
+   "known": true
+  },
+  {
+   "name": "一心院",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    339.4,
+    -603.6
+   ],
+   "lat": 35.004959,
+   "lon": 135.784722,
+   "known": true
+  },
+  {
+   "name": "八坂庚申堂",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -203.7,
+    124.7
+   ],
+   "lat": 34.998372,
+   "lon": 135.778766,
+   "known": true
+  },
+  {
+   "name": "安祥院",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -238.4,
+    427.1
+   ],
+   "lat": 34.995638,
+   "lon": 135.778386,
+   "known": true
+  },
+  {
+   "name": "崇徳天皇御廟",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -425.7,
+    -208.6
+   ],
+   "lat": 35.001387,
+   "lon": 135.776332,
+   "known": true
+  },
+  {
+   "name": "日體寺",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -240.7,
+    211.9
+   ],
+   "lat": 34.997584,
+   "lon": 135.77836,
+   "known": true
+  },
+  {
+   "name": "Gion Corner",
+   "local": "ギオンコーナー",
+   "kind": "amenity:theatre",
+   "at": [
+    -485.9,
+    -207.2
+   ],
+   "lat": 35.001374,
+   "lon": 135.775671,
+   "known": true
+  },
+  {
+   "name": "Gion Kobu Kaburenjo",
+   "local": "祇園甲部歌舞練場",
+   "kind": "amenity:theatre",
+   "at": [
+    -502,
+    -237.7
+   ],
+   "lat": 35.00165,
+   "lon": 135.775495,
+   "known": true
+  },
+  {
+   "name": "Noh Stage",
+   "local": "能舞台",
+   "kind": "amenity:theatre",
+   "at": [
+    -208.8,
+    -402.2
+   ],
+   "lat": 35.003137,
+   "lon": 135.77871,
+   "known": true
+  },
+  {
+   "name": "京都華頂大学",
+   "kind": "amenity:university",
+   "at": [
+    -194.7,
+    -711.6
+   ],
+   "lat": 35.005935,
+   "lon": 135.778865,
+   "known": true
+  },
+  {
+   "name": "Maruyama Park",
+   "local": "円山公園",
+   "kind": "leisure:park",
+   "at": [
+    -21.5,
+    -483.3
+   ],
+   "lat": 35.003871,
+   "lon": 135.780764,
+   "known": true
+  },
+  {
+   "name": "Chion-In Wajun-Kaikan",
+   "local": "和順会館",
+   "kind": "building",
+   "at": [
+    -63.4,
+    -564.9
+   ],
+   "lat": 35.004609,
+   "lon": 135.780304,
+   "known": true
+  },
+  {
+   "name": "Main Shrine",
+   "local": "本殿",
+   "kind": "building",
+   "at": [
+    -221.5,
+    -458.1
+   ],
+   "lat": 35.003643,
+   "lon": 135.778571,
+   "thing": "main-shrine",
+   "known": true
+  },
+  {
+   "name": "Terrace Kiyomizu Kyoto",
+   "kind": "building",
+   "at": [
+    -328.8,
+    494.4
+   ],
+   "lat": 34.995028,
+   "lon": 135.777395,
+   "known": true
+  },
+  {
+   "name": "TSUKIMI",
+   "kind": "building",
+   "at": [
+    -233.3,
+    -220
+   ],
+   "lat": 35.001489,
+   "lon": 135.778442,
+   "known": true
+  },
+  {
+   "name": "WINS Kyoto",
+   "local": "ウインズ京都",
+   "kind": "building",
+   "at": [
+    -559.7,
+    -209.7
+   ],
+   "lat": 35.001396,
+   "lon": 135.774863,
+   "thing": "wins-kyoto",
+   "known": true
+  },
+  {
+   "name": "Yasaka Kaikan (Imperial Hotel planned site)",
+   "local": "弥栄会館（帝国ホテル予定地）",
+   "kind": "building",
+   "at": [
+    -498.7,
+    -264.7
+   ],
+   "lat": 35.001894,
+   "lon": 135.775531,
+   "thing": "yasaka-kaikan-imperial-hotel-planned-site",
+   "known": true
+  },
+  {
+   "name": "祇園花月",
+   "kind": "building",
+   "at": [
+    -344.9,
+    -569.6
+   ],
+   "lat": 35.004652,
+   "lon": 135.777218,
+   "thing": "building-343w-571n",
+   "known": true
+  },
+  {
+   "name": "Camellia Tea Ceremony FLOWER",
+   "kind": "tourism:attraction",
+   "at": [
+    -41.1,
+    106.9
+   ],
+   "lat": 34.998533,
+   "lon": 135.780549
+  },
+  {
+   "name": "Choraku-ji",
+   "kind": "tourism:attraction",
+   "at": [
+    152.8,
+    -381.2
+   ],
+   "lat": 35.002947,
+   "lon": 135.782676
+  },
+  {
+   "name": "Geisha Watching Spot (between 5-6pm)",
+   "kind": "tourism:attraction",
+   "at": [
+    -562.5,
+    -324
+   ],
+   "lat": 35.002431,
+   "lon": 135.774831
+  },
+  {
+   "name": "Gion Quarter",
+   "local": "gion 衹园",
+   "kind": "tourism:attraction",
+   "at": [
+    -566.7,
+    -334.4
+   ],
+   "lat": 35.002524,
+   "lon": 135.774786
+  },
+  {
+   "name": "Hhhh",
+   "kind": "tourism:attraction",
+   "at": [
+    -355.5,
+    88.1
+   ],
+   "lat": 34.998704,
+   "lon": 135.777102
+  },
+  {
+   "name": "Higashiyama Street",
+   "kind": "tourism:attraction",
+   "at": [
+    -4.7,
+    24
+   ],
+   "lat": 34.999283,
+   "lon": 135.780948
+  },
+  {
+   "name": "Ichinenzaka",
+   "local": "一念坂",
+   "kind": "tourism:attraction",
+   "at": [
+    -38.2,
+    49.8
+   ],
+   "lat": 34.999049,
+   "lon": 135.780581
+  },
+  {
+   "name": "KIMONO PRIVATE TEA CEREMONY MAIKOYA GION",
+   "kind": "tourism:attraction",
+   "at": [
+    -625.3,
+    140.8
+   ],
+   "lat": 34.998227,
+   "lon": 135.774143
+  },
+  {
+   "name": "KIMONO TEA CEREMONY MAIKOYA at GION KIYOMIZU",
+   "kind": "tourism:attraction",
+   "at": [
+    -637,
+    199.6
+   ],
+   "lat": 34.997695,
+   "lon": 135.774015
+  },
+  {
+   "name": "Kiyomizu Slope",
+   "local": "清水坂",
+   "kind": "tourism:attraction",
+   "at": [
+    75.5,
+    417.9
+   ],
+   "lat": 34.99572,
+   "lon": 135.781828
+  },
+  {
+   "name": "Kiyomizu Street",
+   "local": "清水道",
+   "kind": "tourism:attraction",
+   "at": [
+    -216.7,
+    257.3
+   ],
+   "lat": 34.997173,
+   "lon": 135.778623
+  },
+  {
+   "name": "Kyoto Lookout",
+   "kind": "tourism:attraction",
+   "at": [
+    602.8,
+    -63
+   ],
+   "lat": 35.00007,
+   "lon": 135.787611
+  },
+  {
+   "name": "Old shop path",
+   "kind": "tourism:attraction",
+   "at": [
+    -593.4,
+    -649.3
+   ],
+   "lat": 35.005372,
+   "lon": 135.774492
+  },
+  {
+   "name": "Otani Honbyo",
+   "kind": "tourism:attraction",
+   "at": [
+    -211.1,
+    673.6
+   ],
+   "lat": 34.993409,
+   "lon": 135.778685
+  },
+  {
+   "name": "Seiryu",
+   "local": "青龙苑",
+   "kind": "tourism:attraction",
+   "at": [
+    35.4,
+    261.7
+   ],
+   "lat": 34.997134,
+   "lon": 135.781389
+  },
+  {
+   "name": "五条坂",
+   "kind": "tourism:attraction",
+   "at": [
+    -426.3,
+    560.1
+   ],
+   "lat": 34.994435,
+   "lon": 135.776326
+  },
+  {
+   "name": "寧寧之道",
+   "kind": "tourism:attraction",
+   "at": [
+    -103.1,
+    -59.4
+   ],
+   "lat": 35.000038,
+   "lon": 135.77987
+  },
+  {
+   "name": "御朱印所",
+   "kind": "tourism:attraction",
+   "at": [
+    -456.7,
+    -41.4
+   ],
+   "lat": 34.999875,
+   "lon": 135.775992
+  },
+  {
+   "name": "石塀小路",
+   "kind": "tourism:attraction",
+   "at": [
+    -212.4,
+    -160.7
+   ],
+   "lat": 35.000953,
+   "lon": 135.77867
+  },
+  {
+   "name": "縁切り縁結び碑",
+   "kind": "tourism:attraction",
+   "at": [
+    -457.3,
+    -49.5
+   ],
+   "lat": 34.999948,
+   "lon": 135.775985
+  },
+  {
+   "name": "Ii Clan Museum (Armor Museum)",
+   "local": "井伊美術館",
+   "kind": "tourism:museum",
+   "at": [
+    -501.5,
+    -64.2
+   ],
+   "lat": 35.000081,
+   "lon": 135.775501
+  },
+  {
+   "name": "Kahitsukan, Kyoto Modern Art Museum",
+   "kind": "tourism:museum",
+   "at": [
+    -508,
+    -502.7
+   ],
+   "lat": 35.004046,
+   "lon": 135.775429
+  },
+  {
+   "name": "Kanjirō Kawai Memorial Museum",
+   "local": "河井寛次郎記念館",
+   "kind": "tourism:museum",
+   "at": [
+    -602.1,
+    657.3
+   ],
+   "lat": 34.993556,
+   "lon": 135.774397
+  },
+  {
+   "name": "Studios Ghibli shop",
+   "kind": "tourism:museum",
+   "at": [
+    -23.6,
+    370.4
+   ],
+   "lat": 34.996151,
+   "lon": 135.780741
+  },
+  {
+   "name": "金比羅絵馬館・ガラスの部屋",
+   "kind": "tourism:museum",
+   "at": [
+    -441.4,
+    -61.8
+   ],
+   "lat": 35.000059,
+   "lon": 135.77616
+  },
+  {
+   "name": "Daiun-In Temple",
+   "kind": "tourism:viewpoint",
+   "at": [
+    -113.4,
+    -290.9
+   ],
+   "lat": 35.002131,
+   "lon": 135.779756
+  },
+  {
+   "name": "Higashiyama Mount Peak Park Observation Deck",
+   "local": "東山山頂公園 展望台",
+   "kind": "tourism:viewpoint",
+   "at": [
+    597.4,
+    -68.9
+   ],
+   "lat": 35.000123,
+   "lon": 135.787552
+  },
+  {
+   "name": "Historic Kyoto view",
+   "kind": "tourism:viewpoint",
+   "at": [
+    592.8,
+    -348.9
+   ],
+   "lat": 35.002655,
+   "lon": 135.787501
+  },
+  {
+   "name": "Hokanji Temple and the Yasaka-no-to Pagoda",
+   "kind": "tourism:viewpoint",
+   "at": [
+    -203.9,
+    103.2
+   ],
+   "lat": 34.998567,
+   "lon": 135.778764
+  },
+  {
+   "name": "View from Kodaiji parking lot",
+   "kind": "tourism:viewpoint",
+   "at": [
+    -51.3,
+    -81
+   ],
+   "lat": 35.000232,
+   "lon": 135.780438
+  },
+  {
+   "name": "Amber House Gion",
+   "kind": "historic:house",
+   "at": [
+    -533.3,
+    -84.7
+   ],
+   "lat": 35.000266,
+   "lon": 135.775152
+  },
+  {
+   "name": "Aterui and More Monument",
+   "local": "アテルイ・ モレの碑",
+   "kind": "historic:memorial",
+   "at": [
+    318.5,
+    555.1
+   ],
+   "lat": 34.99448,
+   "lon": 135.784493
+  },
+  {
+   "name": "Bodhisattva Avalokiteśvara",
+   "local": "霊山観音",
+   "kind": "historic:memorial",
+   "at": [
+    92.1,
+    -44.4
+   ],
+   "lat": 34.999902,
+   "lon": 135.78201
+  },
+  {
+   "name": "Cemetery of Dr. TANI Youkei, a railroad pioneer",
+   "local": "鉄道先覚者　谷暘卿先生墓所",
+   "kind": "historic:memorial",
+   "at": [
+    -95.9,
+    -145.4
+   ],
+   "lat": 35.000815,
+   "lon": 135.779948
+  },
+  {
+   "name": "CHOURAKUKAN",
+   "local": "長楽館本館",
+   "kind": "historic:building",
+   "at": [
+    -85.6,
+    -393.6
+   ],
+   "lat": 35.003059,
+   "lon": 135.780061
+  },
+  {
+   "name": "Former Dosen Scientific Pottery Kiln Ruins",
+   "local": "旧・道仙科学製陶所窯跡",
+   "kind": "historic:archaeological_site",
+   "at": [
+    -634,
+    462.3
+   ],
+   "lat": 34.995319,
+   "lon": 135.774048
+  },
+  {
+   "name": "Gekateru Shinhai and Ryojin Ruins",
+   "local": "月照信海両上人遺跡",
+   "kind": "historic:archaeological_site",
+   "at": [
+    309.8,
+    455.9
+   ],
+   "lat": 34.995377,
+   "lon": 135.784397
+  },
+  {
+   "name": "General Asahi Kiso Yoshi Nakazuka",
+   "local": "朝日将軍木曽義仲塚",
+   "kind": "historic:memorial",
+   "at": [
+    -138.8,
+    97
+   ],
+   "lat": 34.998623,
+   "lon": 135.779478
+  },
+  {
+   "name": "Goryō Eji Tonsho Ato",
+   "local": "御陵衛士屯所跡",
+   "kind": "historic:memorial",
+   "at": [
+    -95.7,
+    -148
+   ],
+   "lat": 35.000839,
+   "lon": 135.779951
+  },
+  {
+   "name": "Goryukaku",
+   "local": "五龍閣（旧 松風嘉定邸）",
+   "kind": "historic:building",
+   "at": [
+    15.5,
+    420
+   ],
+   "lat": 34.995702,
+   "lon": 135.78117
+  },
+  {
+   "name": "Hokke Party",
+   "local": "法華党",
+   "kind": "historic:memorial",
+   "at": [
+    -140.4,
+    93.2
+   ],
+   "lat": 34.998657,
+   "lon": 135.779461
+  },
+  {
+   "name": "Honen’s Mausoleum",
+   "local": "御廟",
+   "kind": "historic:tomb",
+   "at": [
+    374.3,
+    -670.4
+   ],
+   "lat": 35.005563,
+   "lon": 135.785105
+  },
+  {
+   "name": "Japanese Maple Covered Stairs",
+   "kind": "historic:monument",
+   "at": [
+    -42.9,
+    -113.6
+   ],
+   "lat": 35.000528,
+   "lon": 135.78053
+  },
+  {
+   "name": "Jizō Otowa",
+   "local": "音羽地蔵尊",
+   "kind": "historic:wayside_shrine",
+   "at": [
+    322.3,
+    550.6
+   ],
+   "lat": 34.99452,
+   "lon": 135.784535
+  },
+  {
+   "name": "Kannon",
+   "local": "観世音",
+   "kind": "historic:memorial",
+   "at": [
+    255.4,
+    476.3
+   ],
+   "lat": 34.995192,
+   "lon": 135.783801
+  },
+  {
+   "name": "Kannon (Bodhisattva)",
+   "local": "子安観世音菩薩",
+   "kind": "historic:boundary_stone",
+   "at": [
+    393,
+    705.1
+   ],
+   "lat": 34.993123,
+   "lon": 135.785309
+  },
+  {
+   "name": "Kannon with Child",
+   "local": "水子観音",
+   "kind": "historic:memorial",
+   "at": [
+    254.4,
+    469.8
+   ],
+   "lat": 34.995251,
+   "lon": 135.783789
+  },
+  {
+   "name": "Kenzan Monument",
+   "local": "乾山記念碑",
+   "kind": "historic:memorial",
+   "at": [
+    371.6,
+    619.6
+   ],
+   "lat": 34.993897,
+   "lon": 135.785075
+  },
+  {
+   "name": "Kiyomizu Temple boundary mark",
+   "local": "「清水寺」境界標",
+   "kind": "historic:boundary_stone",
+   "at": [
+    386.4,
+    496
+   ],
+   "lat": 34.995015,
+   "lon": 135.785238
+  },
+  {
+   "name": "Kiyomizu-Dera Temple's Okuin Road",
+   "local": "清水寺　奥の院道",
+   "kind": "historic:boundary_stone",
+   "at": [
+    395.8,
+    706.3
+   ],
+   "lat": 34.993112,
+   "lon": 135.78534
+  },
+  {
+   "name": "Main building",
+   "local": "御影堂",
+   "kind": "historic:yes",
+   "at": [
+    215,
+    -631.3
+   ],
+   "lat": 35.005209,
+   "lon": 135.783358
+  },
+  {
+   "name": "Memorial Hall",
+   "kind": "historic:memorial",
+   "at": [
+    110.4,
+    -25.5
+   ],
+   "lat": 34.999731,
+   "lon": 135.78221
+  },
+  {
+   "name": "Memorial of the Unknown Soldier killed in World War II",
+   "local": "世界無名戦士の碑",
+   "kind": "historic:memorial",
+   "at": [
+    78.7,
+    -47.5
+   ],
+   "lat": 34.99993,
+   "lon": 135.781863
+  },
+  {
+   "name": "Miyazaki Yuzensai",
+   "local": "宮崎友禅",
+   "kind": "historic:memorial",
+   "at": [
+    63.8,
+    -521.7
+   ],
+   "lat": 35.004218,
+   "lon": 135.7817
+  },
+  {
+   "name": "Monument to a loyal servant",
+   "local": "忠僕重助碑",
+   "kind": "historic:memorial",
+   "at": [
+    302.4,
+    465.9
+   ],
+   "lat": 34.995287,
+   "lon": 135.784317
+  },
+  {
+   "name": "Nightlight",
+   "local": "常夜燈",
+   "kind": "historic:memorial",
+   "at": [
+    389.2,
+    552.1
+   ],
+   "lat": 34.994507,
+   "lon": 135.785268
+  },
+  {
+   "name": "Ninen zaka - sannen zaka",
+   "kind": "historic:monument",
+   "at": [
+    -15.8,
+    167.4
+   ],
+   "lat": 34.997986,
+   "lon": 135.780827
+  },
+  {
+   "name": "Ninsei Monument",
+   "local": "仁清記念碑",
+   "kind": "historic:memorial",
+   "at": [
+    367.9,
+    622.5
+   ],
+   "lat": 34.993871,
+   "lon": 135.785035
+  },
+  {
+   "name": "Nio Gate",
+   "local": "仁王門",
+   "kind": "historic:yes",
+   "at": [
+    213,
+    448.9
+   ],
+   "lat": 34.99544,
+   "lon": 135.783335
+  },
+  {
+   "name": "Nobuyoshi Yasaka Grave",
+   "local": "延喜式八坂墓",
+   "kind": "historic:memorial",
+   "at": [
+    -141,
+    97.2
+   ],
+   "lat": 34.998621,
+   "lon": 135.779454
+  },
+  {
+   "name": "Otowa Falls Fudo Myoo",
+   "local": "音羽の滝 不動明王",
+   "kind": "historic:wayside_shrine",
+   "at": [
+    391,
+    561.9
+   ],
+   "lat": 34.994419,
+   "lon": 135.785288
+  },
+  {
+   "name": "Otowa Inari",
+   "local": "音羽稲荷",
+   "kind": "historic:wayside_shrine",
+   "at": [
+    380.2,
+    684.7
+   ],
+   "lat": 34.993308,
+   "lon": 135.785169
+  },
+  {
+   "name": "Reference point marker in the early Meiji period",
+   "local": "明治初期の基準点標石",
+   "kind": "historic:boundary_stone",
+   "at": [
+    210.9,
+    442.6
+   ],
+   "lat": 34.995498,
+   "lon": 135.783313
+  },
+  {
+   "name": "Ryoma Sakamoto and Shintaro Nakaoka",
+   "local": "坂本龍馬先生 中岡慎太郎先生 銅像",
+   "kind": "historic:memorial",
+   "at": [
+    77,
+    -400.6
+   ],
+   "lat": 35.003123,
+   "lon": 135.781844
+  },
+  {
+   "name": "Sanmendaikokuten",
+   "local": "三面大黒天",
+   "kind": "historic:wayside_shrine",
+   "at": [
+    -124.4,
+    -145.9
+   ],
+   "lat": 35.000819,
+   "lon": 135.779636
+  },
+  {
+   "name": "Shisendo",
+   "local": "歌仙堂",
+   "kind": "historic:wayside_shrine",
+   "at": [
+    -110.5,
+    -144.4
+   ],
+   "lat": 35.000806,
+   "lon": 135.779788
+  },
+  {
+   "name": "South Gate",
+   "local": "南門",
+   "kind": "historic:building",
+   "at": [
+    -18.6,
+    -544.5
+   ],
+   "lat": 35.004425,
+   "lon": 135.780796
+  },
+  {
+   "name": "South Mukanzeon Bodhisattva",
+   "local": "南無観世音菩薩",
+   "kind": "historic:memorial",
+   "at": [
+    215.8,
+    520
+   ],
+   "lat": 34.994797,
+   "lon": 135.783367
+  },
+  {
+   "name": "Taishi Hall",
+   "local": "太子堂",
+   "kind": "historic:wayside_shrine",
+   "at": [
+    -158.9,
+    93.1
+   ],
+   "lat": 34.998658,
+   "lon": 135.779258
+  },
+  {
+   "name": "The Eight Great Dragon Kings",
+   "local": "八大龍王",
+   "kind": "historic:memorial",
+   "at": [
+    -138.2,
+    93
+   ],
+   "lat": 34.998659,
+   "lon": 135.779484
+  },
+  {
+   "name": "The Gion House",
+   "kind": "historic:house",
+   "at": [
+    -521.9,
+    -93
+   ],
+   "lat": 35.000341,
+   "lon": 135.775277
+  },
+  {
+   "name": "The God of Time and Face",
+   "local": "時面大神",
+   "kind": "historic:memorial",
+   "at": [
+    -137.3,
+    97
+   ],
+   "lat": 34.998622,
+   "lon": 135.779494
+  },
+  {
+   "name": "The Gravesite of Shinran Shōnin",
+   "kind": "historic:tomb",
+   "at": [
+    176.4,
+    -275.8
+   ],
+   "lat": 35.001995,
+   "lon": 135.782934
+  },
+  {
+   "name": "The power of Goddess of Mercy",
+   "local": "念彼観音力",
+   "kind": "historic:memorial",
+   "at": [
+    218.5,
+    481.5
+   ],
+   "lat": 34.995146,
+   "lon": 135.783396
+  },
+  {
+   "name": "Torii of Jishu Shrine",
+   "local": "地主神社鳥居",
+   "kind": "historic:yes",
+   "at": [
+    383,
+    491.1
+   ],
+   "lat": 34.995059,
+   "lon": 135.785201
+  },
+  {
+   "name": "Water-sprinkling Jizō",
+   "local": "水かけ地蔵",
+   "kind": "historic:wayside_shrine",
+   "at": [
+    347,
+    480.5
+   ],
+   "lat": 34.995155,
+   "lon": 135.784805
+  },
+  {
+   "name": "Yakushi Hall",
+   "local": "薬師堂",
+   "kind": "historic:wayside_shrine",
+   "at": [
+    -151.8,
+    92.8
+   ],
+   "lat": 34.998661,
+   "lon": 135.779335
+  },
+  {
+   "name": "Yasaka-no-To Pagoda",
+   "local": "八坂の塔",
+   "kind": "historic:yes",
+   "at": [
+    -161.1,
+    103.1
+   ],
+   "lat": 34.998568,
+   "lon": 135.779234
+  },
+  {
+   "name": "あぁ特攻勇士之碑",
+   "kind": "historic:memorial",
+   "at": [
+    151.1,
+    -2.8
+   ],
+   "lat": 34.999525,
+   "lon": 135.782658
+  },
+  {
+   "name": "アイバンク愛の光",
+   "kind": "historic:memorial",
+   "at": [
+    -31,
+    -106.7
+   ],
+   "lat": 35.000465,
+   "lon": 135.78066
+  },
+  {
+   "name": "エンマ（旧村井銀行祇園支店）",
+   "kind": "historic:building",
+   "at": [
+    -582.2,
+    -454.7
+   ],
+   "lat": 35.003612,
+   "lon": 135.774616
+  },
+  {
+   "name": "おかげ明神",
+   "kind": "historic:wayside_shrine",
+   "at": [
+    347.3,
+    483.1
+   ],
+   "lat": 34.995131,
+   "lon": 135.784809
+  },
+  {
+   "name": "お岩大明神",
+   "kind": "historic:wayside_shrine",
+   "at": [
+    -516.3,
+    171.6
+   ],
+   "lat": 34.997948,
+   "lon": 135.775338
+  },
+  {
+   "name": "ラバウルの石",
+   "kind": "historic:memorial",
+   "at": [
+    146.5,
+    -13.7
+   ],
+   "lat": 34.999624,
+   "lon": 135.782607
+  },
+  {
+   "name": "三界萬霊供養塔",
+   "kind": "historic:memorial",
+   "at": [
+    -508.7,
+    137.3
+   ],
+   "lat": 34.998258,
+   "lon": 135.775421
+  },
+  {
+   "name": "三輪執斎先生墓 両足院内",
+   "kind": "historic:memorial",
+   "at": [
+    -617,
+    -50.4
+   ],
+   "lat": 34.999956,
+   "lon": 135.774234
+  },
+  {
+   "name": "三門南阪道",
+   "kind": "historic:memorial",
+   "at": [
+    27.4,
+    -559.9
+   ],
+   "lat": 35.004563,
+   "lon": 135.781301
+  },
+  {
+   "name": "両石碑建立",
+   "kind": "historic:memorial",
+   "at": [
+    -607.6,
+    -135
+   ],
+   "lat": 35.000721,
+   "lon": 135.774337
+  },
+  {
+   "name": "中岡慎太郎灯籠",
+   "kind": "historic:memorial",
+   "at": [
+    172.8,
+    -25.6
+   ],
+   "lat": 34.999731,
+   "lon": 135.782895
+  },
+  {
+   "name": "丸山海道・佳子夫妻の歌碑",
+   "kind": "historic:memorial",
+   "at": [
+    -171.3,
+    -537.5
+   ],
+   "lat": 35.004361,
+   "lon": 135.779121
+  },
+  {
+   "name": "京都市陶磁器試験所発祥地",
+   "kind": "historic:memorial",
+   "at": [
+    -453.3,
+    479.3
+   ],
+   "lat": 34.995165,
+   "lon": 135.776029
+  },
+  {
+   "name": "京都霊山護國神社道標",
+   "kind": "historic:yes",
+   "at": [
+    -15.1,
+    363.1
+   ],
+   "lat": 34.996216,
+   "lon": 135.780834
+  },
+  {
+   "name": "佛教大学建学之地",
+   "kind": "historic:memorial",
+   "at": [
+    36,
+    -566.7
+   ],
+   "lat": 35.004625,
+   "lon": 135.781395
+  },
+  {
+   "name": "元治元年甲子七月十九日戦死者埋骨所",
+   "kind": "historic:memorial",
+   "at": [
+    254.1,
+    21.8
+   ],
+   "lat": 34.999303,
+   "lon": 135.783787
+  },
+  {
+   "name": "八坂稲荷大明神",
+   "kind": "historic:wayside_shrine",
+   "at": [
+    -134.1,
+    95.1
+   ],
+   "lat": 34.99864,
+   "lon": 135.779529
+  },
+  {
+   "name": "六道の辻",
+   "kind": "historic:monument",
+   "at": [
+    -511.4,
+    199.3
+   ],
+   "lat": 34.997698,
+   "lon": 135.775392
+  },
+  {
+   "name": "博勞尼講詰所趾碑",
+   "kind": "historic:memorial",
+   "at": [
+    -329.4,
+    630.8
+   ],
+   "lat": 34.993796,
+   "lon": 135.777387
+  },
+  {
+   "name": "友禪苑",
+   "kind": "historic:memorial",
+   "at": [
+    8.3,
+    -554.8
+   ],
+   "lat": 35.004518,
+   "lon": 135.781091
+  },
+  {
+   "name": "吉村寅太郎 藤原重郷墓碑",
+   "kind": "historic:memorial",
+   "at": [
+    217.4,
+    -17.7
+   ],
+   "lat": 34.99966,
+   "lon": 135.783385
+  },
+  {
+   "name": "名勝 円山公園",
+   "kind": "historic:memorial",
+   "at": [
+    -35.2,
+    -482
+   ],
+   "lat": 35.003859,
+   "lon": 135.780614
+  },
+  {
+   "name": "名勝境界",
+   "kind": "historic:boundary_stone",
+   "at": [
+    255.2,
+    -516.7
+   ],
+   "lat": 35.004173,
+   "lon": 135.783799
+  },
+  {
+   "name": "名号の松",
+   "kind": "historic:memorial",
+   "at": [
+    248.5,
+    -579.4
+   ],
+   "lat": 35.00474,
+   "lon": 135.783725
+  },
+  {
+   "name": "品川翔二部右上",
+   "kind": "historic:memorial",
+   "at": [
+    256.6,
+    14.7
+   ],
+   "lat": 34.999368,
+   "lon": 135.783814
+  },
+  {
+   "name": "圓光大師本廟路",
+   "kind": "historic:memorial",
+   "at": [
+    278,
+    -629.7
+   ],
+   "lat": 35.005195,
+   "lon": 135.784049
+  },
+  {
+   "name": "坂本龍馬と中岡慎太郎の銅像",
+   "kind": "historic:memorial",
+   "at": [
+    212.1,
+    21.7
+   ],
+   "lat": 34.999303,
+   "lon": 135.783326
+  },
+  {
+   "name": "坂本龍馬中岡慎太郎など 幕末志士葬送の道",
+   "kind": "historic:memorial",
+   "at": [
+    100.1,
+    86.5
+   ],
+   "lat": 34.998718,
+   "lon": 135.782097
+  },
+  {
+   "name": "坂本龍馬灯篭",
+   "kind": "historic:memorial",
+   "at": [
+    168.8,
+    -26.7
+   ],
+   "lat": 34.999742,
+   "lon": 135.782851
+  },
+  {
+   "name": "多實山 實報寺",
+   "kind": "historic:memorial",
+   "at": [
+    -322.6,
+    613
+   ],
+   "lat": 34.993957,
+   "lon": 135.777462
+  },
+  {
+   "name": "夢見坂",
+   "kind": "historic:memorial",
+   "at": [
+    -206.9,
+    105.5
+   ],
+   "lat": 34.998546,
+   "lon": 135.778731
+  },
+  {
+   "name": "大地主龍王 白高龍王 四光龍王",
+   "kind": "historic:wayside_shrine",
+   "at": [
+    -24.8,
+    569.8
+   ],
+   "lat": 34.994347,
+   "lon": 135.780728
+  },
+  {
+   "name": "大谷道道標",
+   "kind": "historic:yes",
+   "at": [
+    -414.1,
+    562.3
+   ],
+   "lat": 34.994414,
+   "lon": 135.776459
+  },
+  {
+   "name": "大黒",
+   "kind": "historic:wayside_shrine",
+   "at": [
+    -102.3,
+    -131.9
+   ],
+   "lat": 35.000693,
+   "lon": 135.779878
+  },
+  {
+   "name": "妙見大菩薩",
+   "kind": "historic:memorial",
+   "at": [
+    -15.4,
+    596.1
+   ],
+   "lat": 34.994109,
+   "lon": 135.780831
+  },
+  {
+   "name": "小野篁卿旧跡",
+   "kind": "historic:monument",
+   "at": [
+    -513.6,
+    203.1
+   ],
+   "lat": 34.997664,
+   "lon": 135.775367
+  },
+  {
+   "name": "山13",
+   "local": "山一三",
+   "kind": "historic:boundary_stone",
+   "at": [
+    509.6,
+    -285.9
+   ],
+   "lat": 35.002085,
+   "lon": 135.786589
+  },
+  {
+   "name": "山14",
+   "local": "山十四",
+   "kind": "historic:boundary_stone",
+   "at": [
+    509.1,
+    -278.5
+   ],
+   "lat": 35.002019,
+   "lon": 135.786583
+  },
+  {
+   "name": "山3",
+   "local": "山三",
+   "kind": "historic:boundary_stone",
+   "at": [
+    509.5,
+    -251.9
+   ],
+   "lat": 35.001778,
+   "lon": 135.786588
+  },
+  {
+   "name": "山517",
+   "local": "山五一七",
+   "kind": "historic:boundary_stone",
+   "at": [
+    588.6,
+    -482.7
+   ],
+   "lat": 35.003866,
+   "lon": 135.787455
+  },
+  {
+   "name": "山518",
+   "local": "山五一八",
+   "kind": "historic:boundary_stone",
+   "at": [
+    588.6,
+    -499
+   ],
+   "lat": 35.004012,
+   "lon": 135.787455
+  },
+  {
+   "name": "山521",
+   "local": "山五二一",
+   "kind": "historic:boundary_stone",
+   "at": [
+    554.2,
+    -561.4
+   ],
+   "lat": 35.004577,
+   "lon": 135.787078
+  },
+  {
+   "name": "山526",
+   "local": "山五二六",
+   "kind": "historic:boundary_stone",
+   "at": [
+    515.7,
+    -715.7
+   ],
+   "lat": 35.005972,
+   "lon": 135.786655
+  },
+  {
+   "name": "山83",
+   "local": "山八三",
+   "kind": "historic:boundary_stone",
+   "at": [
+    589.2,
+    -365.1
+   ],
+   "lat": 35.002802,
+   "lon": 135.787461
+  },
+  {
+   "name": "山口藩招魂社",
+   "kind": "historic:memorial",
+   "at": [
+    235.9,
+    -18.6
+   ],
+   "lat": 34.999668,
+   "lon": 135.783587
+  },
+  {
+   "name": "工兵第五十三聨隊顕彰碑",
+   "kind": "historic:memorial",
+   "at": [
+    185.4,
+    -32.8
+   ],
+   "lat": 34.999797,
+   "lon": 135.783033
+  },
+  {
+   "name": "常富大善神",
+   "kind": "historic:wayside_shrine",
+   "at": [
+    -30.9,
+    555
+   ],
+   "lat": 34.99448,
+   "lon": 135.780661
+  },
+  {
+   "name": "平安の桜",
+   "kind": "historic:memorial",
+   "at": [
+    -229.9,
+    -557
+   ],
+   "lat": 35.004537,
+   "lon": 135.778479
+  },
+  {
+   "name": "平成19年慰霊巡拝の石",
+   "kind": "historic:memorial",
+   "at": [
+    180.6,
+    -20.4
+   ],
+   "lat": 34.999685,
+   "lon": 135.78298
+  },
+  {
+   "name": "庚申堂",
+   "kind": "historic:memorial",
+   "at": [
+    -206.3,
+    106
+   ],
+   "lat": 34.998541,
+   "lon": 135.778738
+  },
+  {
+   "name": "庚申尊",
+   "kind": "historic:memorial",
+   "at": [
+    -202.1,
+    106.2
+   ],
+   "lat": 34.998539,
+   "lon": 135.778784
+  },
+  {
+   "name": "影向石",
+   "kind": "historic:memorial",
+   "at": [
+    374.6,
+    -691.9
+   ],
+   "lat": 35.005758,
+   "lon": 135.785108
+  },
+  {
+   "name": "御陵衛士屯所跡",
+   "kind": "historic:memorial",
+   "at": [
+    -95.4,
+    -147.6
+   ],
+   "lat": 35.000835,
+   "lon": 135.779953
+  },
+  {
+   "name": "忠",
+   "kind": "historic:memorial",
+   "at": [
+    165.4,
+    -42.2
+   ],
+   "lat": 34.999882,
+   "lon": 135.782813
+  },
+  {
+   "name": "慈鎮和尚宝塔",
+   "kind": "historic:memorial",
+   "at": [
+    251.3,
+    -439.4
+   ],
+   "lat": 35.003474,
+   "lon": 135.783756
+  },
+  {
+   "name": "慰霊",
+   "kind": "historic:memorial",
+   "at": [
+    212.1,
+    -31.4
+   ],
+   "lat": 34.999784,
+   "lon": 135.783326
+  },
+  {
+   "name": "撫で大国さん",
+   "kind": "historic:wayside_shrine",
+   "at": [
+    352.6,
+    479.1
+   ],
+   "lat": 34.995167,
+   "lon": 135.784867
+  },
+  {
+   "name": "故内閣顧問贈従一位木戸公神道碑",
+   "kind": "historic:memorial",
+   "at": [
+    185.8,
+    26.6
+   ],
+   "lat": 34.99926,
+   "lon": 135.783038
+  },
+  {
+   "name": "日限地蔵尊",
+   "kind": "historic:memorial",
+   "at": [
+    -234.8,
+    449.1
+   ],
+   "lat": 34.995438,
+   "lon": 135.778425
+  },
+  {
+   "name": "明星殿",
+   "kind": "historic:wayside_shrine",
+   "at": [
+    -628.8,
+    4.6
+   ],
+   "lat": 34.999459,
+   "lon": 135.774105
+  },
+  {
+   "name": "星光萬年",
+   "kind": "historic:memorial",
+   "at": [
+    166.6,
+    1.2
+   ],
+   "lat": 34.999489,
+   "lon": 135.782828
+  },
+  {
+   "name": "星巖梁川先生之碑",
+   "kind": "historic:memorial",
+   "at": [
+    236,
+    69.2
+   ],
+   "lat": 34.998874,
+   "lon": 135.783588
+  },
+  {
+   "name": "昭和50年2月24日 ビルマ国戦場跡よりヨリ帰還ス",
+   "kind": "historic:memorial",
+   "at": [
+    181.9,
+    -19.8
+   ],
+   "lat": 34.99968,
+   "lon": 135.782995
+  },
+  {
+   "name": "智慧乃道",
+   "kind": "historic:memorial",
+   "at": [
+    292.9,
+    -637.8
+   ],
+   "lat": 35.005268,
+   "lon": 135.784212
+  },
+  {
+   "name": "朝夕に御法きけとやつげの鐘",
+   "kind": "historic:memorial",
+   "at": [
+    -323.5,
+    655.4
+   ],
+   "lat": 34.993572,
+   "lon": 135.777452
+  },
+  {
+   "name": "木戸孝允の碑",
+   "kind": "historic:memorial",
+   "at": [
+    259.7,
+    8.4
+   ],
+   "lat": 34.999424,
+   "lon": 135.783848
+  },
+  {
+   "name": "松林廉之助碑",
+   "kind": "historic:memorial",
+   "at": [
+    246.6,
+    -18.2
+   ],
+   "lat": 34.999664,
+   "lon": 135.783704
+  },
+  {
+   "name": "梅田雲浜先生碑",
+   "kind": "historic:memorial",
+   "at": [
+    221.3,
+    -19.8
+   ],
+   "lat": 34.999679,
+   "lon": 135.783427
+  },
+  {
+   "name": "梅田雲濱先生墓 当院内",
+   "kind": "historic:memorial",
+   "at": [
+    -239.6,
+    450.9
+   ],
+   "lat": 34.995422,
+   "lon": 135.778373
+  },
+  {
+   "name": "正禅上人自筆 大日三尊 光明眞言碑",
+   "kind": "historic:memorial",
+   "at": [
+    -236.1,
+    438.2
+   ],
+   "lat": 34.995537,
+   "lon": 135.778411
+  },
+  {
+   "name": "歩兵第百ニ十八聯隊顕彰之碑",
+   "kind": "historic:memorial",
+   "at": [
+    182.3,
+    -21.2
+   ],
+   "lat": 34.999691,
+   "lon": 135.782999
+  },
+  {
+   "name": "殉教碑",
+   "kind": "historic:memorial",
+   "at": [
+    -241.9,
+    653.7
+   ],
+   "lat": 34.993588,
+   "lon": 135.778347
+  },
+  {
+   "name": "毘沙門天王",
+   "kind": "historic:memorial",
+   "at": [
+    -611.1,
+    -81.6
+   ],
+   "lat": 35.000238,
+   "lon": 135.774299
+  },
+  {
+   "name": "水子の思い出の場所",
+   "kind": "historic:memorial",
+   "at": [
+    69.2,
+    -25.1
+   ],
+   "lat": 34.999727,
+   "lon": 135.781759
+  },
+  {
+   "name": "水子祠堂",
+   "kind": "historic:wayside_shrine",
+   "at": [
+    -516.3,
+    168.6
+   ],
+   "lat": 34.997975,
+   "lon": 135.775338
+  },
+  {
+   "name": "法然上人",
+   "kind": "historic:memorial",
+   "at": [
+    294.4,
+    -641.1
+   ],
+   "lat": 35.005298,
+   "lon": 135.784228
+  },
+  {
+   "name": "流祖　生田検校之墓参道",
+   "kind": "historic:memorial",
+   "at": [
+    -319.9,
+    610.9
+   ],
+   "lat": 34.993975,
+   "lon": 135.777492
+  },
+  {
+   "name": "淡海槐堂先生旌褒碑",
+   "kind": "historic:memorial",
+   "at": [
+    210,
+    -20.4
+   ],
+   "lat": 34.999685,
+   "lon": 135.783303
+  },
+  {
+   "name": "清水寺道道標",
+   "kind": "historic:yes",
+   "at": [
+    -414.2,
+    561.4
+   ],
+   "lat": 34.994423,
+   "lon": 135.776458
+  },
+  {
+   "name": "火除け地蔵",
+   "kind": "historic:wayside_shrine",
+   "at": [
+    -567.4,
+    -700.6
+   ],
+   "lat": 35.005836,
+   "lon": 135.774777
+  },
+  {
+   "name": "特操の碑",
+   "kind": "historic:memorial",
+   "at": [
+    142.2,
+    -10.5
+   ],
+   "lat": 34.999595,
+   "lon": 135.78256
+  },
+  {
+   "name": "珎皇寺境地",
+   "kind": "historic:boundary_stone",
+   "at": [
+    -482.9,
+    102.3
+   ],
+   "lat": 34.998575,
+   "lon": 135.775705
+  },
+  {
+   "name": "男爵前田正名君記念碑",
+   "kind": "historic:memorial",
+   "at": [
+    78,
+    -683.4
+   ],
+   "lat": 35.005681,
+   "lon": 135.781856
+  },
+  {
+   "name": "知恩院",
+   "kind": "historic:boundary_stone",
+   "at": [
+    -24.5,
+    -539.5
+   ],
+   "lat": 35.004379,
+   "lon": 135.780731
+  },
+  {
+   "name": "知恩院宮御墓 知恩院寺中御墓 青蓮院宮御墓 参道",
+   "kind": "historic:memorial",
+   "at": [
+    350.4,
+    -639.4
+   ],
+   "lat": 35.005283,
+   "lon": 135.784842
+  },
+  {
+   "name": "知恩院新門",
+   "kind": "historic:city_gate",
+   "at": [
+    -270.2,
+    -657.9
+   ],
+   "lat": 35.00545,
+   "lon": 135.778037
+  },
+  {
+   "name": "祇園小唄",
+   "kind": "historic:memorial",
+   "at": [
+    -31.8,
+    -466
+   ],
+   "lat": 35.003715,
+   "lon": 135.780651
+  },
+  {
+   "name": "祇園祭の森",
+   "kind": "historic:memorial",
+   "at": [
+    -208.4,
+    -541.6
+   ],
+   "lat": 35.004399,
+   "lon": 135.778715
+  },
+  {
+   "name": "紫雲水",
+   "kind": "historic:memorial",
+   "at": [
+    367.6,
+    -678.4
+   ],
+   "lat": 35.005636,
+   "lon": 135.785031
+  },
+  {
+   "name": "維新の道",
+   "kind": "historic:memorial",
+   "at": [
+    50.7,
+    9.7
+   ],
+   "lat": 34.999413,
+   "lon": 135.781556
+  },
+  {
+   "name": "臨済宗大本山 建仁寺",
+   "kind": "historic:memorial",
+   "at": [
+    -593.5,
+    -148.5
+   ],
+   "lat": 35.000843,
+   "lon": 135.774492
+  },
+  {
+   "name": "茶わん坂",
+   "kind": "historic:memorial",
+   "at": [
+    -251.1,
+    469.2
+   ],
+   "lat": 34.995257,
+   "lon": 135.778246
+  },
+  {
+   "name": "茶碑",
+   "kind": "historic:memorial",
+   "at": [
+    -636.5,
+    -31.7
+   ],
+   "lat": 34.999787,
+   "lon": 135.77402
+  },
+  {
+   "name": "要法寺開山本廟",
+   "kind": "historic:memorial",
+   "at": [
+    -320.4,
+    612
+   ],
+   "lat": 34.993966,
+   "lon": 135.777487
+  },
+  {
+   "name": "覚信尼公碑",
+   "kind": "historic:memorial",
+   "at": [
+    -261.4,
+    690.6
+   ],
+   "lat": 34.993254,
+   "lon": 135.778133
+  },
+  {
+   "name": "親鸞聖人像",
+   "kind": "historic:memorial",
+   "at": [
+    -382.2,
+    612.9
+   ],
+   "lat": 34.993957,
+   "lon": 135.776809
+  },
+  {
+   "name": "親鸞聖人御廟",
+   "kind": "historic:yes",
+   "at": [
+    176.6,
+    -276.1
+   ],
+   "lat": 35.001997,
+   "lon": 135.782937
+  },
+  {
+   "name": "記念の森",
+   "kind": "historic:memorial",
+   "at": [
+    -220.3,
+    -537.6
+   ],
+   "lat": 35.004362,
+   "lon": 135.778584
+  },
+  {
+   "name": "車石",
+   "kind": "historic:memorial",
+   "at": [
+    -242.9,
+    440.7
+   ],
+   "lat": 34.995514,
+   "lon": 135.778337
+  },
+  {
+   "name": "辨財天堂再建記念碑",
+   "kind": "historic:memorial",
+   "at": [
+    244.6,
+    -428.1
+   ],
+   "lat": 35.003372,
+   "lon": 135.783682
+  },
+  {
+   "name": "鎭魂",
+   "kind": "historic:memorial",
+   "at": [
+    184.9,
+    -30.8
+   ],
+   "lat": 34.999778,
+   "lon": 135.783027
+  },
+  {
+   "name": "長樂寺",
+   "kind": "historic:memorial",
+   "at": [
+    138,
+    -356.7
+   ],
+   "lat": 35.002726,
+   "lon": 135.782513
+  },
+  {
+   "name": "関西医科大学解剖体慰霊碑",
+   "kind": "historic:tomb",
+   "at": [
+    -636.4,
+    -256.5
+   ],
+   "lat": 35.00182,
+   "lon": 135.774022
+  },
+  {
+   "name": "霊山招魂社",
+   "kind": "historic:memorial",
+   "at": [
+    237.2,
+    -23.6
+   ],
+   "lat": 34.999713,
+   "lon": 135.783601
+  },
+  {
+   "name": "霊山歴史館",
+   "kind": "historic:memorial",
+   "at": [
+    164.3,
+    27.6
+   ],
+   "lat": 34.99925,
+   "lon": 135.782801
+  },
+  {
+   "name": "霊魂",
+   "kind": "historic:memorial",
+   "at": [
+    151.8,
+    -4.8
+   ],
+   "lat": 34.999544,
+   "lon": 135.782665
+  },
+  {
+   "name": "靈山表忠之碑",
+   "kind": "historic:memorial",
+   "at": [
+    198.4,
+    45.9
+   ],
+   "lat": 34.999085,
+   "lon": 135.783176
+  },
+  {
+   "name": "靈月神社 西奧都城",
+   "kind": "historic:memorial",
+   "at": [
+    89.6,
+    86.8
+   ],
+   "lat": 34.998715,
+   "lon": 135.781983
+  },
+  {
+   "name": "顕彰",
+   "kind": "historic:memorial",
+   "at": [
+    142.9,
+    -3.2
+   ],
+   "lat": 34.999529,
+   "lon": 135.782567
+  },
+  {
+   "name": "高照弁財天",
+   "kind": "historic:wayside_shrine",
+   "at": [
+    380.9,
+    682.5
+   ],
+   "lat": 34.993328,
+   "lon": 135.785178
+  },
+  {
+   "name": "高臺寺",
+   "kind": "historic:memorial",
+   "at": [
+    -92.2,
+    17
+   ],
+   "lat": 34.999346,
+   "lon": 135.779988
+  },
+  {
+   "name": "鳥取藩招魂社",
+   "kind": "historic:memorial",
+   "at": [
+    263.6,
+    53.4
+   ],
+   "lat": 34.999018,
+   "lon": 135.783891
+  },
+  {
+   "name": "Choraku-ji Hondo",
+   "local": "本堂",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    238.3,
+    -312.9
+   ],
+   "lat": 35.00233,
+   "lon": 135.783613
+  },
+  {
+   "name": "Daichu-in Temple Precinct",
+   "local": "大中院",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -553.1,
+    -182.6
+   ],
+   "lat": 35.001151,
+   "lon": 135.774935
+  },
+  {
+   "name": "Enmei Temple",
+   "local": "延命院",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    210.8,
+    571.5
+   ],
+   "lat": 34.994331,
+   "lon": 135.783312
+  },
+  {
+   "name": "Gasshin-in",
+   "local": "月眞院",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -85.7,
+    -174.7
+   ],
+   "lat": 35.00108,
+   "lon": 135.78006
+  },
+  {
+   "name": "Gasshinin Sanmon",
+   "local": "月眞院山門",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -93.6,
+    -149.6
+   ],
+   "lat": 35.000853,
+   "lon": 135.779973
+  },
+  {
+   "name": "Jōju-in",
+   "local": "成就院",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    343.5,
+    395.5
+   ],
+   "lat": 34.995924,
+   "lon": 135.784767
+  },
+  {
+   "name": "Kurimitsuinaridaijin",
+   "local": "栗光稲荷大神",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    368.5,
+    463.2
+   ],
+   "lat": 34.995311,
+   "lon": 135.785041
+  },
+  {
+   "name": "Reimyo Shrine",
+   "local": "䨩明神社",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    212.9,
+    78.3
+   ],
+   "lat": 34.998792,
+   "lon": 135.783335
+  },
+  {
+   "name": "Seirai-in",
+   "local": "西来院",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -554.7,
+    -115.2
+   ],
+   "lat": 35.000542,
+   "lon": 135.774916
+  },
+  {
+   "name": "Shōgunzaka Dainichi Hall",
+   "local": "大日堂",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    607.3,
+    -250.6
+   ],
+   "lat": 35.001766,
+   "lon": 135.787659
+  },
+  {
+   "name": "Tatsumi Daimyoujin Shrine",
+   "local": "辰巳大明神",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -604,
+    -686
+   ],
+   "lat": 35.005704,
+   "lon": 135.774377
+  },
+  {
+   "name": "大谷本廟",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -332,
+    655.4
+   ],
+   "lat": 34.993573,
+   "lon": 135.777359
+  },
+  {
+   "name": "大谷祖廟",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    160.3,
+    -313.8
+   ],
+   "lat": 35.002338,
+   "lon": 135.782758
+  },
+  {
+   "name": "天理教京城大教会",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -474.3,
+    229.2
+   ],
+   "lat": 34.997427,
+   "lon": 135.775799
+  },
+  {
+   "name": "安井天満宮",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -453.2,
+    -85
+   ],
+   "lat": 35.000269,
+   "lon": 135.77603
+  },
+  {
+   "name": "岡林院",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -60.6,
+    -220.6
+   ],
+   "lat": 35.001495,
+   "lon": 135.780335
+  },
+  {
+   "name": "崇泰院",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    97.9,
+    -713.1
+   ],
+   "lat": 35.005949,
+   "lon": 135.782074
+  },
+  {
+   "name": "帝釋天王",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -173.2,
+    605.1
+   ],
+   "lat": 34.994027,
+   "lon": 135.779101
+  },
+  {
+   "name": "既成院",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -19.5,
+    -703.5
+   ],
+   "lat": 35.005862,
+   "lon": 135.780786
+  },
+  {
+   "name": "有楽稲荷大明神",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -455.7,
+    -330.1
+   ],
+   "lat": 35.002485,
+   "lon": 135.776003
+  },
+  {
+   "name": "法龍院",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -475.8,
+    -97.5
+   ],
+   "lat": 35.000381,
+   "lon": 135.775782
+  },
+  {
+   "name": "源光院",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -48.5,
+    -707.3
+   ],
+   "lat": 35.005896,
+   "lon": 135.780468
+  },
+  {
+   "name": "西行庵",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -18,
+    -259
+   ],
+   "lat": 35.001843,
+   "lon": 135.780803
+  },
+  {
+   "name": "鳥辺山 妙見宮（妙見大菩薩）",
+   "kind": "amenity:place_of_worship",
+   "at": [
+    -25.3,
+    573.3
+   ],
+   "lat": 34.994315,
+   "lon": 135.780723
+  },
+  {
+   "name": "京都市東山図書館",
+   "kind": "amenity:library",
+   "at": [
+    -427.7,
+    311.6
+   ],
+   "lat": 34.996682,
+   "lon": 135.77631
+  },
+  {
+   "name": "Kōdai-ji Park",
+   "local": "高台寺公園",
+   "kind": "leisure:park",
+   "at": [
+    -85,
+    -61.6
+   ],
+   "lat": 35.000057,
+   "lon": 135.780068
+  },
+  {
+   "name": "六原公園",
+   "kind": "leisure:park",
+   "at": [
+    -462.4,
+    480.3
+   ],
+   "lat": 34.995156,
+   "lon": 135.775929
+  },
+  {
+   "name": "「古代の蓮」（大賀蓮）",
+   "kind": "leisure:garden",
+   "at": [
+    -290.4,
+    640
+   ],
+   "lat": 34.993712,
+   "lon": 135.777815
+  },
+  {
+   "name": "Entoku-in North Garden",
+   "local": "圓徳院北庭",
+   "kind": "leisure:garden",
+   "at": [
+    -115.2,
+    -164.1
+   ],
+   "lat": 35.000984,
+   "lon": 135.779736
+  },
+  {
+   "name": "Garden of the sound of the tide",
+   "local": "潮音庭",
+   "kind": "leisure:garden",
+   "at": [
+    -636.1,
+    -199.1
+   ],
+   "lat": 35.001301,
+   "lon": 135.774024
+  },
+  {
+   "name": "Hojo Garden",
+   "local": "方丈庭園",
+   "kind": "leisure:garden",
+   "at": [
+    315.7,
+    -706.1
+   ],
+   "lat": 35.005885,
+   "lon": 135.784462
+  },
+  {
+   "name": "Kiyomizu Higashiyama Garden",
+   "local": "東山庭",
+   "kind": "leisure:garden",
+   "at": [
+    -117.4,
+    287.3
+   ],
+   "lat": 34.996902,
+   "lon": 135.779713
+  },
+  {
+   "name": "Rokuya-on Garden",
+   "local": "鹿野苑",
+   "kind": "leisure:garden",
+   "at": [
+    37.9,
+    -535.8
+   ],
+   "lat": 35.004345,
+   "lon": 135.781415
+  },
+  {
+   "name": "Yuzen-en Garden",
+   "local": "友禅苑",
+   "kind": "leisure:garden",
+   "at": [
+    82.7,
+    -523
+   ],
+   "lat": 35.00423,
+   "lon": 135.781907
+  },
+  {
+   "name": "叡心庭",
+   "kind": "leisure:garden",
+   "at": [
+    1.8,
+    56.9
+   ],
+   "lat": 34.998986,
+   "lon": 135.78102
+  },
+  {
+   "name": "％アラビカ食堂",
+   "kind": "building",
+   "at": [
+    -255.2,
+    105
+   ],
+   "lat": 34.99855,
+   "lon": 135.778201,
+   "thing": "retail-by-yasaka-koshin-do-255w-104s"
+  },
+  {
+   "name": "Abbot’s Quarters",
+   "local": "方丈",
+   "kind": "building",
+   "at": [
+    17.9,
+    -143
+   ],
+   "lat": 35.000793,
+   "lon": 135.781196,
+   "thing": "abbot-s-quarters"
+  },
+  {
+   "name": "Akuōji Shrine",
+   "local": "悪王子社",
+   "kind": "building",
+   "at": [
+    -180.7,
+    -448.7
+   ],
+   "lat": 35.003558,
+   "lon": 135.779019,
+   "thing": "akuoji-shrine"
+  },
+  {
+   "name": "Amida Hall",
+   "local": "阿弥陀堂",
+   "kind": "building",
+   "at": [
+    419.1,
+    525.8
+   ],
+   "lat": 34.994745,
+   "lon": 135.785596,
+   "thing": "amida-hall"
+  },
+  {
+   "name": "Amida's building",
+   "local": "阿弥陀堂",
+   "kind": "building",
+   "at": [
+    152.7,
+    -619
+   ],
+   "lat": 35.005098,
+   "lon": 135.782675,
+   "thing": "amida-s-building"
+  },
+  {
+   "name": "APA Hotel Gion",
+   "local": "アパホテル",
+   "kind": "building",
+   "at": [
+    -440.8,
+    -442.7
+   ],
+   "lat": 35.003504,
+   "lon": 135.776166
+  },
+  {
+   "name": "Asakura Hall",
+   "local": "朝倉堂",
+   "kind": "building",
+   "at": [
+    324.1,
+    507.2
+   ],
+   "lat": 34.994913,
+   "lon": 135.784554,
+   "thing": "asakura-hall"
+  },
+  {
+   "name": "Assembly Hall",
+   "local": "法然上人御堂",
+   "kind": "building",
+   "at": [
+    210.3,
+    -702
+   ],
+   "lat": 35.005849,
+   "lon": 135.783306,
+   "thing": "assembly-hall"
+  },
+  {
+   "name": "Ball of wishes",
+   "local": "願いの玉",
+   "kind": "building",
+   "at": [
+    71.6,
+    -60.6
+   ],
+   "lat": 35.000049,
+   "lon": 135.781786,
+   "thing": "ball-of-wishes"
+  },
+  {
+   "name": "Bank of Kyoto",
+   "local": "京都銀行",
+   "kind": "building",
+   "at": [
+    -384.1,
+    158.6
+   ],
+   "lat": 34.998066,
+   "lon": 135.776788,
+   "thing": "bank-of-kyoto"
+  },
+  {
+   "name": "Banyan Tree Higashiyama Kyoto",
+   "local": "バンヤンツリー・東山 京都",
+   "kind": "building",
+   "at": [
+    210.7,
+    116
+   ],
+   "lat": 34.998451,
+   "lon": 135.783311
+  },
+  {
+   "name": "Bar Kurama",
+   "local": "Bar 鞍馬",
+   "kind": "building",
+   "at": [
+    -628.1,
+    -584.7
+   ],
+   "lat": 35.004788,
+   "lon": 135.774113,
+   "thing": "bar-kurama"
+  },
+  {
+   "name": "Bell Tower",
+   "local": "鐘楼",
+   "kind": "building",
+   "at": [
+    239.8,
+    461.6
+   ],
+   "lat": 34.995326,
+   "lon": 135.783629,
+   "thing": "bell-tower-2"
+  },
+  {
+   "name": "Benoit",
+   "kind": "building",
+   "at": [
+    -180.8,
+    214.2
+   ],
+   "lat": 34.997563,
+   "lon": 135.779017,
+   "thing": "benoit"
+  },
+  {
+   "name": "Benzaiten",
+   "local": "辨財天",
+   "kind": "building",
+   "at": [
+    319.1,
+    475.8
+   ],
+   "lat": 34.995197,
+   "lon": 135.784499,
+   "thing": "benzaiten"
+  },
+  {
+   "name": "Buddha Treasure Hall",
+   "local": "宝佛殿",
+   "kind": "building",
+   "at": [
+    218.8,
+    -561.6
+   ],
+   "lat": 35.004579,
+   "lon": 135.783399,
+   "thing": "buddha-treasure-hall"
+  },
+  {
+   "name": "Caesar Gion Kyoto",
+   "kind": "building",
+   "at": [
+    -453.3,
+    133.5
+   ],
+   "lat": 34.998293,
+   "lon": 135.776029
+  },
+  {
+   "name": "Chinese Gate",
+   "local": "唐門",
+   "kind": "building",
+   "at": [
+    -31.1,
+    -111.6
+   ],
+   "lat": 35.00051,
+   "lon": 135.780659,
+   "thing": "chinese-gate"
+  },
+  {
+   "name": "Chuko Hall",
+   "local": "中興堂",
+   "kind": "building",
+   "at": [
+    287.4,
+    459.5
+   ],
+   "lat": 34.995344,
+   "lon": 135.784152,
+   "thing": "chuko-hall"
+  },
+  {
+   "name": "Coffee & Doughnuts",
+   "kind": "building",
+   "at": [
+    -164.6,
+    285.6
+   ],
+   "lat": 34.996918,
+   "lon": 135.779195,
+   "thing": "coffee-and-doughnuts"
+  },
+  {
+   "name": "Court music pavilion",
+   "local": "舞殿",
+   "kind": "building",
+   "at": [
+    -225.8,
+    -428.5
+   ],
+   "lat": 35.003375,
+   "lon": 135.778524,
+   "thing": "court-music-pavilion"
+  },
+  {
+   "name": "Covered Passageway",
+   "kind": "building",
+   "at": [
+    327.9,
+    521.4
+   ],
+   "lat": 34.994785,
+   "lon": 135.784596,
+   "thing": "covered-passageway"
+  },
+  {
+   "name": "Daijingū Shrine",
+   "local": "大神宮社",
+   "kind": "building",
+   "at": [
+    -182.4,
+    -439.3
+   ],
+   "lat": 35.003472,
+   "lon": 135.778999,
+   "thing": "daijingu-shrine"
+  },
+  {
+   "name": "Eki Shrine",
+   "local": "疫神社",
+   "kind": "building",
+   "at": [
+    -281.9,
+    -464
+   ],
+   "lat": 35.003696,
+   "lon": 135.777908,
+   "thing": "eki-shrine"
+  },
+  {
+   "name": "Ema Hall",
+   "local": "絵馬堂",
+   "kind": "building",
+   "at": [
+    -286.8,
+    -499.2
+   ],
+   "lat": 35.004014,
+   "lon": 135.777854,
+   "thing": "ema-hall"
+  },
+  {
+   "name": "Enmei Temple",
+   "local": "延命院",
+   "kind": "building",
+   "at": [
+    186.5,
+    563.5
+   ],
+   "lat": 34.994404,
+   "lon": 135.783045,
+   "thing": "enmei-temple"
+  },
+  {
+   "name": "FamilyMart",
+   "local": "ファミリーマート",
+   "kind": "building",
+   "at": [
+    -371.6,
+    338.1
+   ],
+   "lat": 34.996442,
+   "lon": 135.776924,
+   "thing": "familymart"
+  },
+  {
+   "name": "Founder Hall",
+   "local": "開山堂",
+   "kind": "building",
+   "at": [
+    63.4,
+    -160.5
+   ],
+   "lat": 35.000952,
+   "lon": 135.781695,
+   "thing": "founder-hall"
+  },
+  {
+   "name": "Fushun-kaku",
+   "local": "冨春閣",
+   "kind": "building",
+   "at": [
+    -619.6,
+    -191.7
+   ],
+   "lat": 35.001234,
+   "lon": 135.774205,
+   "thing": "fushun-kaku"
+  },
+  {
+   "name": "Garyōrō",
+   "local": "臥龍廊",
+   "kind": "building",
+   "at": [
+    81.4,
+    -162.1
+   ],
+   "lat": 35.000966,
+   "lon": 135.781892,
+   "thing": "garyoro"
+  },
+  {
+   "name": "Gion Hana ビル",
+   "kind": "building",
+   "at": [
+    -522.2,
+    -511.5
+   ],
+   "lat": 35.004126,
+   "lon": 135.775273,
+   "thing": "gion-hana"
+  },
+  {
+   "name": "GION WHITE BUILDING",
+   "kind": "building",
+   "at": [
+    -522.5,
+    -518
+   ],
+   "lat": 35.004185,
+   "lon": 135.77527,
+   "thing": "gion-white-building"
+  },
+  {
+   "name": "Go Shrine",
+   "local": "五社",
+   "kind": "building",
+   "at": [
+    -204.5,
+    -499.4
+   ],
+   "lat": 35.004017,
+   "lon": 135.778757,
+   "thing": "go-shrine"
+  },
+  {
+   "name": "Goma Small Hall",
+   "local": "護摩堂",
+   "kind": "building",
+   "at": [
+    97.5,
+    0.5
+   ],
+   "lat": 34.999496,
+   "lon": 135.78207,
+   "thing": "goma-small-hall"
+  },
+  {
+   "name": "Great Bell Tower",
+   "local": "大鐘楼",
+   "kind": "building",
+   "at": [
+    268.8,
+    -523.9
+   ],
+   "lat": 35.004238,
+   "lon": 135.783948,
+   "thing": "great-bell-tower"
+  },
+  {
+   "name": "Hall of 100 Jizo",
+   "local": "百体地蔵堂",
+   "kind": "building",
+   "at": [
+    430,
+    516.7
+   ],
+   "lat": 34.994827,
+   "lon": 135.785716,
+   "thing": "hall-of-100-jizo"
+  },
+  {
+   "name": "Hamono Shrine",
+   "local": "刃物神社",
+   "kind": "building",
+   "at": [
+    -197.3,
+    -499.5
+   ],
+   "lat": 35.004018,
+   "lon": 135.778837,
+   "thing": "hamono-shrine"
+  },
+  {
+   "name": "Hard Rock Cafe",
+   "kind": "building",
+   "at": [
+    -637.1,
+    -680.2
+   ],
+   "lat": 35.005652,
+   "lon": 135.774014
+  },
+  {
+   "name": "Head priest's quarters",
+   "local": "本坊",
+   "kind": "building",
+   "at": [
+    -626.1,
+    -165.8
+   ],
+   "lat": 35.000999,
+   "lon": 135.774134,
+   "thing": "head-priest-s-quarters"
+  },
+  {
+   "name": "Hiruko Shrine",
+   "local": "蛭子社",
+   "kind": "building",
+   "at": [
+    -278.7,
+    -422.4
+   ],
+   "lat": 35.00332,
+   "lon": 135.777943,
+   "thing": "hiruko-shrine"
+  },
+  {
+   "name": "Hiyoshi Shrine",
+   "local": "日吉社",
+   "kind": "building",
+   "at": [
+    -185.8,
+    -504.8
+   ],
+   "lat": 35.004066,
+   "lon": 135.778963,
+   "thing": "hiyoshi-shrine"
+  },
+  {
+   "name": "Horse Stable",
+   "local": "馬駐",
+   "kind": "building",
+   "at": [
+    198.8,
+    426.8
+   ],
+   "lat": 34.99564,
+   "lon": 135.78318,
+   "thing": "horse-stable"
+  },
+  {
+   "name": "Hosho-in Temple",
+   "local": "宝性院",
+   "kind": "building",
+   "at": [
+    221.6,
+    414.6
+   ],
+   "lat": 34.995751,
+   "lon": 135.78343,
+   "thing": "hosho-in-temple"
+  },
+  {
+   "name": "Hotel Sunday Brunch",
+   "kind": "building",
+   "at": [
+    -419.1,
+    -90.5
+   ],
+   "lat": 35.000319,
+   "lon": 135.776404
+  },
+  {
+   "name": "Hotel Sunday Brunch Parking",
+   "kind": "building",
+   "at": [
+    -434.8,
+    -96
+   ],
+   "lat": 35.000368,
+   "lon": 135.776232,
+   "thing": "hotel-sunday-brunch-parking"
+  },
+  {
+   "name": "Hotel 侑楽 京八坂",
+   "kind": "building",
+   "at": [
+    26.3,
+    -240.8
+   ],
+   "lat": 35.001678,
+   "lon": 135.781288
+  },
+  {
+   "name": "Ichiriki Teahouse",
+   "local": "一力亭",
+   "kind": "building",
+   "at": [
+    -525.2,
+    -452.3
+   ],
+   "lat": 35.00359,
+   "lon": 135.775241,
+   "thing": "ichiriki-teahouse"
+  },
+  {
+   "name": "Ihōan",
+   "local": "遺芳庵",
+   "kind": "building",
+   "at": [
+    28,
+    -187.2
+   ],
+   "lat": 35.001193,
+   "lon": 135.781308,
+   "thing": "ihoan"
+  },
+  {
+   "name": "Imperial Envoy Gate",
+   "local": "勅使門",
+   "kind": "building",
+   "at": [
+    18.5,
+    -111
+   ],
+   "lat": 35.000504,
+   "lon": 135.781203,
+   "thing": "imperial-envoy-gate"
+  },
+  {
+   "name": "Indigo House Gion",
+   "kind": "building",
+   "at": [
+    -532.6,
+    -70.7
+   ],
+   "lat": 35.000139,
+   "lon": 135.775159
+  },
+  {
+   "name": "Itukushima Shrine",
+   "local": "厳島社",
+   "kind": "building",
+   "at": [
+    -231.4,
+    -503.8
+   ],
+   "lat": 35.004056,
+   "lon": 135.778463,
+   "thing": "itukushima-shrine"
+  },
+  {
+   "name": "Jishu Shrine Office",
+   "local": "地主神社社務所",
+   "kind": "building",
+   "at": [
+    378.1,
+    469.5
+   ],
+   "lat": 34.995254,
+   "lon": 135.785147,
+   "thing": "jishu-shrine-office"
+  },
+  {
+   "name": "Jojuin",
+   "kind": "building",
+   "at": [
+    362.5,
+    413.3
+   ],
+   "lat": 34.995763,
+   "lon": 135.784975,
+   "thing": "jojuin"
+  },
+  {
+   "name": "Kameya Kiyonaga",
+   "kind": "building",
+   "at": [
+    -372.7,
+    -391.1
+   ],
+   "lat": 35.003037,
+   "lon": 135.776913,
+   "thing": "kameya-kiyonaga"
+  },
+  {
+   "name": "Kannon with Child",
+   "local": "水子観音",
+   "kind": "building",
+   "at": [
+    255.5,
+    460.9
+   ],
+   "lat": 34.995332,
+   "lon": 135.783802,
+   "thing": "kannon-with-child"
+  },
+  {
+   "name": "Kaoru Hermitage",
+   "local": "華麓庵",
+   "kind": "building",
+   "at": [
+    96.3,
+    -512.3
+   ],
+   "lat": 35.004134,
+   "lon": 135.782056,
+   "thing": "kaoru-hermitage"
+  },
+  {
+   "name": "Kasatei",
+   "local": "傘亭",
+   "kind": "building",
+   "at": [
+    150.9,
+    -130.1
+   ],
+   "lat": 35.000677,
+   "lon": 135.782655,
+   "thing": "kasatei"
+  },
+  {
+   "name": "KINTOTOYA",
+   "kind": "building",
+   "at": [
+    -261.9,
+    251.6
+   ],
+   "lat": 34.997225,
+   "lon": 135.778128,
+   "thing": "kintotoya"
+  },
+  {
+   "name": "Kitchen",
+   "local": "庫裡",
+   "kind": "building",
+   "at": [
+    -11.2,
+    -144.9
+   ],
+   "lat": 35.000811,
+   "lon": 135.780877,
+   "thing": "kitchen"
+  },
+  {
+   "name": "Kogetsuan",
+   "local": "湖月庵",
+   "kind": "building",
+   "at": [
+    10.3,
+    -177.9
+   ],
+   "lat": 35.001108,
+   "lon": 135.781113,
+   "thing": "kogetsuan"
+  },
+  {
+   "name": "Kogetsujaya",
+   "local": "湖月茶屋",
+   "kind": "building",
+   "at": [
+    -22.4,
+    -95.2
+   ],
+   "lat": 35.000361,
+   "lon": 135.780754,
+   "thing": "kogetsujaya"
+  },
+  {
+   "name": "Kumoi-an",
+   "local": "雲居庵",
+   "kind": "building",
+   "at": [
+    63.9,
+    -106.4
+   ],
+   "lat": 35.000462,
+   "lon": 135.7817,
+   "thing": "kumoi-an"
+  },
+  {
+   "name": "Large Study Hall",
+   "local": "大書院",
+   "kind": "building",
+   "at": [
+    -632,
+    -207.4
+   ],
+   "lat": 35.001376,
+   "lon": 135.77407,
+   "thing": "large-study-hall"
+  },
+  {
+   "name": "Lecture Hall",
+   "local": "圓通殿",
+   "kind": "building",
+   "at": [
+    237.2,
+    381.5
+   ],
+   "lat": 34.99605,
+   "lon": 135.783601,
+   "thing": "lecture-hall"
+  },
+  {
+   "name": "Love Hotel",
+   "kind": "building",
+   "at": [
+    -430.2,
+    -111.8
+   ],
+   "lat": 35.000511,
+   "lon": 135.776282,
+   "thing": "love-hotel"
+  },
+  {
+   "name": "Machiko",
+   "local": "まち子",
+   "kind": "building",
+   "at": [
+    -628.9,
+    -589.3
+   ],
+   "lat": 35.004829,
+   "lon": 135.774103,
+   "thing": "machiko"
+  },
+  {
+   "name": "Main Gate",
+   "local": "総門",
+   "kind": "building",
+   "at": [
+    348.7,
+    486.7
+   ],
+   "lat": 34.995099,
+   "lon": 135.784824,
+   "thing": "main-gate-2"
+  },
+  {
+   "name": "Main Hall",
+   "local": "本殿",
+   "kind": "building",
+   "at": [
+    362.9,
+    474.1
+   ],
+   "lat": 34.995212,
+   "lon": 135.784979,
+   "thing": "main-hall-2"
+  },
+  {
+   "name": "Mausoleum",
+   "local": "霊屋",
+   "kind": "building",
+   "at": [
+    103.9,
+    -156.4
+   ],
+   "lat": 35.000915,
+   "lon": 135.782139,
+   "thing": "mausoleum"
+  },
+  {
+   "name": "Middle Gate",
+   "local": "轟門",
+   "kind": "building",
+   "at": [
+    314.8,
+    522
+   ],
+   "lat": 34.994779,
+   "lon": 135.784453,
+   "thing": "middle-gate-3"
+  },
+  {
+   "name": "Mikosi warehouse",
+   "local": "神輿庫",
+   "kind": "building",
+   "at": [
+    -247.5,
+    -397.4
+   ],
+   "lat": 35.003094,
+   "lon": 135.778286,
+   "thing": "mikosi-warehouse"
+  },
+  {
+   "name": "MOON BEAUTY GION BUILDING",
+   "kind": "building",
+   "at": [
+    -305.8,
+    -534.1
+   ],
+   "lat": 35.00433,
+   "lon": 135.777647,
+   "thing": "moon-beauty-gion-building"
+  },
+  {
+   "name": "Moon viewing platform",
+   "local": "観月台",
+   "kind": "building",
+   "at": [
+    38.8,
+    -157.5
+   ],
+   "lat": 35.000925,
+   "lon": 135.781425,
+   "thing": "moon-viewing-platform"
+  },
+  {
+   "name": "Myōbu Inari Shrine",
+   "local": "命婦稲荷社",
+   "kind": "building",
+   "at": [
+    -169.9,
+    -418.5
+   ],
+   "lat": 35.003285,
+   "lon": 135.779137,
+   "thing": "myobu-inari-shrine"
+  },
+  {
+   "name": "Ninigi",
+   "local": "仁々木 祇園本店",
+   "kind": "building",
+   "at": [
+    -475.8,
+    -595.9
+   ],
+   "lat": 35.004889,
+   "lon": 135.775782,
+   "thing": "ninigi"
+  },
+  {
+   "name": "Nohga Hotel",
+   "kind": "building",
+   "at": [
+    -627.4,
+    463.7
+   ],
+   "lat": 34.995306,
+   "lon": 135.77412,
+   "thing": "nohga-hotel"
+  },
+  {
+   "name": "North Gate",
+   "local": "北門",
+   "kind": "building",
+   "at": [
+    -591.9,
+    -144.1
+   ],
+   "lat": 35.000803,
+   "lon": 135.774509,
+   "thing": "north-gate"
+  },
+  {
+   "name": "Northern Gate",
+   "local": "北総門",
+   "kind": "building",
+   "at": [
+    301.6,
+    474.4
+   ],
+   "lat": 34.99521,
+   "lon": 135.784307,
+   "thing": "northern-gate"
+  },
+  {
+   "name": "Nuregami Shrine",
+   "local": "濡髪大明神",
+   "kind": "building",
+   "at": [
+    366.6,
+    -713.9
+   ],
+   "lat": 35.005957,
+   "lon": 135.78502,
+   "thing": "nuregami-shrine"
+  },
+  {
+   "name": "Ōkuninushi Shrine",
+   "local": "大国主社",
+   "kind": "building",
+   "at": [
+    -260.6,
+    -445.3
+   ],
+   "lat": 35.003527,
+   "lon": 135.778142,
+   "thing": "okuninushi-shrine"
+  },
+  {
+   "name": "Old charnel house",
+   "local": "納骨堂",
+   "kind": "building",
+   "at": [
+    276.6,
+    -556.9
+   ],
+   "lat": 35.004536,
+   "lon": 135.784033,
+   "thing": "old-charnel-house"
+  },
+  {
+   "name": "Onigawara seat",
+   "local": "鬼瓦席",
+   "kind": "building",
+   "at": [
+    -5.9,
+    -161.2
+   ],
+   "lat": 35.000958,
+   "lon": 135.780935,
+   "thing": "onigawara-seat"
+  },
+  {
+   "name": "Ōta shrine",
+   "local": "太田社",
+   "kind": "building",
+   "at": [
+    -275.6,
+    -448.1
+   ],
+   "lat": 35.003553,
+   "lon": 135.777978,
+   "thing": "ota-shrine"
+  },
+  {
+   "name": "Quadruped gate",
+   "local": "四脚門",
+   "kind": "building",
+   "at": [
+    180.4,
+    -680.8
+   ],
+   "lat": 35.005657,
+   "lon": 135.782978,
+   "thing": "quadruped-gate"
+  },
+  {
+   "name": "RC Hotel Kyoto Yasaka",
+   "local": "RC HOTEL 京都八坂",
+   "kind": "building",
+   "at": [
+    -116.7,
+    167.6
+   ],
+   "lat": 34.997984,
+   "lon": 135.779721
+  },
+  {
+   "name": "Reception",
+   "local": "拝観受付",
+   "kind": "building",
+   "at": [
+    -27.5,
+    -149.3
+   ],
+   "lat": 35.00085,
+   "lon": 135.780698,
+   "thing": "reception"
+  },
+  {
+   "name": "Reception for tickets",
+   "local": "拝観券 受付",
+   "kind": "building",
+   "at": [
+    292.2,
+    519.1
+   ],
+   "lat": 34.994805,
+   "lon": 135.784204,
+   "thing": "reception-for-tickets"
+  },
+  {
+   "name": "RESI STAY TASAKA・AN",
+   "kind": "building",
+   "at": [
+    -259.3,
+    118.5
+   ],
+   "lat": 34.998429,
+   "lon": 135.778157
+  },
+  {
+   "name": "Rinn Gion Hana touro (鈴ホテル 祇園花とうろ)",
+   "kind": "building",
+   "at": [
+    -632.7,
+    -354.6
+   ],
+   "lat": 35.002707,
+   "lon": 135.774062
+  },
+  {
+   "name": "Rinn Kyoto Gion Shinbashi",
+   "kind": "building",
+   "at": [
+    -439.4,
+    -662.4
+   ],
+   "lat": 35.005491,
+   "lon": 135.776182
+  },
+  {
+   "name": "Rishō-dō",
+   "local": "利生堂",
+   "kind": "building",
+   "at": [
+    -47.1,
+    -10.3
+   ],
+   "lat": 34.999593,
+   "lon": 135.780484,
+   "thing": "risho-do"
+  },
+  {
+   "name": "Saikan",
+   "local": "斎館",
+   "kind": "building",
+   "at": [
+    -194,
+    -407.6
+   ],
+   "lat": 35.003186,
+   "lon": 135.778873,
+   "thing": "saikan"
+  },
+  {
+   "name": "Samurai Gate",
+   "local": "武家門",
+   "kind": "building",
+   "at": [
+    186.3,
+    -698.1
+   ],
+   "lat": 35.005813,
+   "lon": 135.783043,
+   "thing": "samurai-gate"
+  },
+  {
+   "name": "Sanctuaire Tenman",
+   "local": "天満宮",
+   "kind": "building",
+   "at": [
+    -5.2,
+    -102.2
+   ],
+   "lat": 35.000424,
+   "lon": 135.780943,
+   "thing": "sanctuaire-tenman"
+  },
+  {
+   "name": "Sanmon",
+   "local": "山門",
+   "kind": "building",
+   "at": [
+    20.4,
+    -52
+   ],
+   "lat": 34.999971,
+   "lon": 135.781224,
+   "thing": "sanmon"
+  },
+  {
+   "name": "SANSEIDO",
+   "local": "山清堂",
+   "kind": "building",
+   "at": [
+    -83.4,
+    282.3
+   ],
+   "lat": 34.996947,
+   "lon": 135.780085,
+   "thing": "sanseido"
+  },
+  {
+   "name": "Seiseikan",
+   "local": "清々館",
+   "kind": "building",
+   "at": [
+    -159.2,
+    -413.6
+   ],
+   "lat": 35.00324,
+   "lon": 135.779254,
+   "thing": "seiseikan"
+  },
+  {
+   "name": "Seishi Hall",
+   "local": "勢至堂",
+   "kind": "building",
+   "at": [
+    354.4,
+    -692
+   ],
+   "lat": 35.005758,
+   "lon": 135.784886,
+   "thing": "seishi-hall"
+  },
+  {
+   "name": "Senshin dormitory",
+   "local": "洗心寮",
+   "kind": "building",
+   "at": [
+    -51.6,
+    -36.3
+   ],
+   "lat": 34.999828,
+   "lon": 135.780434,
+   "thing": "senshin-dormitory"
+  },
+  {
+   "name": "Shaka Hall",
+   "local": "釈迦堂",
+   "kind": "building",
+   "at": [
+    419.4,
+    507.6
+   ],
+   "lat": 34.99491,
+   "lon": 135.785599,
+   "thing": "shaka-hall"
+  },
+  {
+   "name": "Shiguretei",
+   "local": "時雨亭",
+   "kind": "building",
+   "at": [
+    149.8,
+    -118
+   ],
+   "lat": 35.000567,
+   "lon": 135.782642,
+   "thing": "shiguretei"
+  },
+  {
+   "name": "Shōgunzaka Western Observation Deck",
+   "local": "西展望台",
+   "kind": "building",
+   "at": [
+    533.3,
+    -260.9
+   ],
+   "lat": 35.00186,
+   "lon": 135.786848,
+   "thing": "shogunzaka-western-observation-deck"
+  },
+  {
+   "name": "Small Guardianship Shrine",
+   "local": "鎮守堂",
+   "kind": "building",
+   "at": [
+    289.1,
+    448.9
+   ],
+   "lat": 34.995441,
+   "lon": 135.78417,
+   "thing": "small-guardianship-shrine"
+  },
+  {
+   "name": "Sorei Shrine",
+   "local": "祖霊社",
+   "kind": "building",
+   "at": [
+    -214.8,
+    -505.9
+   ],
+   "lat": 35.004075,
+   "lon": 135.778645,
+   "thing": "sorei-shrine"
+  },
+  {
+   "name": "South Tower Gate",
+   "local": "南楼門",
+   "kind": "building",
+   "at": [
+    -225,
+    -395.9
+   ],
+   "lat": 35.00308,
+   "lon": 135.778533,
+   "thing": "south-tower-gate"
+  },
+  {
+   "name": "Spirit Tower",
+   "local": "霊塔",
+   "kind": "building",
+   "at": [
+    143,
+    -591.6
+   ],
+   "lat": 35.00485,
+   "lon": 135.782568,
+   "thing": "spirit-tower"
+  },
+  {
+   "name": "Stage",
+   "local": "舞台",
+   "kind": "building",
+   "at": [
+    366.9,
+    534
+   ],
+   "lat": 34.994671,
+   "lon": 135.785023,
+   "thing": "stage"
+  },
+  {
+   "name": "STAY HOME 東山五条",
+   "kind": "building",
+   "at": [
+    -456.8,
+    397.8
+   ],
+   "lat": 34.995902,
+   "lon": 135.77599,
+   "thing": "stay-home"
+  },
+  {
+   "name": "Storage room",
+   "local": "収蔵庫",
+   "kind": "building",
+   "at": [
+    348,
+    473
+   ],
+   "lat": 34.995222,
+   "lon": 135.784816,
+   "thing": "storage-room"
+  },
+  {
+   "name": "Sutra Hall",
+   "local": "経堂(講堂)",
+   "kind": "building",
+   "at": [
+    277,
+    495.3
+   ],
+   "lat": 34.995021,
+   "lon": 135.784038,
+   "thing": "sutra-hall"
+  },
+  {
+   "name": "Sutra House",
+   "local": "納経所",
+   "kind": "building",
+   "at": [
+    397,
+    495
+   ],
+   "lat": 34.995024,
+   "lon": 135.785354,
+   "thing": "sutra-house"
+  },
+  {
+   "name": "Sutra Repository",
+   "local": "経蔵",
+   "kind": "building",
+   "at": [
+    271.3,
+    -596.6
+   ],
+   "lat": 35.004895,
+   "lon": 135.783975,
+   "thing": "sutra-repository"
+  },
+  {
+   "name": "Syōrenin-monseki Fukutoku-mon Gate",
+   "local": "福徳門",
+   "kind": "building",
+   "at": [
+    605.7,
+    -205.7
+   ],
+   "lat": 35.00136,
+   "lon": 135.787642,
+   "thing": "syorenin-monseki-fukutoku-mon-gate"
+  },
+  {
+   "name": "Taki's house",
+   "local": "瀧の家",
+   "kind": "building",
+   "at": [
+    378.4,
+    578.6
+   ],
+   "lat": 34.994267,
+   "lon": 135.78515,
+   "thing": "taki-s-house"
+  },
+  {
+   "name": "Taku Sando Kiyomizu",
+   "kind": "building",
+   "at": [
+    -286.6,
+    194.3
+   ],
+   "lat": 34.997743,
+   "lon": 135.777857,
+   "thing": "taku-sando-kiyomizu"
+  },
+  {
+   "name": "Tamahikari Inari Shrine",
+   "local": "玉光稲荷社",
+   "kind": "building",
+   "at": [
+    -177.1,
+    -415.8
+   ],
+   "lat": 35.003261,
+   "lon": 135.779058,
+   "thing": "tamahikari-inari-shrine"
+  },
+  {
+   "name": "Tamura Hall",
+   "local": "田村堂",
+   "kind": "building",
+   "at": [
+    301.7,
+    505.4
+   ],
+   "lat": 34.994929,
+   "lon": 135.784309,
+   "thing": "tamura-hall"
+  },
+  {
+   "name": "Tea house",
+   "local": "舌切茶屋",
+   "kind": "building",
+   "at": [
+    301.4,
+    554.2
+   ],
+   "lat": 34.994488,
+   "lon": 135.784306,
+   "thing": "tea-house"
+  },
+  {
+   "name": "Temple Bell",
+   "kind": "building",
+   "at": [
+    -618.4,
+    -117
+   ],
+   "lat": 35.000559,
+   "lon": 135.774218,
+   "thing": "temple-bell"
+  },
+  {
+   "name": "Temple Office",
+   "local": "北法相宗宗務所 清水寺寺務所",
+   "kind": "building",
+   "at": [
+    268.2,
+    410.9
+   ],
+   "lat": 34.995784,
+   "lon": 135.783941,
+   "thing": "temple-office"
+  },
+  {
+   "name": "Three-storied pagoda",
+   "local": "三重塔",
+   "kind": "building",
+   "at": [
+    256.4,
+    490.8
+   ],
+   "lat": 34.995062,
+   "lon": 135.783811,
+   "thing": "three-storied-pagoda"
+  },
+  {
+   "name": "Tokiwa Hall",
+   "local": "常磐殿",
+   "kind": "building",
+   "at": [
+    -262.5,
+    -382.6
+   ],
+   "lat": 35.00296,
+   "lon": 135.778122,
+   "thing": "tokiwa-hall"
+  },
+  {
+   "name": "Tokiwa Sinden",
+   "local": "常磐新殿",
+   "kind": "building",
+   "at": [
+    -270,
+    -395.6
+   ],
+   "lat": 35.003078,
+   "lon": 135.778039,
+   "thing": "tokiwa-sinden"
+  },
+  {
+   "name": "TOUTENSEI KAWASAKI",
+   "local": "陶点睛 かわさき",
+   "kind": "building",
+   "at": [
+    -593.9,
+    520.6
+   ],
+   "lat": 34.994792,
+   "lon": 135.774487,
+   "thing": "toutensei-kawasaki"
+  },
+  {
+   "name": "Tower of Treasures",
+   "local": "多寶閣",
+   "kind": "building",
+   "at": [
+    255.5,
+    395.5
+   ],
+   "lat": 34.995923,
+   "lon": 135.783802,
+   "thing": "tower-of-treasures"
+  },
+  {
+   "name": "Utukusi Gozen Shrine",
+   "local": "美御前社",
+   "kind": "building",
+   "at": [
+    -180.1,
+    -468.5
+   ],
+   "lat": 35.003737,
+   "lon": 135.779025,
+   "thing": "utukusi-gozen-shrine"
+  },
+  {
+   "name": "West Gate",
+   "local": "西門",
+   "kind": "building",
+   "at": [
+    237.1,
+    482.5
+   ],
+   "lat": 34.995137,
+   "lon": 135.7836,
+   "thing": "west-gate"
+  },
+  {
+   "name": "West Tower Gate",
+   "local": "西楼門",
+   "kind": "building",
+   "at": [
+    -316.9,
+    -467.8
+   ],
+   "lat": 35.00373,
+   "lon": 135.777525,
+   "thing": "west-tower-gate"
+  },
+  {
+   "name": "Westfacing Jizo Hall",
+   "local": "西向地蔵堂",
+   "kind": "building",
+   "at": [
+    424.7,
+    495.8
+   ],
+   "lat": 34.995016,
+   "lon": 135.785657,
+   "thing": "westfacing-jizo-hall"
+  }
+ ]
+}

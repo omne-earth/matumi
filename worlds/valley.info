@@ -1,0 +1,58 @@
+{
+ "world": "valley",
+ "file": "valley.hcl",
+ "about": "A valley among crags: a house, a tall pine, a bench and a lamp on mountain land, its rivers, its woods and its afternoon sky.",
+ "made_by": "by hand",
+ "projection": {
+  "kind": "none: no place on the Earth",
+  "axes": "x east, -z north, y up; metres",
+  "origin": "the world's middle"
+ },
+ "holds": {
+  "things": 4,
+  "aspects": [
+   "sky",
+   "land",
+   "water",
+   "growth"
+  ]
+ },
+ "landmarks": [
+  {
+   "name": "the house",
+   "kind": "thing:house",
+   "at": [
+    -3,
+    0
+   ],
+   "thing": "home"
+  },
+  {
+   "name": "the tall pine",
+   "kind": "thing:tree",
+   "at": [
+    7,
+    -4
+   ],
+   "thing": "tall-pine"
+  },
+  {
+   "name": "the bench",
+   "kind": "thing:bench",
+   "at": [
+    2,
+    4.5
+   ],
+   "thing": "bench"
+  },
+  {
+   "name": "the lamp",
+   "kind": "thing:lamp",
+   "at": [
+    -1.5,
+    3.5
+   ],
+   "thing": "lamp"
+  }
+ ]
+}
