@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>matumi — open world agent</title>
+<style>
+:root {
+  --bg: #0f1115;
+  --panel: #171a21;
+  --line: #262b36;
+  --ink: #e6e8ee;
+  --dim: #9aa3b5;
+  --ok: #5ccf8a;
+  --bad: #ef6b6b;
+  --wait: #e0b354;
+  font: 15px/1.45 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+/* the page fits its window: a header, and beneath it the world (and, opened, the plan's side) — nothing of the
+   page scrolls, only what a pane holds */
+html, body { height: 100%; }
+/* every scrollbar the page's own: thin, a dim thumb on nothing */
+:root { color-scheme: dark; }
+* { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.18) transparent; }
+body { margin: 0; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+header { flex: none; display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 18px; border-bottom: 1px solid var(--line); }
+header h1 { font-size: 18px; margin: 0; letter-spacing: 0.02em; }
+header .name { display: flex; align-items: baseline; gap: 12px; }
+header .what { color: var(--dim); white-space: nowrap; }
+header .pill, header .key { flex: none; }
+header .tools { display: contents; }
+header .menu { display: none; }
+/* (a narrow screen: what it is, small, under its name) */
+@media (max-width: 720px) {
+  header { gap: 6px; padding: 8px 10px; position: relative; }
+  header .menu { display: grid; }
+  header .tools { display: none; position: absolute; right: 8px; top: calc(100% + 6px); z-index: 70; align-items: center; gap: 8px; padding: 6px 8px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--panel, #12161d); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55); }
+  header .tools.open { display: flex; }
+  header h1 { font-size: 16px; }
+  header .name { flex-direction: column; align-items: flex-start; gap: 0; line-height: 1.15; }
+  header .what { font-size: 10.5px; }
+  header .grow { min-width: 0; }
+  header .key { margin-left: 0; }
+  .tabs { margin-left: 0; }
+  .tabs button { font-size: 12px; padding: 4px 7px; }
+}
+header .grow { flex: 1; }
+/* the top bar's tabs: what the main window shows — the world, or a core's dashboard; the chat stays over both */
+.tabs { display: flex; gap: 2px; margin-left: 8px; padding: 2px; border: 1px solid var(--line); border-radius: 999px; }
+.tabs button { font: inherit; font-size: 13px; color: var(--dim); background: none; border: 0; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.tabs button[aria-pressed="true"] { color: var(--ink, inherit); background: var(--line); }
+/* a core's dashboard: its own page, the whole stage, over the world's view and under the chat (which folds away) */
+#who-over { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; }
+#who-over[hidden] { display: none; }
+/* sculta's dashboard: its windows over the canvas, its 3D view the canvas itself seen through the middle */
+.model { --mleft: 340px; --mbottom: 190px; position: absolute; inset: 0; display: grid; grid-template-columns: min(var(--mleft), 40%) minmax(0, 1fr); grid-template-rows: 44px minmax(0, 1fr) min(var(--mbottom), 40%); font-size: 13px; }
+.model.no-left { grid-template-columns: 0 minmax(0, 1fr); }
+.model.no-left .model-left, .model.no-left .model-edge-left { display: none; }
+.model.no-bottom { grid-template-rows: 44px minmax(0, 1fr) 0; }
+.model.no-bottom .model-foot { display: none; }
+/* (a narrow screen: the left window drawn over the view from the left, the view as it is under it) */
+@media (max-width: 720px) {
+  .model, .model.no-left { grid-template-columns: 0 minmax(0, 1fr); }
+  .model .model-left { position: absolute; left: 0; top: 44px; bottom: 0; grid-area: auto; width: min(86%, 340px); box-sizing: border-box; z-index: 4; box-shadow: 10px 0 30px rgba(0, 0, 0, 0.55); }
+  .model .model-edge-left { display: none; }
+}
+.model-bar { grid-column: 1 / 3; grid-row: 1; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: #121720; border-bottom: 1px solid var(--line); }
+.model-bar button[aria-pressed="false"] { opacity: 0.55; color: var(--ink); border-color: var(--line); }
+.model-edge-left { position: absolute; top: 44px; bottom: 0; left: calc(min(var(--mleft), 40%) - 3px); width: 6px; cursor: col-resize; z-index: 5; }
+.model-edge-bottom { position: absolute; left: 0; right: 0; top: -3px; height: 6px; cursor: row-resize; z-index: 5; }
+.model-edge-left:hover, .model-edge-bottom:hover, .model.edging .model-edge-left, .model.edging .model-edge-bottom { background: var(--ok); opacity: 0.5; }
+.model[hidden] { display: none; }
+/* (a drag turns the view: it selects no text; the script and what the core said can still be selected) */
+.model { user-select: none; -webkit-user-select: none; }
+#model-script, #model-said, #biome-script, #biome-said, .model-fault { user-select: text; -webkit-user-select: text; }
+.model-left { grid-column: 1; grid-row: 2 / 4; background: #121720; border-right: 1px solid var(--line); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
+.model-view { grid-column: 2; grid-row: 2; position: relative; cursor: grab; touch-action: none; }
+.model-view:active { cursor: grabbing; }
+/* (till the model's scene is first drawn: its view plain, so the world drawn under it is not seen for a moment) */
+.model.waiting .model-view { background: #0b0f14; }
+.model-foot { position: relative; grid-column: 2; grid-row: 3; background: #121720; border-top: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+.model-head { display: flex; align-items: center; gap: 8px; letter-spacing: 0.08em; }
+.model-head .dot { width: 9px; height: 9px; border-radius: 999px; background: var(--ok); }
+.model-tools { display: flex; gap: 4px; }
+.model-label { display: flex; justify-content: space-between; color: var(--dim); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 4px; }
+.model-label span { text-transform: none; letter-spacing: 0; }
+#model-script, #biome-script { flex: 1 1 180px; min-height: 140px; resize: none; background: #080b0f; color: #d6e4f0; border: 1px solid var(--line); border-radius: 6px; padding: 9px 10px; font: 12px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+#model-script:focus, #biome-script:focus { outline: none; border-color: var(--dim); }
+.model-fault { margin: 0; padding: 7px 9px; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--bad) 45%, transparent); color: var(--bad); font: 12px/1.4 ui-monospace, Menlo, monospace; white-space: pre-wrap; max-height: 110px; overflow: auto; }
+.model-row { display: flex; gap: 6px; align-items: center; }
+.model-row.wrap { flex-wrap: wrap; }
+.model button { font: inherit; color: var(--ink); background: #1a202b; border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; cursor: pointer; }
+.model button:hover { border-color: var(--dim); }
+.model button:disabled { opacity: 0.45; cursor: default; }
+.model button[aria-selected="true"], .model button[aria-pressed="true"] { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
+.model .model-go { flex: 1; background: var(--ok); color: #06120b; border-color: var(--ok); font-weight: 600; }
+.model .icon-btn { padding: 5px 7px; line-height: 0; }
+.model-check { color: var(--dim); display: flex; gap: 5px; align-items: center; }
+.model-parts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 190px; overflow-y: auto; }
+.model-parts li { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.model-parts li[aria-selected="true"] { border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
+.model-parts li b { font: 12px ui-monospace, Menlo, monospace; }
+.model-parts li small { color: var(--dim); font-size: 11px; }
+.model-parts li .bad { color: var(--bad); }
+.model-parts li .ok { color: var(--ok); }
+.model-views { position: absolute; left: 10px; top: 10px; display: flex; gap: 4px; flex-wrap: wrap; z-index: 2; }
+.model-info { position: absolute; right: 10px; bottom: 10px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--line); background: rgba(15, 17, 21, 0.85); color: var(--dim); font: 11px ui-monospace, Menlo, monospace; }
+  .model-info:empty { display: none; }
+  .model-days { margin-left: auto; display: inline-flex; gap: 4px; }
+  #biome-views { right: 10px; }
+  .model .presets-pop .studio { border-top: 1px solid var(--line, #263041); margin-top: 6px; padding: 4px 8px 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+  .model .presets-pop .studio h3 { grid-column: 1 / 3; margin-left: 0; }
+  .model .presets-pop .studio label { display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; opacity: 0.85; }
+  .model .presets-pop .studio select, .model .presets-pop .studio input { background: #080b0f; color: #d6e4f0; border: 1px solid var(--line, #263041); border-radius: 6px; padding: 5px 6px; font: inherit; min-width: 0; }
+  .model .presets-pop .studio button { grid-column: 1 / 3; }
+  .model-wind { display: inline-flex; gap: 4px; align-items: center; } .model-wind[hidden] { display: none; } .model-wind input { width: 90px; }
+  .model-bar { display: flex; align-items: center; } .model-undo { margin-left: auto; display: inline-flex; gap: 4px; padding-right: 10px; }
+  /* (a narrow screen: the bar's buttons in one row that is slid sideways, none cut off) */
+  @media (max-width: 720px) { .model-bar { overflow-x: auto; scrollbar-width: none; } .model-bar > * { flex: none; } .model-undo { padding-right: 0; } }
+  .model-pictures { flex: 1; overflow: auto; padding: 8px 12px; } .model-pictures[hidden] { display: none; }
+  .model-gallery { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .model-card { margin: 0; width: 220px; border: 1px solid var(--line); border-radius: 8px; padding: 6px; background: #0b0f14; }
+  .model-card img { width: 100%; display: block; border-radius: 5px; min-height: 60px; background: #10151c; }
+  .model-card figcaption { font: 11px/1.4 ui-monospace, Menlo, monospace; color: #9aa7b8; padding-top: 4px; }
+#model-picture, #biome-picture { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #0b0f14; }
+#model-picture[hidden], #biome-picture[hidden] { display: none; }
+.model-tabs { display: flex; gap: 4px; padding: 8px 10px 0; }
+#model-said, #biome-said { flex: 1; margin: 0; padding: 8px 12px; overflow: auto; color: #c9d3e0; font: 12px/1.45 ui-monospace, Menlo, monospace; white-space: pre-wrap; }
+.stage.dashed > .views, .stage.dashed > #help, .stage.dashed > .keys { display: none; }
+header .chips { margin-left: auto; display: flex; gap: 8px; }
+.chip { font-size: 12px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--dim); }
+.chip.on { color: var(--ok); border-color: var(--ok); }
+.chip.bad { color: var(--bad); border-color: var(--bad); }
+.chip.wait { color: var(--wait); border-color: var(--wait); }
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+main.open { grid-template-columns: minmax(0, 1fr) 300px; }
+main:not(.open) aside { display: none; }
+#world { width: 100%; height: 100%; display: block; background: #000; outline: none; touch-action: none; }
+.stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.views { position: absolute; left: 12px; top: 12px; display: flex; flex-direction: column; gap: 4px; }
+.views button { width: 32px; height: 32px; padding: 0; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--line);
+  background: rgba(23, 26, 33, 0.85); color: var(--ink); cursor: pointer; transition: border-color .15s; }
+.views button svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.views button:hover { border-color: var(--dim); }
+/* (its toggles: dim when off, lit when on; a gap an icon tall between its kinds) */
+.views button[aria-pressed="false"] { color: var(--dim); background: rgba(23, 26, 33, 0.55); }
+.views button.on { border-color: color-mix(in srgb, var(--ok) 45%, transparent); color: var(--ok); }
+.views .gap { display: block; height: 8px; flex: none; }
+/* (on a short screen the buttons scroll, all of them in reach) */
+.views { max-height: calc(100% - 24px); overflow-y: auto; scrollbar-width: none; }
+.views > * { flex: none; }
+aside { border-left: 1px solid var(--line); background: var(--panel); padding: 14px; overflow: auto; }
+aside h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dim); margin: 0 0 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+td { padding: 3px 0; border-bottom: 1px solid var(--line); }
+td:last-child { text-align: right; color: var(--dim); white-space: nowrap; padding-left: 8px; }
+.note { color: var(--dim); font-size: 13px; margin-top: 12px; }
+.note.bad { color: var(--bad); }
+
+/* the key: a quiet round button in the header, green once a key is kept */
+.key { margin-left: 4px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 999px;
+  border: 1px solid var(--line); background: transparent; color: var(--dim); cursor: pointer; transition: color .2s, border-color .2s; }
+.key:hover { color: var(--ink); border-color: var(--dim); }
+.key.on { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 55%, transparent); }
+
+/* a sheet over the page (the key's): glass, centred, the page dimmed and softened behind it */
+.sheet { width: min(360px, calc(100vw - 32px)); padding: 0; border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 18px;
+  color: var(--ink); background: rgba(23, 26, 33, 0.88); backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
+/* (the conversations' sheet: wider, its titles read whole; nothing in it selected by a drag; opened, nothing of it
+   holds the keys' ring) */
+#list-sheet { width: min(620px, calc(100vw - 32px)); user-select: none; -webkit-user-select: none; }
+#list-sheet:focus, #list-sheet :focus { outline: none; }
+#work-sheet { width: min(520px, calc(100vw - 32px)); user-select: none; -webkit-user-select: none; }
+#work-sheet:focus, #work-sheet :focus { outline: none; }
+#work-sheet .head small { margin-left: auto; opacity: 0.55; font-size: 12px; }
+/* a row of the workspace, as a conversation's: its name at the left, what it is and which window made it in the
+   row's middle; held down a moment, its hide, its rename and its delete come in at its right */
+.convs.work li > button:first-child { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; }
+.work li > button:first-child span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+.work li > button:first-child em { font-style: normal; display: flex; align-items: center; gap: 8px; justify-self: center; }
+.work li > button:first-child small { opacity: 0.55; font-size: 11.5px; white-space: nowrap; }
+.work li > button:first-child small.by { border: 1px solid var(--line); border-radius: 999px; padding: 1px 7px; }
+.work li > button:first-child i { font-style: normal; justify-self: end; opacity: 0.45; font-size: 11.5px; }
+.work li > button.off span, .work li > button.off em { opacity: 0.4; }
+.convs .eye { flex: none; width: 0; padding: 0; height: 30px; overflow: hidden; display: grid; place-items: center; border-radius: 10px; border: 0; background: rgba(255, 255, 255, 0.08); color: var(--ink); cursor: pointer; opacity: 0; transition: width .2s ease, opacity .2s ease; }
+.convs .eye svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.convs li.armed .eye { width: 34px; opacity: 1; }
+.sheet::backdrop { background: rgba(8, 9, 12, 0.45); backdrop-filter: blur(3px); }
+.sheet[open] { animation: rise .18s ease-out; }
+.sheet form { padding: 16px; display: grid; gap: 12px; }
+/* the conversations: a row each — its first words, when it was last kept — the open one lit */
+.convs { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 60vh; overflow-y: auto; scrollbar-width: thin; }
+.convs button { width: 100%; display: flex; align-items: baseline; gap: 10px; padding: 8px 10px; border-radius: 10px; border: 1px solid transparent;
+  background: transparent; color: var(--ink); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.convs button:hover { background: rgba(255, 255, 255, 0.05); }
+.convs button.on { border-color: rgba(255, 255, 255, 0.14); }
+.convs span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.convs small, .convs .none { color: var(--dim); font-size: 11px; }
+/* (held down: its delete at its right, a red bin, slid in) */
+.convs li { display: flex; align-items: center; gap: 4px; }
+.convs li > button:first-child { flex: 1; min-width: 0; }
+.convs .del { flex: none; width: 0; padding: 0; height: 30px; overflow: hidden; display: grid; place-items: center; border-radius: 10px; border: 0;
+  background: color-mix(in srgb, var(--bad) 18%, transparent); color: var(--bad); cursor: pointer; opacity: 0; transition: width .2s ease, opacity .2s ease; }
+.convs .del svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.convs li.armed .del { width: 34px; opacity: 1; }
+/* (and its rename, beside its delete, shown with it) */
+.convs .ren { flex: none; width: 0; padding: 0; height: 30px; overflow: hidden; display: grid; place-items: center; border-radius: 10px; border: 0; background: rgba(255, 255, 255, 0.08); color: var(--ink); cursor: pointer; opacity: 0; transition: width .2s ease, opacity .2s ease; }
+.convs .ren svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.convs li.armed .ren { width: 34px; opacity: 1; }
+/* (a row's words being changed in place: the words take the keys, no box around them) */
+.naming-words { outline: none; cursor: text; user-select: text; -webkit-user-select: text; min-width: 1ch; white-space: pre; caret-color: var(--ok); }
+.convs li.naming > button:first-child input { flex: 1; min-width: 0; font: inherit; color: inherit; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; outline: none; }
+.convs li.armed > button:first-child { border-color: color-mix(in srgb, var(--bad) 35%, transparent); }
+.sheet .head { display: flex; align-items: center; gap: 6px; }
+.sheet h2 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.01em; }
+.sheet .info { width: 22px; height: 22px; padding: 0; display: grid; place-items: center; border: 0; color: var(--dim); }
+.sheet .info:hover, .sheet .info[aria-expanded="true"] { color: var(--ink); }
+.sheet p.said { margin: -4px 0 0; color: var(--dim); font-size: 12px; }
+.sheet svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.sheet input { font: inherit; font-size: 14px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
+  background: rgba(10, 12, 16, 0.6); color: var(--ink); outline: none; transition: border-color .15s; }
+.sheet input:focus { border-color: var(--dim); }
+.sheet .row { display: flex; gap: 8px; align-items: center; }
+.sheet .grow { flex: 1; }
+.sheet button { font: inherit; font-size: 13px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line);
+  background: transparent; color: var(--ink); cursor: pointer; }
+.sheet button:hover { border-color: var(--dim); }
+.sheet button.icon { width: 34px; height: 34px; padding: 0; display: grid; place-items: center; }
+.sheet button.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.sheet button.quiet { border-color: transparent; color: var(--dim); }
+.sheet button.quiet:hover { color: var(--bad); border-color: transparent; }
+
+/* the chat: over the world's foot, at its right, translucent; its words above, its field below — both as tall as
+   what they hold, the words up to a part of the view (then they scroll, their scrollbar the page's thin one; the
+   field scrolls past its tallest with no scrollbar drawn) */
+.chat { user-select: none; -webkit-user-select: none; opacity: 0.95; position: absolute; right: 5px; bottom: 5px; width: min(560px, calc(100% - 68px));
+  display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+.chat > * { pointer-events: auto; }
+/* a landmark's sheet: its name, what is known of it — opened by clicking its orb */
+#mark-sheet dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; padding: 4px 18px 18px; font-size: 13px; }
+#mark-sheet dt { color: var(--dim); }
+#mark-sheet dd { margin: 0; }
+/* a world being drawn, or the page being loaded: a pill at the view's top right corner — a skyline of nine towers
+   rising and falling in a wave — faded in and out */
+.loading { position: absolute; right: 16px; top: 16px; height: 46px; box-sizing: border-box; z-index: 5;
+  display: flex; align-items: center; gap: 12px; padding: 0 14px; border-radius: 20px;
+  background: rgba(15, 17, 21, 0.5); backdrop-filter: blur(16px) saturate(1.2); border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity .3s ease, transform .3s ease; }
+.loading.on { opacity: 1; transform: none; }
+.loading[hidden] { display: none; }
+/* (the sign is the skyline alone: its words and its bar are kept for a reader and for a check, not shown) */
+.loading .meter { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.skyline { display: flex; align-items: flex-end; gap: 3px; height: 24px; }
+.skyline i { width: 4px; border-radius: 2px 2px 0 0; background: linear-gradient(to top, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.85));
+  transform-origin: bottom; animation: tower 1.6s ease-in-out infinite; }
+.skyline i:nth-child(1) { height: 40%; animation-delay: 0s; }
+.skyline i:nth-child(2) { height: 70%; animation-delay: .12s; }
+.skyline i:nth-child(3) { height: 55%; animation-delay: .24s; }
+.skyline i:nth-child(4) { height: 100%; animation-delay: .36s; }
+.skyline i:nth-child(5) { height: 80%; animation-delay: .48s; }
+.skyline i:nth-child(6) { height: 62%; animation-delay: .6s; }
+.skyline i:nth-child(7) { height: 90%; animation-delay: .72s; }
+.skyline i:nth-child(8) { height: 48%; animation-delay: .84s; }
+.skyline i:nth-child(9) { height: 66%; animation-delay: .96s; }
+@keyframes tower { 0%, 100% { transform: scaleY(0.25); opacity: 0.45; } 50% { transform: scaleY(1); opacity: 1; } }
+/* (its words are for a reader of the page, not shown: the sign is the skyline and the bar) */
+.loading b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); font-size: 12px; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.loading-bar { width: 96px; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+.loading-bar i { display: block; height: 100%; width: 0; background: var(--ok); transition: width .25s ease; }
+@media (prefers-reduced-motion: reduce) { .skyline i { animation: none; } }
+/* the chat's fold: at its left, beside its words' field — a chevron toward where it goes. Folding, the chat's
+   parts slide toward the view's right and fade, and the fold glides to where the chat ends; unfolding, back */
+.fold { position: absolute; left: -30px; bottom: 0; width: 28px; height: 28px; padding: 0; display: grid; place-items: center;
+  border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(15, 17, 21, 0.95); color: var(--dim); cursor: pointer;
+  backdrop-filter: blur(8px); transition: left .36s cubic-bezier(.22, .8, .24, 1), color .15s, border-color .15s; }
+.fold:hover { color: var(--ink); border-color: var(--dim); }
+.fold svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .36s cubic-bezier(.22, .8, .24, 1); }
+/* (the chat and its two buttons go out and come in as one: the chat's parts slide by the chat's own width, the
+   buttons by the same way in the same time and ease — neither is before the other) */
+.chat > :not(.fold):not(.who) { transition: transform .36s cubic-bezier(.22, .8, .24, 1), opacity .36s cubic-bezier(.22, .8, .24, 1), visibility 0s; }
+.chat.folded > :not(.fold):not(.who) { transform: translateX(calc(100% + 2px)); opacity: 0; visibility: hidden; pointer-events: none;
+  transition: transform .36s cubic-bezier(.22, .8, .24, 1), opacity .36s cubic-bezier(.22, .8, .24, 1), visibility 0s .36s; }
+.chat.folded .fold { left: calc(100% - 28px); }
+.chat.folded .who { left: calc(100% - 58px); }
+.chat.folded .fold svg { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .fold, .who, .fold svg, .chat > :not(.fold), .chat.folded > :not(.fold) { transition: none; } }
+.log { list-style: none; margin: 0; padding: 20px 2px 0; max-height: 38vh; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;
+  scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 18px); }
+/* (its first line clear of the fade at its top: the fade reaches only what has scrolled up into it) */
+.log:empty { display: none; }
+/* her tool calls: above the conversation, as its messages are — one a row, the newest at the foot, the older risen
+   and faded at the top, its own scroll — each opened in its place (its arguments, its answer); gone where she has
+   called nothing yet */
+.calls { list-style: none; margin: 0 0 6px; padding: 18px 2px 0; max-height: 18vh; overflow-y: auto; display: flex; flex-direction: column; gap: 4px;
+  scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.15) transparent; mask-image: linear-gradient(to bottom, transparent 0, #000 18px); }
+.calls:empty { display: none; }
+.call { align-self: flex-end; max-width: 82%; animation: rise .2s ease-out; }
+.call details { border-radius: 10px; background: rgba(15, 17, 21, 0.95); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.07); }
+.call details[open] { border-color: rgba(255, 255, 255, 0.18); }
+.call summary { display: flex; align-items: baseline; gap: 6px; padding: 4px 10px; cursor: pointer; list-style: none; font-size: 11px; }
+.call pre { margin: 0 10px 6px; max-height: 160px; overflow: auto; font: 10px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--dim);
+  white-space: pre-wrap; word-break: break-word; }
+.call pre.answer { color: var(--ink); opacity: 0.8; }
+.call summary::-webkit-details-marker { display: none; }
+.call summary b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.call summary small { color: var(--dim); font-size: 10px; white-space: nowrap; }
+.call.bad summary b, .call.bad summary small { color: var(--bad); }
+.call.working summary small { color: var(--wait); animation: breathe 1.2s infinite ease-in-out; }
+
+.log li { max-width: 82%; padding: 8px 12px; border-radius: 14px; font-size: 14px; line-height: 1.4; white-space: pre-wrap;
+  background: rgba(15, 17, 21, 0.95); backdrop-filter: blur(14px) saturate(1.2); border: 1px solid rgba(255, 255, 255, 0.07);
+  animation: rise .2s ease-out; }
+.log li.visitor { align-self: flex-end; background: rgba(44, 50, 64, 0.95); border-bottom-right-radius: 4px; }
+.log li.avatar { align-self: flex-start; border-bottom-left-radius: 4px; }
+.log li.note { align-self: center; max-width: 100%; font-size: 12px; color: var(--dim); background: rgba(15, 17, 21, 0.95); }
+.log li.note.bad { color: var(--bad); }
+.dots { display: inline-flex; gap: 4px; padding: 4px 0; }
+.dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--dim); animation: blink 1.2s infinite ease-in-out; }
+.dots i:nth-child(2) { animation-delay: .15s; }
+.dots i:nth-child(3) { animation-delay: .3s; }
+.say { display: flex; align-items: flex-end; gap: 6px; padding: 6px 6px 6px 14px; border-radius: 20px;
+  background: rgba(15, 17, 21, 0.95); backdrop-filter: blur(16px) saturate(1.2); border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); transition: border-color .15s, background .15s; }
+.say:focus-within { border-color: rgba(255, 255, 255, 0.22); background: rgba(15, 17, 21, 0.95); }
+.say textarea { flex: 1; box-sizing: border-box; resize: none; border: 0; outline: none; background: transparent; color: var(--ink);
+  font: inherit; font-size: 14px; line-height: 1.45; padding: 6px 0; max-height: 160px; overflow-y: auto; scrollbar-width: none; }
+.say textarea::placeholder { color: var(--dim); }
+.say button { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 999px; border: 0;
+  background: var(--ink); color: var(--bg); cursor: pointer; transition: opacity .15s, transform .1s; }
+.say button:active { transform: scale(0.94); }
+.say button:disabled { opacity: 0.35; cursor: default; }
+/* the send button, while she answers, the stop button: its arrow turned into a square */
+#send .go, #send .halt { transition: opacity .18s ease, transform .18s ease; transform-origin: center; }
+#send .halt { opacity: 0; transform: scale(0.4); }
+#send.halt .go { opacity: 0; transform: scale(0.4) rotate(-90deg); }
+#send.halt .halt { opacity: 1; transform: none; }
+#plan tr.new td:first-child { color: var(--ink); }
+#plan .dim { color: var(--dim); }
+@keyframes rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+
+/* the parts' icons: grey until loaded (a soft pulse while loading), lit once loaded, red where failed */
+.icons { margin-left: auto; display: flex; gap: 6px; }
+.ico { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--line);
+  color: var(--dim); opacity: 0.38; transition: color .25s, border-color .25s, opacity .25s; }
+.ico.wait { animation: breathe 1.6s infinite ease-in-out; }
+.ico.on { opacity: 1; color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
+.ico.bad { opacity: 1; color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, transparent); }
+.ico svg, .key svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.key.on#menu { color: var(--ink); border-color: var(--dim); }
+/* what went wrong, over the world (said only then) */
+.fault { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); max-width: min(640px, calc(100% - 32px)); margin: 0;
+  padding: 8px 14px; border-radius: 12px; font-size: 13px; color: var(--bad); background: rgba(15, 17, 21, 0.75);
+  backdrop-filter: blur(12px); border: 1px solid color-mix(in srgb, var(--bad) 40%, transparent); }
+@keyframes breathe { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.55; } }
+/* how the view is moved, said quietly at the world's foot */
+.keys { position: absolute; left: 12px; bottom: 48px; margin: 0; font-size: 12px; color: rgba(255, 255, 255, 0.72);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); pointer-events: none; }
+.keys kbd { font: 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 2px 5px; margin-right: 2px; border-radius: 5px;
+  background: rgba(15, 17, 21, 0.6); border: 1px solid rgba(255, 255, 255, 0.18); }
+@media (max-width: 900px) { .keys { display: none; } }
+/* the status: a pill in the head — a dot and a word (ready, loading, failed) — that opens its sheet */
+.pill { display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border-radius: 999px; font: inherit; font-size: 12px;
+  border: 1px solid var(--line); background: transparent; color: var(--dim); cursor: pointer; transition: color .2s, border-color .2s; }
+.pill:hover { color: var(--ink); border-color: var(--dim); }
+.pill .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+/* (how many of the terrain-and-nature core's cores are at work: said on its tile in the status sheet) */
+.tile #status-cores { display: block; font-weight: 600; font-size: 11px; color: var(--ok); }
+/* what a control says of itself, in the page's look (in the place of the browser's tooltip) */
+.tip { position: fixed; inset: auto; margin: 0; overflow: visible; z-index: 1000; max-width: 280px; padding: 6px 10px; border-radius: 8px; pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(15, 17, 21, 0.95); color: var(--ink); font-size: 12px; line-height: 1.35;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
+.tip[hidden] { display: none; }
+/* (the thinking's dots: one not lit — and each of them before the page has loaded — an empty ring) */
+.think button:not(.lit) { background: transparent; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.4); }
+.pill.on { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
+.pill.wait { color: var(--wait); border-color: color-mix(in srgb, var(--wait) 45%, transparent); }
+.pill.wait .dot { animation: breathe 1.2s infinite ease-in-out; }
+.pill.bad { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, transparent); }
+.key.on#help { color: var(--ink); border-color: var(--dim); }
+/* its sheet: the parts as an app drawer's tiles — an icon, its word, its state — the plan and the timings folded beneath */
+.sheet.drawer { width: min(420px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: hidden; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.tile { display: grid; justify-items: center; gap: 4px; padding: 12px 6px 10px; border-radius: 14px; border: 1px solid var(--line);
+  background: rgba(10, 12, 16, 0.45); color: var(--dim); transition: color .25s, border-color .25s; }
+.tile b { font-size: 13px; font-weight: 600; color: var(--ink); }
+.tile small { font-size: 11px; }
+.tile.on { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 35%, transparent); }
+.tile.wait { color: var(--wait); }
+.tile.bad { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, transparent); }
+.sheet .more { border-top: 1px solid var(--line); padding-top: 8px; }
+.sheet .more summary { cursor: pointer; font-size: 12px; color: var(--dim); letter-spacing: 0.04em; }
+/* (what a fold holds scrolls in itself, its scrollbar in a gutter of its own, clear of the rows; the sheet itself does not scroll) */
+.sheet .more table { margin-top: 6px; display: block; max-height: 26vh; overflow-y: auto; overflow-x: hidden; scrollbar-gutter: stable; padding-right: 10px; }
+.sheet .more tbody { display: table; width: 100%; }
+.keys { display: grid; gap: 5px; padding: 10px 12px; border-radius: 12px; background: rgba(15, 17, 21, 0.55); backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08); }
+.keys[hidden] { display: none; }
+/* the context: a thin bar at the chat's foot — grey where empty, filled green to 80%, yellow to 95%, red beyond */
+.context { height: 3px; margin: -3px 16px 0; border-radius: 2px; background: rgba(255, 255, 255, 0.16); overflow: hidden; }
+.context i { display: block; height: 100%; width: 0; border-radius: 2px; background: var(--ok); transition: width .4s ease, background .3s; }
+/* what the context's bar says, on an i that touches the left tip of the chat's field: hovered, or pressed (the
+   chat's fold below it and to its left, down at the chat's foot) */
+.about { position: absolute; left: -19px; bottom: 33px; width: 17px; height: 17px; padding: 0; display: grid; place-items: center; border-radius: 999px;
+  border: 1px solid var(--line); background: rgba(15, 17, 21, 0.95); color: var(--dim); font: italic 600 10px/1 Georgia, serif; cursor: pointer; }
+.about:hover, .about[aria-expanded="true"] { color: var(--ink); border-color: var(--dim); }
+.about span { position: absolute; left: 0; bottom: 23px; width: max-content; max-width: 300px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line);
+  background: rgba(15, 17, 21, 0.92); color: var(--ink); font: normal 400 12px/1.35 system-ui, sans-serif; text-align: left; }
+.context.near i { background: var(--wait); }
+.context.full i { background: var(--bad); }
+/* the key's sheet: whose key — a tab a service */
+.sheet .tabs { display: flex; gap: 6px; }
+.sheet .tab { flex: 1; padding: 6px 10px; border-radius: 10px; color: var(--dim); }
+.sheet .tab[aria-selected="true"] { color: var(--ink); border-color: var(--dim); background: rgba(255, 255, 255, 0.05); }
+/* the voice's button, by the words' field: quiet; a speaker, its waves when it speaks, crossed when silenced */
+.say button.quiet { background: transparent; color: var(--dim); }
+.say button.quiet:hover { color: var(--ink); }
+.say button.quiet .slash { display: none; }
+.say button.quiet.off .waves { display: none; }
+.say button.quiet.off .slash { display: inline; }
+.say button[hidden] { display: none; }
+/* the ear's button: quiet; lit while it listens, pulsing while speech is heard */
+.say button.quiet.on { color: var(--ok); }
+/* (her voice not yet ready — being loaded, or warming up: dim and breathing, not green; failed: red) */
+.say button.quiet.wait { color: var(--dim); animation: voice-wait 1.4s ease-in-out infinite; }
+.say button.quiet.bad { color: var(--bad); }
+@keyframes voice-wait { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+.say button.quiet.on.hears { animation: breathe 0.9s infinite ease-in-out; }
+/* the avatar's toggle: at the view's foot, at help's right — an eye, shut when it is hidden */
+.who { position: absolute; left: -60px; bottom: 0; width: 28px; height: 28px; padding: 0; display: grid;
+  place-items: center; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(15, 17, 21, 0.6); color: var(--ink); cursor: pointer;
+  backdrop-filter: blur(8px); transition: left .36s cubic-bezier(.22, .8, .24, 1), color .15s, border-color .15s; }
+.who:hover { border-color: var(--dim); }
+.who[hidden] { display: none; }
+.who svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.who .shut { display: none; }
+.who.off { color: var(--dim); }
+.who.off .open { display: none; }
+.who.off .shut { display: inline; }
+/* how hard it thinks: a row of dots, lit up to the one chosen */
+/* (above the words' field, at its right, 2px from it, in the field's own look; the chat's words 3px above it) */
+.chat { gap: 0; }
+.log { margin-bottom: 3px; }
+.think { align-self: flex-end; margin: 0 14px 2px 0; display: flex; gap: 5px; padding: 4px 8px; border-radius: 999px;
+  background: rgba(15, 17, 21, 0.95); backdrop-filter: blur(16px) saturate(1.2); border: 1px solid rgba(255, 255, 255, 0.09); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); }
+.context { margin-top: 5px; }
+.think button { width: 8px; height: 8px; padding: 0; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.22); cursor: pointer; transition: background .15s, transform .1s; }
+.think button.lit { background: var(--ok); }
+.think button:hover { transform: scale(1.35); }
+/* help: its button in the view's buttons, below the list, its lines beside them */
+.key.corner { position: absolute; left: 12px; bottom: 10px; margin: 0; background: rgba(15, 17, 21, 0.6); backdrop-filter: blur(8px); }
+.views .key.corner, .views .who { position: static; width: 32px; height: 32px; }
+.keys { left: 56px; top: 12px; bottom: auto; }
+/* a phone's: the chat at the right, room at its left for her — clear of the view's buttons — and for its fold; the chat
+   over her where she reaches under it */
+@media (max-width: 720px) { .chat { width: calc(100% - 16px - 36px - 56px - max(72px, 18vw)); } }
+/* (the dots while it works, after its words: a little apart from them) */
+.words:not(:empty) + .dots { margin-left: 8px; }
+  /* the model window's presets: a sheet under their icon, as the biome window's */
+  .model .presets-pop { position: fixed; width: 380px; max-width: 90%; max-height: 70%; overflow: auto; z-index: 60; background: var(--panel, #12161d); border: 1px solid var(--line, #263041); border-radius: 10px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55); padding: 6px; user-select: none; }
+  .model .presets-pop[hidden] { display: none; }
+  .model .presets-pop h3 { margin: 6px 8px 4px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; font-weight: 600; }
+  .model .presets-pop ul { list-style: none; margin: 0; padding: 0; }
+  .model .presets-pop li { display: flex; flex-direction: column; gap: 2px; padding: 7px 8px; border-radius: 7px; cursor: pointer; }
+  .model .presets-pop li:hover { background: rgba(255, 255, 255, 0.06); }
+  .model .presets-pop li b { font-size: 13px; font-weight: 600; }
+  .model .presets-pop li span { font-size: 11.5px; opacity: 0.65; line-height: 1.35; }
+  /* the key's sheet: its two fields, each under its name; its check — plain till the service is asked, green where
+     it answered, red where it did not */
+  #key-sheet .field { display: grid; gap: 5px; margin: 0 0 10px; }
+  #key-sheet .field span { font-size: 11.5px; opacity: 0.65; letter-spacing: 0.02em; }
+  #key-sheet .field input { width: 100%; box-sizing: border-box; }
+  #key-sheet .field.models { position: relative; }
+  #key-sheet .key-models { margin: 4px 0 0; padding: 4px; list-style: none; max-height: 176px; overflow: auto; background: var(--panel, #12161d); border: 1px solid var(--line, #263041); border-radius: 8px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+  #key-sheet .key-models[hidden] { display: none; }
+  #key-sheet .key-models li { padding: 6px 8px; border-radius: 6px; cursor: pointer; font: 12px/1.3 ui-monospace, Menlo, monospace; }
+  #key-sheet .key-models li:hover { background: rgba(255, 255, 255, 0.07); }
+  #key-sheet .check { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--dim, #9aa7b8); cursor: pointer; }
+  #key-sheet #key-model.bad { border-color: #e06c6c; }
+  #think[hidden] { display: none; }
+  #key-check.ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 55%, transparent); }
+  #key-check.bad { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 55%, transparent); }
+  #key-check.busy { opacity: 0.55; }
+</style>
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <div class="name">
+    <h1>matumi</h1>
+    <span class="what">open world agent</span>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="The main window">
+    <button type="button" data-tab="world" aria-pressed="true" title="the world">world</button>
+    <button type="button" data-tab="rootcause" aria-pressed="false" title="biome: rootcause's dashboard">biome</button>
+    <button type="button" data-tab="sculta" aria-pressed="false" title="model: sculta's dashboard">model</button>
+  </nav>
+  <span class="grow"></span>
+  <!-- (a narrow screen: the status, the key and the relay behind one button, in a pill it opens) -->
+  <button class="key menu" id="menu" type="button" title="status, key" aria-label="Status and key" aria-expanded="false" aria-controls="tools">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 7.500h14M5 12h14M5 16.500h14"/></svg>
+  </button>
+  <div class="tools" id="tools">
+  <button class="pill wait" id="status" type="button" title="status: loading" aria-haspopup="dialog" aria-controls="status-sheet">
+    <i class="dot" aria-hidden="true"></i>
+  </button>
+  <button class="key" id="key" type="button" title="key" aria-label="Your key">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="8" cy="14" r="4.2"/><path d="M11.2 11.2 19 3.4M16.2 6.2l2.4 2.4M14 8.4l2 2"/></svg>
+  </button>
+  <!-- (mcp: an agent on this machine acts in this page — shown only where the page is this machine's own, 127.0.0.1) -->
+  <button class="key" id="mcp" type="button" hidden title="mcp: off" aria-label="MCP: an agent on this machine">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 3.5v5M15 3.5v5M6.5 8.5h11v3.5a5.500 5.500 0 0 1-11 0zM12 17.500v3"/></svg>
+  </button>
+  </div>
+</header>
+<main>
+  <div class="stage">
+    <canvas id="world" tabindex="0"></canvas>
+    <nav class="views" id="views" hidden></nav>
+    <button class="key corner" id="help" type="button" title="help" aria-label="How the view is moved" aria-expanded="false" aria-controls="keys">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.2 1-1.2 1.9M12 16.6h.01"/></svg>
+    </button>
+    <p class="keys" id="keys" hidden>
+      <span><kbd>WASD</kbd> navigate front/left/back/right</span>
+      <span><kbd>QE</kbd> navigate down/up</span>
+      <span><kbd>Arrows</kbd> look around</span>
+      <span><kbd>Shift</kbd> navigate faster</span>
+      <span><kbd>Right Shift</kbd> view: first-person / centered</span>
+      <span><kbd>Space</kbd> show / hide her avatar</span>
+      <span><kbd>Enter</kbd> focus chat pane</span>
+      <span><kbd>Esc</kbd> hide the chat</span>
+      <span><kbd>(click and drag)</kbd> rotate viewpoint</span>
+      <span><kbd>(scroll)</kbd> zoom</span>
+    </p>
+    <div class="loading on" id="loading" role="status" aria-live="polite">
+      <div class="skyline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="meter"><b id="loading-said">reading</b><div class="loading-bar" aria-hidden="true"><i id="loading-bar"></i></div></div>
+    </div>
+    <!-- (the avatar over a dashboard: her pass of the page's canvas, copied here each frame) -->
+    <canvas id="who-over" hidden></canvas>
+    <!-- sculta's dashboard: the modelling scene. Its 3D view is the page's own canvas, seen through the middle; its
+         windows lie over the left and the foot. -->
+    <div class="model" id="model" hidden>
+      <div class="model-bar"><span class="model-tools" id="model-tools"></span></div>
+      <div class="model-edge-left" id="model-edge-left"></div>
+      <div class="model-view" id="model-view">
+        <div class="model-views" id="model-views" role="tablist" aria-label="The view"></div>
+        <img id="model-picture" alt="" hidden>
+        <span class="model-info" id="model-info"></span>
+      </div>
+      <div class="model-left">
+        <label class="model-label" for="model-script">Pipe <span>Ctrl + Enter to run</span></label>
+        <textarea id="model-script" spellcheck="false"></textarea>
+        <p class="model-fault" id="model-fault" hidden></p>
+        <div class="model-row"><button type="button" class="model-go" id="model-eval">Evaluate</button><label class="model-check"><input type="checkbox" id="model-strict" checked> strict</label></div>
+        <div class="model-label">Parts <span id="model-count">0</span></div>
+        <ul class="model-parts" id="model-parts"></ul>
+        <div class="model-label">Steps <span id="model-steps">0</span></div>
+        <div class="model-label">Export</div>
+        <div class="model-row wrap" id="model-exports"></div>
+      </div>
+      <section class="model-foot">
+        <div class="model-edge-bottom" id="model-edge-bottom"></div>
+        <div class="model-tabs" id="model-tabs" role="tablist"></div>
+        <pre id="model-said"></pre>
+      </section>
+    </div>
+    <!-- rootcause's dashboard, the page's own: the core's scene. Its 3D view is the page's own canvas,
+         seen through the middle; its windows lie over the left and the foot, as sculta's do. -->
+    <div class="model" id="biome" hidden>
+      <div class="model-bar"><span class="model-tools" id="biome-tools"></span></div>
+      <div class="model-edge-left" id="biome-edge-left"></div>
+      <div class="model-view" id="biome-view">
+        <div class="model-views" id="biome-views" role="tablist" aria-label="The view"></div>
+        <img id="biome-picture" alt="" hidden>
+        <span class="model-info" id="biome-info"></span>
+      </div>
+      <div class="model-left">
+        <label class="model-label" for="biome-script">Pipe <span>Ctrl + Enter to run</span></label>
+        <textarea id="biome-script" spellcheck="false"></textarea>
+        <p class="model-fault" id="biome-fault" hidden></p>
+        <div class="model-row"><button type="button" class="model-go" id="biome-eval">Evaluate</button></div>
+        <div class="model-label">Assets <span id="biome-count">0</span></div>
+        <ul class="model-parts" id="biome-assets"></ul>
+        <div class="model-label">Export</div>
+        <div class="model-row wrap" id="biome-exports"></div>
+      </div>
+      <section class="model-foot">
+        <div class="model-edge-bottom" id="biome-edge-bottom"></div>
+        <div class="model-tabs" id="biome-tabs" role="tablist"></div>
+        <pre id="biome-said"></pre>
+        <div class="model-pictures" id="biome-pictures" hidden><div class="model-row wrap" id="biome-picks"></div><div class="model-gallery" id="biome-gallery"></div></div>
+      </section>
+    </div>
+    <input type="file" id="open-file" accept=".zip,application/zip,.json,application/json" hidden>
+    <p class="fault" id="note" hidden></p>
+    <section class="chat" id="chat" hidden>
+      <button type="button" class="who" id="who" hidden title="avatar: shown" aria-label="Show or hide the avatar" aria-pressed="true">
+      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path class="open" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle class="open" cx="12" cy="12" r="2.8"/><path class="shut" d="M3 12.5c2.4 2.6 5.4 4 9 4s6.6-1.4 9-4M6.5 15.2l-1.3 2M12 16.5V19M17.5 15.2l1.3 2"/></svg>
+    </button>
+      <button type="button" class="fold" id="fold" aria-label="Hide the chat" aria-expanded="true" aria-controls="chat">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg>
+      </button>
+      <ol class="calls" id="calls" aria-label="her tool calls"></ol>
+      <ol class="log" id="log" aria-live="polite"></ol>
+      <div class="think" id="think" role="radiogroup" aria-label="How hard it thinks"><button type="button" disabled></button><button type="button" disabled></button><button type="button" disabled></button><button type="button" disabled></button><button type="button" disabled></button><button type="button" disabled></button></div>
+      <form class="say" id="say">
+        <textarea id="said" rows="1" autocomplete="off" spellcheck="true"></textarea>
+        <button type="button" id="mic" class="quiet" hidden title="ear: off" aria-label="Speak to her" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></svg>
+        </button>
+        <button type="button" id="voice" class="quiet wait" hidden title="voice: getting ready" aria-label="Her voice" aria-pressed="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="waves" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="slash" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+        </button>
+        <button type="submit" id="send" aria-label="Send" title="send">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="go" d="M4 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect class="halt" x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>
+        </button>
+      </form>
+      <button type="button" class="about" id="context-about" title="context: nothing asked yet" aria-label="context: nothing asked yet" aria-expanded="false">i<span id="context-said" role="tooltip" hidden></span></button>
+      <div class="context" id="context" role="meter" aria-label="context" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+    </section>
+  </div>
+</main>
+<dialog class="sheet drawer" id="status-sheet">
+  <form method="dialog">
+    <div class="head">
+      <h2>status</h2>
+      <span class="grow"></span>
+      <button type="submit" class="icon quiet" title="close" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+      </button>
+    </div>
+    <div class="tiles" role="status">
+      <span class="tile wait" id="chip-world" data-what="world" title="world: loading"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5S9.4 5.9 12 3.5z"/></svg><b>world</b><small>loading</small></span>
+      <span class="tile wait" id="chip-threers" data-what="threers" title="threers: loading"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12 4 7.5"/></svg><b>threers</b><small>loading</small></span>
+      <span class="tile wait" id="chip-gpu" data-what="gpu" title="gpu: loading"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg><b>gpu</b><small>loading</small></span>
+      <span class="tile wait" id="chip-sculta" data-what="sculta" title="sculta: loading"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3.5" y="11" width="9" height="9" rx="1.5"/><circle cx="16" cy="8" r="4.5"/></svg><b>sculta</b><small>loading</small></span>
+      <span class="tile wait" id="chip-rootcause" data-what="rootcause" title="rootcause: loading"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15zM5 19l8-8"/></svg><b>rootcause</b><small>loading</small><b id="status-cores" hidden></b></span>
+      <span class="tile wait" id="chip-rocketbox" data-what="rocketbox" title="rocketbox: loading"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="6.5" r="3"/><path d="M6.5 20v-3.500a5.500 5.500 0 0 1 11 0V20M9.500 20v-4M14.500 20v-4"/></svg><b>rocketbox</b><small>loading</small></span>
+      <span class="tile" id="chip-voice" data-what="voice" title="voice: idle"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><b>voice</b><small>idle</small></span>
+      <span class="tile" id="chip-ear" data-what="ear" title="ear: idle"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></svg><b>ear</b><small>idle</small></span>
+    </div>
+    <details class="more" name="more"><summary>plan</summary><table id="plan"></table></details>
+    <details class="more" name="more"><summary>timings</summary><table id="steps"></table></details>
+    <details class="more" name="more" id="memory-fold"><summary>memory</summary><table id="memory"></table></details>
+  </form>
+</dialog>
+<dialog class="sheet" id="mark-sheet" aria-label="Landmark">
+  <form method="dialog">
+    <div class="head"><h2 id="mark-name">landmark</h2></div>
+    <dl id="mark-rows"></dl>
+  </form>
+</dialog>
+<dialog class="sheet" id="list-sheet" aria-label="Conversations">
+  <form method="dialog">
+    <div class="head"><h2>conversations</h2></div>
+    <ol class="convs" id="convs"></ol>
+  </form>
+</dialog>
+<dialog class="sheet" id="work-sheet" aria-label="The workspace">
+  <form method="dialog">
+    <div class="head"><h2>workspace</h2><small id="work-count"></small></div>
+    <ol class="convs work" id="work"></ol>
+  </form>
+</dialog>
+<dialog class="sheet" id="mcp-sheet">
+  <form method="dialog" id="mcp-form">
+    <div class="head"><h2>mcp</h2></div>
+    <div class="tabs" role="tablist" aria-label="MCP">
+      <button type="button" role="tab" class="tab" id="mcp-off" aria-selected="true">off</button>
+      <button type="button" role="tab" class="tab" id="mcp-on" aria-selected="false">on</button>
+    </div>
+    <input id="mcp-line" type="text" readonly spellcheck="false" aria-label="The MCP server's address">
+    <p class="said" id="mcp-said"></p>
+    <div class="row">
+      <span class="grow"></span>
+      <button type="submit" class="icon" title="close" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+      </button>
+    </div>
+  </form>
+</dialog>
+<dialog class="sheet" id="key-sheet">
+  <form method="dialog" id="key-form">
+    <div class="head">
+      <h2>key</h2>
+      <button type="button" class="info" id="key-info" title="Keys are stored in your browser and are sent directly to the provider to reach the model" aria-label="About the key">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg>
+      </button>
+    </div>
+    <label class="field"><span>Completions URL</span><input id="key-url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://…/v1/chat/completions"></label>
+    <label class="field"><span>API Key</span><input id="key-value" type="password" autocomplete="off" spellcheck="false"></label>
+    <label class="field models"><span>Model</span><input id="key-model" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-controls="key-models"><ul class="key-models" id="key-models" role="listbox" hidden></ul></label>
+    <div class="row">
+      <label class="check"><input id="key-think" type="checkbox" checked> Thinking</label>
+      <span class="grow"></span>
+      <button type="button" class="icon" id="key-check" title="Check" aria-label="Check: ask the service with this key">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </button>
+      <button type="button" class="icon" id="key-close" title="Close" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+      </button>
+    </div>
+  </form>
+</dialog>
+<script>
+// (the page isolated where its host cannot isolate it — a static host: a service worker of the site's own adds the
+// headers, once, and the page comes again. It does nothing where the page is isolated already: served with the
+// headers itself, as this machine's server serves it.)
+if (!window.crossOriginIsolated) { const s = document.createElement("script"); s.src = "/coi-serviceworker.js"; document.head.append(s); }
+</script>
+<script type="module">
+import { mountMatumi } from "/cores/matumi/shim.js";
+mountMatumi(document);
+</script>
+</body>
+</html>

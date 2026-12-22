@@ -1,0 +1,374 @@
+{
+ "world": "tower-small",
+ "file": "tower-small.hcl",
+ "made_by": "make world-building (scripts/world/building.mjs)",
+ "building": {
+  "floors": 3,
+  "floor_height": 3.6,
+  "length": 32,
+  "width": 24,
+  "door": {
+   "at": [
+    19,
+    0
+   ],
+   "facing": [
+    -1,
+    0
+   ],
+   "floor": 1
+  },
+  "stair": {
+   "from": [
+    -7.5,
+    0
+   ],
+   "to": [
+    -0.5,
+    0
+   ],
+   "note": "a straight flight in the hall: climb it eastward, walk back along the hall beside its well, climb the next"
+  }
+ },
+ "naming": "A thing's name says what it is and where: <what>-<kind>-room-<a to h>-<floor>f[-n]; a small thing on a table: <what>-on-<the table's name>. A room: <kind>-room-<a to h>-<floor>f (a to d on the north side, west to east; e to h on the south). A floor: floor-<n>f. Each room's treasure, one of a kind in the building: <material>-<creature>-<the room's name>, on its plinth in the room's middle.",
+ "holds": {
+  "floors": 3,
+  "rooms": 24,
+  "things": 599,
+  "kinds": [
+   "zen",
+   "library",
+   "workshop",
+   "gallery",
+   "kitchen",
+   "observatory",
+   "music",
+   "garden",
+   "archive",
+   "tea"
+  ]
+ },
+ "landmarks": [
+  {
+   "name": "hall-1f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 1,
+   "height": 0.2,
+   "thing": "floor-1f"
+  },
+  {
+   "name": "zen-room-a-1f",
+   "kind": "room:zen",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 1,
+   "height": 0.2,
+   "thing": "jade-crane-zen-room-a-1f",
+   "holds": "jade-crane"
+  },
+  {
+   "name": "zen-room-b-1f",
+   "kind": "room:zen",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 1,
+   "height": 0.2,
+   "thing": "amber-crane-zen-room-b-1f",
+   "holds": "amber-crane"
+  },
+  {
+   "name": "zen-room-c-1f",
+   "kind": "room:zen",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 1,
+   "height": 0.2,
+   "thing": "obsidian-crane-zen-room-c-1f",
+   "holds": "obsidian-crane"
+  },
+  {
+   "name": "zen-room-d-1f",
+   "kind": "room:zen",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 1,
+   "height": 0.2,
+   "thing": "ivory-crane-zen-room-d-1f",
+   "holds": "ivory-crane"
+  },
+  {
+   "name": "zen-room-e-1f",
+   "kind": "room:zen",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 1,
+   "height": 0.2,
+   "thing": "cobalt-crane-zen-room-e-1f",
+   "holds": "cobalt-crane"
+  },
+  {
+   "name": "zen-room-f-1f",
+   "kind": "room:zen",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 1,
+   "height": 0.2,
+   "thing": "crimson-crane-zen-room-f-1f",
+   "holds": "crimson-crane"
+  },
+  {
+   "name": "zen-room-g-1f",
+   "kind": "room:zen",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 1,
+   "height": 0.2,
+   "thing": "silver-crane-zen-room-g-1f",
+   "holds": "silver-crane"
+  },
+  {
+   "name": "zen-room-h-1f",
+   "kind": "room:zen",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 1,
+   "height": 0.2,
+   "thing": "golden-crane-zen-room-h-1f",
+   "holds": "golden-crane"
+  },
+  {
+   "name": "hall-2f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 2,
+   "height": 3.8,
+   "thing": "floor-2f"
+  },
+  {
+   "name": "library-room-a-2f",
+   "kind": "room:library",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 2,
+   "height": 3.8,
+   "thing": "bronze-crane-library-room-a-2f",
+   "holds": "bronze-crane"
+  },
+  {
+   "name": "library-room-b-2f",
+   "kind": "room:library",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 2,
+   "height": 3.8,
+   "thing": "pearl-crane-library-room-b-2f",
+   "holds": "pearl-crane"
+  },
+  {
+   "name": "library-room-c-2f",
+   "kind": "room:library",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 2,
+   "height": 3.8,
+   "thing": "coral-crane-library-room-c-2f",
+   "holds": "coral-crane"
+  },
+  {
+   "name": "library-room-d-2f",
+   "kind": "room:library",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 2,
+   "height": 3.8,
+   "thing": "onyx-crane-library-room-d-2f",
+   "holds": "onyx-crane"
+  },
+  {
+   "name": "library-room-e-2f",
+   "kind": "room:library",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 2,
+   "height": 3.8,
+   "thing": "copper-crane-library-room-e-2f",
+   "holds": "copper-crane"
+  },
+  {
+   "name": "library-room-f-2f",
+   "kind": "room:library",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 2,
+   "height": 3.8,
+   "thing": "emerald-crane-library-room-f-2f",
+   "holds": "emerald-crane"
+  },
+  {
+   "name": "library-room-g-2f",
+   "kind": "room:library",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 2,
+   "height": 3.8,
+   "thing": "ruby-crane-library-room-g-2f",
+   "holds": "ruby-crane"
+  },
+  {
+   "name": "library-room-h-2f",
+   "kind": "room:library",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 2,
+   "height": 3.8,
+   "thing": "sapphire-crane-library-room-h-2f",
+   "holds": "sapphire-crane"
+  },
+  {
+   "name": "hall-3f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 3,
+   "height": 7.4,
+   "thing": "floor-3f"
+  },
+  {
+   "name": "workshop-room-a-3f",
+   "kind": "room:workshop",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 3,
+   "height": 7.4,
+   "thing": "quartz-crane-workshop-room-a-3f",
+   "holds": "quartz-crane"
+  },
+  {
+   "name": "workshop-room-b-3f",
+   "kind": "room:workshop",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 3,
+   "height": 7.4,
+   "thing": "ebony-crane-workshop-room-b-3f",
+   "holds": "ebony-crane"
+  },
+  {
+   "name": "workshop-room-c-3f",
+   "kind": "room:workshop",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 3,
+   "height": 7.4,
+   "thing": "turquoise-crane-workshop-room-c-3f",
+   "holds": "turquoise-crane"
+  },
+  {
+   "name": "workshop-room-d-3f",
+   "kind": "room:workshop",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 3,
+   "height": 7.4,
+   "thing": "saffron-crane-workshop-room-d-3f",
+   "holds": "saffron-crane"
+  },
+  {
+   "name": "workshop-room-e-3f",
+   "kind": "room:workshop",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 3,
+   "height": 7.4,
+   "thing": "jade-stag-workshop-room-e-3f",
+   "holds": "jade-stag"
+  },
+  {
+   "name": "workshop-room-f-3f",
+   "kind": "room:workshop",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 3,
+   "height": 7.4,
+   "thing": "amber-stag-workshop-room-f-3f",
+   "holds": "amber-stag"
+  },
+  {
+   "name": "workshop-room-g-3f",
+   "kind": "room:workshop",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 3,
+   "height": 7.4,
+   "thing": "obsidian-stag-workshop-room-g-3f",
+   "holds": "obsidian-stag"
+  },
+  {
+   "name": "workshop-room-h-3f",
+   "kind": "room:workshop",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 3,
+   "height": 7.4,
+   "thing": "ivory-stag-workshop-room-h-3f",
+   "holds": "ivory-stag"
+  }
+ ]
+}

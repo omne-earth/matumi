@@ -1,0 +1,4333 @@
+{
+ "world": "tower",
+ "file": "tower.hcl",
+ "made_by": "make world-building (scripts/world/building.mjs)",
+ "building": {
+  "floors": 40,
+  "floor_height": 3.6,
+  "length": 32,
+  "width": 24,
+  "door": {
+   "at": [
+    19,
+    0
+   ],
+   "facing": [
+    -1,
+    0
+   ],
+   "floor": 1
+  },
+  "stair": {
+   "from": [
+    -7.5,
+    0
+   ],
+   "to": [
+    -0.5,
+    0
+   ],
+   "note": "a straight flight in the hall: climb it eastward, walk back along the hall beside its well, climb the next"
+  }
+ },
+ "naming": "A thing's name says what it is and where: <what>-<kind>-room-<a to h>-<floor>f[-n]; a small thing on a table: <what>-on-<the table's name>. A room: <kind>-room-<a to h>-<floor>f (a to d on the north side, west to east; e to h on the south). A floor: floor-<n>f. Each room's treasure, one of a kind in the building: <material>-<creature>-<the room's name>, on its plinth in the room's middle.",
+ "holds": {
+  "floors": 40,
+  "rooms": 320,
+  "things": 7787,
+  "kinds": [
+   "zen",
+   "library",
+   "workshop",
+   "gallery",
+   "kitchen",
+   "observatory",
+   "music",
+   "garden",
+   "archive",
+   "tea"
+  ]
+ },
+ "landmarks": [
+  {
+   "name": "hall-1f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 1,
+   "height": 0.2,
+   "thing": "floor-1f"
+  },
+  {
+   "name": "zen-room-a-1f",
+   "kind": "room:zen",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 1,
+   "height": 0.2,
+   "thing": "jade-crane-zen-room-a-1f",
+   "holds": "jade-crane"
+  },
+  {
+   "name": "zen-room-b-1f",
+   "kind": "room:zen",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 1,
+   "height": 0.2,
+   "thing": "amber-crane-zen-room-b-1f",
+   "holds": "amber-crane"
+  },
+  {
+   "name": "zen-room-c-1f",
+   "kind": "room:zen",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 1,
+   "height": 0.2,
+   "thing": "obsidian-crane-zen-room-c-1f",
+   "holds": "obsidian-crane"
+  },
+  {
+   "name": "zen-room-d-1f",
+   "kind": "room:zen",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 1,
+   "height": 0.2,
+   "thing": "ivory-crane-zen-room-d-1f",
+   "holds": "ivory-crane"
+  },
+  {
+   "name": "zen-room-e-1f",
+   "kind": "room:zen",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 1,
+   "height": 0.2,
+   "thing": "cobalt-crane-zen-room-e-1f",
+   "holds": "cobalt-crane"
+  },
+  {
+   "name": "zen-room-f-1f",
+   "kind": "room:zen",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 1,
+   "height": 0.2,
+   "thing": "crimson-crane-zen-room-f-1f",
+   "holds": "crimson-crane"
+  },
+  {
+   "name": "zen-room-g-1f",
+   "kind": "room:zen",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 1,
+   "height": 0.2,
+   "thing": "silver-crane-zen-room-g-1f",
+   "holds": "silver-crane"
+  },
+  {
+   "name": "zen-room-h-1f",
+   "kind": "room:zen",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 1,
+   "height": 0.2,
+   "thing": "golden-crane-zen-room-h-1f",
+   "holds": "golden-crane"
+  },
+  {
+   "name": "hall-2f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 2,
+   "height": 3.8,
+   "thing": "floor-2f"
+  },
+  {
+   "name": "library-room-a-2f",
+   "kind": "room:library",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 2,
+   "height": 3.8,
+   "thing": "bronze-crane-library-room-a-2f",
+   "holds": "bronze-crane"
+  },
+  {
+   "name": "library-room-b-2f",
+   "kind": "room:library",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 2,
+   "height": 3.8,
+   "thing": "pearl-crane-library-room-b-2f",
+   "holds": "pearl-crane"
+  },
+  {
+   "name": "library-room-c-2f",
+   "kind": "room:library",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 2,
+   "height": 3.8,
+   "thing": "coral-crane-library-room-c-2f",
+   "holds": "coral-crane"
+  },
+  {
+   "name": "library-room-d-2f",
+   "kind": "room:library",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 2,
+   "height": 3.8,
+   "thing": "onyx-crane-library-room-d-2f",
+   "holds": "onyx-crane"
+  },
+  {
+   "name": "library-room-e-2f",
+   "kind": "room:library",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 2,
+   "height": 3.8,
+   "thing": "copper-crane-library-room-e-2f",
+   "holds": "copper-crane"
+  },
+  {
+   "name": "library-room-f-2f",
+   "kind": "room:library",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 2,
+   "height": 3.8,
+   "thing": "emerald-crane-library-room-f-2f",
+   "holds": "emerald-crane"
+  },
+  {
+   "name": "library-room-g-2f",
+   "kind": "room:library",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 2,
+   "height": 3.8,
+   "thing": "ruby-crane-library-room-g-2f",
+   "holds": "ruby-crane"
+  },
+  {
+   "name": "library-room-h-2f",
+   "kind": "room:library",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 2,
+   "height": 3.8,
+   "thing": "sapphire-crane-library-room-h-2f",
+   "holds": "sapphire-crane"
+  },
+  {
+   "name": "hall-3f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 3,
+   "height": 7.4,
+   "thing": "floor-3f"
+  },
+  {
+   "name": "workshop-room-a-3f",
+   "kind": "room:workshop",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 3,
+   "height": 7.4,
+   "thing": "quartz-crane-workshop-room-a-3f",
+   "holds": "quartz-crane"
+  },
+  {
+   "name": "workshop-room-b-3f",
+   "kind": "room:workshop",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 3,
+   "height": 7.4,
+   "thing": "ebony-crane-workshop-room-b-3f",
+   "holds": "ebony-crane"
+  },
+  {
+   "name": "workshop-room-c-3f",
+   "kind": "room:workshop",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 3,
+   "height": 7.4,
+   "thing": "turquoise-crane-workshop-room-c-3f",
+   "holds": "turquoise-crane"
+  },
+  {
+   "name": "workshop-room-d-3f",
+   "kind": "room:workshop",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 3,
+   "height": 7.4,
+   "thing": "saffron-crane-workshop-room-d-3f",
+   "holds": "saffron-crane"
+  },
+  {
+   "name": "workshop-room-e-3f",
+   "kind": "room:workshop",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 3,
+   "height": 7.4,
+   "thing": "jade-stag-workshop-room-e-3f",
+   "holds": "jade-stag"
+  },
+  {
+   "name": "workshop-room-f-3f",
+   "kind": "room:workshop",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 3,
+   "height": 7.4,
+   "thing": "amber-stag-workshop-room-f-3f",
+   "holds": "amber-stag"
+  },
+  {
+   "name": "workshop-room-g-3f",
+   "kind": "room:workshop",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 3,
+   "height": 7.4,
+   "thing": "obsidian-stag-workshop-room-g-3f",
+   "holds": "obsidian-stag"
+  },
+  {
+   "name": "workshop-room-h-3f",
+   "kind": "room:workshop",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 3,
+   "height": 7.4,
+   "thing": "ivory-stag-workshop-room-h-3f",
+   "holds": "ivory-stag"
+  },
+  {
+   "name": "hall-4f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 4,
+   "height": 11,
+   "thing": "floor-4f"
+  },
+  {
+   "name": "gallery-room-a-4f",
+   "kind": "room:gallery",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 4,
+   "height": 11,
+   "thing": "cobalt-stag-gallery-room-a-4f",
+   "holds": "cobalt-stag"
+  },
+  {
+   "name": "gallery-room-b-4f",
+   "kind": "room:gallery",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 4,
+   "height": 11,
+   "thing": "crimson-stag-gallery-room-b-4f",
+   "holds": "crimson-stag"
+  },
+  {
+   "name": "gallery-room-c-4f",
+   "kind": "room:gallery",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 4,
+   "height": 11,
+   "thing": "silver-stag-gallery-room-c-4f",
+   "holds": "silver-stag"
+  },
+  {
+   "name": "gallery-room-d-4f",
+   "kind": "room:gallery",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 4,
+   "height": 11,
+   "thing": "golden-stag-gallery-room-d-4f",
+   "holds": "golden-stag"
+  },
+  {
+   "name": "gallery-room-e-4f",
+   "kind": "room:gallery",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 4,
+   "height": 11,
+   "thing": "bronze-stag-gallery-room-e-4f",
+   "holds": "bronze-stag"
+  },
+  {
+   "name": "gallery-room-f-4f",
+   "kind": "room:gallery",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 4,
+   "height": 11,
+   "thing": "pearl-stag-gallery-room-f-4f",
+   "holds": "pearl-stag"
+  },
+  {
+   "name": "gallery-room-g-4f",
+   "kind": "room:gallery",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 4,
+   "height": 11,
+   "thing": "coral-stag-gallery-room-g-4f",
+   "holds": "coral-stag"
+  },
+  {
+   "name": "gallery-room-h-4f",
+   "kind": "room:gallery",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 4,
+   "height": 11,
+   "thing": "onyx-stag-gallery-room-h-4f",
+   "holds": "onyx-stag"
+  },
+  {
+   "name": "hall-5f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 5,
+   "height": 14.6,
+   "thing": "floor-5f"
+  },
+  {
+   "name": "kitchen-room-a-5f",
+   "kind": "room:kitchen",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 5,
+   "height": 14.6,
+   "thing": "copper-stag-kitchen-room-a-5f",
+   "holds": "copper-stag"
+  },
+  {
+   "name": "kitchen-room-b-5f",
+   "kind": "room:kitchen",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 5,
+   "height": 14.6,
+   "thing": "emerald-stag-kitchen-room-b-5f",
+   "holds": "emerald-stag"
+  },
+  {
+   "name": "kitchen-room-c-5f",
+   "kind": "room:kitchen",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 5,
+   "height": 14.6,
+   "thing": "ruby-stag-kitchen-room-c-5f",
+   "holds": "ruby-stag"
+  },
+  {
+   "name": "kitchen-room-d-5f",
+   "kind": "room:kitchen",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 5,
+   "height": 14.6,
+   "thing": "sapphire-stag-kitchen-room-d-5f",
+   "holds": "sapphire-stag"
+  },
+  {
+   "name": "kitchen-room-e-5f",
+   "kind": "room:kitchen",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 5,
+   "height": 14.6,
+   "thing": "quartz-stag-kitchen-room-e-5f",
+   "holds": "quartz-stag"
+  },
+  {
+   "name": "kitchen-room-f-5f",
+   "kind": "room:kitchen",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 5,
+   "height": 14.6,
+   "thing": "ebony-stag-kitchen-room-f-5f",
+   "holds": "ebony-stag"
+  },
+  {
+   "name": "kitchen-room-g-5f",
+   "kind": "room:kitchen",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 5,
+   "height": 14.6,
+   "thing": "turquoise-stag-kitchen-room-g-5f",
+   "holds": "turquoise-stag"
+  },
+  {
+   "name": "kitchen-room-h-5f",
+   "kind": "room:kitchen",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 5,
+   "height": 14.6,
+   "thing": "saffron-stag-kitchen-room-h-5f",
+   "holds": "saffron-stag"
+  },
+  {
+   "name": "hall-6f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 6,
+   "height": 18.2,
+   "thing": "floor-6f"
+  },
+  {
+   "name": "observatory-room-a-6f",
+   "kind": "room:observatory",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 6,
+   "height": 18.2,
+   "thing": "jade-badger-observatory-room-a-6f",
+   "holds": "jade-badger"
+  },
+  {
+   "name": "observatory-room-b-6f",
+   "kind": "room:observatory",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 6,
+   "height": 18.2,
+   "thing": "amber-badger-observatory-room-b-6f",
+   "holds": "amber-badger"
+  },
+  {
+   "name": "observatory-room-c-6f",
+   "kind": "room:observatory",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 6,
+   "height": 18.2,
+   "thing": "obsidian-badger-observatory-room-c-6f",
+   "holds": "obsidian-badger"
+  },
+  {
+   "name": "observatory-room-d-6f",
+   "kind": "room:observatory",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 6,
+   "height": 18.2,
+   "thing": "ivory-badger-observatory-room-d-6f",
+   "holds": "ivory-badger"
+  },
+  {
+   "name": "observatory-room-e-6f",
+   "kind": "room:observatory",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 6,
+   "height": 18.2,
+   "thing": "cobalt-badger-observatory-room-e-6f",
+   "holds": "cobalt-badger"
+  },
+  {
+   "name": "observatory-room-f-6f",
+   "kind": "room:observatory",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 6,
+   "height": 18.2,
+   "thing": "crimson-badger-observatory-room-f-6f",
+   "holds": "crimson-badger"
+  },
+  {
+   "name": "observatory-room-g-6f",
+   "kind": "room:observatory",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 6,
+   "height": 18.2,
+   "thing": "silver-badger-observatory-room-g-6f",
+   "holds": "silver-badger"
+  },
+  {
+   "name": "observatory-room-h-6f",
+   "kind": "room:observatory",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 6,
+   "height": 18.2,
+   "thing": "golden-badger-observatory-room-h-6f",
+   "holds": "golden-badger"
+  },
+  {
+   "name": "hall-7f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 7,
+   "height": 21.8,
+   "thing": "floor-7f"
+  },
+  {
+   "name": "music-room-a-7f",
+   "kind": "room:music",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 7,
+   "height": 21.8,
+   "thing": "bronze-badger-music-room-a-7f",
+   "holds": "bronze-badger"
+  },
+  {
+   "name": "music-room-b-7f",
+   "kind": "room:music",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 7,
+   "height": 21.8,
+   "thing": "pearl-badger-music-room-b-7f",
+   "holds": "pearl-badger"
+  },
+  {
+   "name": "music-room-c-7f",
+   "kind": "room:music",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 7,
+   "height": 21.8,
+   "thing": "coral-badger-music-room-c-7f",
+   "holds": "coral-badger"
+  },
+  {
+   "name": "music-room-d-7f",
+   "kind": "room:music",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 7,
+   "height": 21.8,
+   "thing": "onyx-badger-music-room-d-7f",
+   "holds": "onyx-badger"
+  },
+  {
+   "name": "music-room-e-7f",
+   "kind": "room:music",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 7,
+   "height": 21.8,
+   "thing": "copper-badger-music-room-e-7f",
+   "holds": "copper-badger"
+  },
+  {
+   "name": "music-room-f-7f",
+   "kind": "room:music",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 7,
+   "height": 21.8,
+   "thing": "emerald-badger-music-room-f-7f",
+   "holds": "emerald-badger"
+  },
+  {
+   "name": "music-room-g-7f",
+   "kind": "room:music",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 7,
+   "height": 21.8,
+   "thing": "ruby-badger-music-room-g-7f",
+   "holds": "ruby-badger"
+  },
+  {
+   "name": "music-room-h-7f",
+   "kind": "room:music",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 7,
+   "height": 21.8,
+   "thing": "sapphire-badger-music-room-h-7f",
+   "holds": "sapphire-badger"
+  },
+  {
+   "name": "hall-8f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 8,
+   "height": 25.4,
+   "thing": "floor-8f"
+  },
+  {
+   "name": "garden-room-a-8f",
+   "kind": "room:garden",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 8,
+   "height": 25.4,
+   "thing": "quartz-badger-garden-room-a-8f",
+   "holds": "quartz-badger"
+  },
+  {
+   "name": "garden-room-b-8f",
+   "kind": "room:garden",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 8,
+   "height": 25.4,
+   "thing": "ebony-badger-garden-room-b-8f",
+   "holds": "ebony-badger"
+  },
+  {
+   "name": "garden-room-c-8f",
+   "kind": "room:garden",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 8,
+   "height": 25.4,
+   "thing": "turquoise-badger-garden-room-c-8f",
+   "holds": "turquoise-badger"
+  },
+  {
+   "name": "garden-room-d-8f",
+   "kind": "room:garden",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 8,
+   "height": 25.4,
+   "thing": "saffron-badger-garden-room-d-8f",
+   "holds": "saffron-badger"
+  },
+  {
+   "name": "garden-room-e-8f",
+   "kind": "room:garden",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 8,
+   "height": 25.4,
+   "thing": "jade-viper-garden-room-e-8f",
+   "holds": "jade-viper"
+  },
+  {
+   "name": "garden-room-f-8f",
+   "kind": "room:garden",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 8,
+   "height": 25.4,
+   "thing": "amber-viper-garden-room-f-8f",
+   "holds": "amber-viper"
+  },
+  {
+   "name": "garden-room-g-8f",
+   "kind": "room:garden",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 8,
+   "height": 25.4,
+   "thing": "obsidian-viper-garden-room-g-8f",
+   "holds": "obsidian-viper"
+  },
+  {
+   "name": "garden-room-h-8f",
+   "kind": "room:garden",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 8,
+   "height": 25.4,
+   "thing": "ivory-viper-garden-room-h-8f",
+   "holds": "ivory-viper"
+  },
+  {
+   "name": "hall-9f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 9,
+   "height": 29,
+   "thing": "floor-9f"
+  },
+  {
+   "name": "archive-room-a-9f",
+   "kind": "room:archive",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 9,
+   "height": 29,
+   "thing": "cobalt-viper-archive-room-a-9f",
+   "holds": "cobalt-viper"
+  },
+  {
+   "name": "archive-room-b-9f",
+   "kind": "room:archive",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 9,
+   "height": 29,
+   "thing": "crimson-viper-archive-room-b-9f",
+   "holds": "crimson-viper"
+  },
+  {
+   "name": "archive-room-c-9f",
+   "kind": "room:archive",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 9,
+   "height": 29,
+   "thing": "silver-viper-archive-room-c-9f",
+   "holds": "silver-viper"
+  },
+  {
+   "name": "archive-room-d-9f",
+   "kind": "room:archive",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 9,
+   "height": 29,
+   "thing": "golden-viper-archive-room-d-9f",
+   "holds": "golden-viper"
+  },
+  {
+   "name": "archive-room-e-9f",
+   "kind": "room:archive",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 9,
+   "height": 29,
+   "thing": "bronze-viper-archive-room-e-9f",
+   "holds": "bronze-viper"
+  },
+  {
+   "name": "archive-room-f-9f",
+   "kind": "room:archive",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 9,
+   "height": 29,
+   "thing": "pearl-viper-archive-room-f-9f",
+   "holds": "pearl-viper"
+  },
+  {
+   "name": "archive-room-g-9f",
+   "kind": "room:archive",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 9,
+   "height": 29,
+   "thing": "coral-viper-archive-room-g-9f",
+   "holds": "coral-viper"
+  },
+  {
+   "name": "archive-room-h-9f",
+   "kind": "room:archive",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 9,
+   "height": 29,
+   "thing": "onyx-viper-archive-room-h-9f",
+   "holds": "onyx-viper"
+  },
+  {
+   "name": "hall-10f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 10,
+   "height": 32.6,
+   "thing": "floor-10f"
+  },
+  {
+   "name": "tea-room-a-10f",
+   "kind": "room:tea",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 10,
+   "height": 32.6,
+   "thing": "copper-viper-tea-room-a-10f",
+   "holds": "copper-viper"
+  },
+  {
+   "name": "tea-room-b-10f",
+   "kind": "room:tea",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 10,
+   "height": 32.6,
+   "thing": "emerald-viper-tea-room-b-10f",
+   "holds": "emerald-viper"
+  },
+  {
+   "name": "tea-room-c-10f",
+   "kind": "room:tea",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 10,
+   "height": 32.6,
+   "thing": "ruby-viper-tea-room-c-10f",
+   "holds": "ruby-viper"
+  },
+  {
+   "name": "tea-room-d-10f",
+   "kind": "room:tea",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 10,
+   "height": 32.6,
+   "thing": "sapphire-viper-tea-room-d-10f",
+   "holds": "sapphire-viper"
+  },
+  {
+   "name": "tea-room-e-10f",
+   "kind": "room:tea",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 10,
+   "height": 32.6,
+   "thing": "quartz-viper-tea-room-e-10f",
+   "holds": "quartz-viper"
+  },
+  {
+   "name": "tea-room-f-10f",
+   "kind": "room:tea",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 10,
+   "height": 32.6,
+   "thing": "ebony-viper-tea-room-f-10f",
+   "holds": "ebony-viper"
+  },
+  {
+   "name": "tea-room-g-10f",
+   "kind": "room:tea",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 10,
+   "height": 32.6,
+   "thing": "turquoise-viper-tea-room-g-10f",
+   "holds": "turquoise-viper"
+  },
+  {
+   "name": "tea-room-h-10f",
+   "kind": "room:tea",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 10,
+   "height": 32.6,
+   "thing": "saffron-viper-tea-room-h-10f",
+   "holds": "saffron-viper"
+  },
+  {
+   "name": "hall-11f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 11,
+   "height": 36.2,
+   "thing": "floor-11f"
+  },
+  {
+   "name": "zen-room-a-11f",
+   "kind": "room:zen",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 11,
+   "height": 36.2,
+   "thing": "jade-carp-zen-room-a-11f",
+   "holds": "jade-carp"
+  },
+  {
+   "name": "zen-room-b-11f",
+   "kind": "room:zen",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 11,
+   "height": 36.2,
+   "thing": "amber-carp-zen-room-b-11f",
+   "holds": "amber-carp"
+  },
+  {
+   "name": "zen-room-c-11f",
+   "kind": "room:zen",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 11,
+   "height": 36.2,
+   "thing": "obsidian-carp-zen-room-c-11f",
+   "holds": "obsidian-carp"
+  },
+  {
+   "name": "zen-room-d-11f",
+   "kind": "room:zen",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 11,
+   "height": 36.2,
+   "thing": "ivory-carp-zen-room-d-11f",
+   "holds": "ivory-carp"
+  },
+  {
+   "name": "zen-room-e-11f",
+   "kind": "room:zen",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 11,
+   "height": 36.2,
+   "thing": "cobalt-carp-zen-room-e-11f",
+   "holds": "cobalt-carp"
+  },
+  {
+   "name": "zen-room-f-11f",
+   "kind": "room:zen",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 11,
+   "height": 36.2,
+   "thing": "crimson-carp-zen-room-f-11f",
+   "holds": "crimson-carp"
+  },
+  {
+   "name": "zen-room-g-11f",
+   "kind": "room:zen",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 11,
+   "height": 36.2,
+   "thing": "silver-carp-zen-room-g-11f",
+   "holds": "silver-carp"
+  },
+  {
+   "name": "zen-room-h-11f",
+   "kind": "room:zen",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 11,
+   "height": 36.2,
+   "thing": "golden-carp-zen-room-h-11f",
+   "holds": "golden-carp"
+  },
+  {
+   "name": "hall-12f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 12,
+   "height": 39.8,
+   "thing": "floor-12f"
+  },
+  {
+   "name": "library-room-a-12f",
+   "kind": "room:library",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 12,
+   "height": 39.8,
+   "thing": "bronze-carp-library-room-a-12f",
+   "holds": "bronze-carp"
+  },
+  {
+   "name": "library-room-b-12f",
+   "kind": "room:library",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 12,
+   "height": 39.8,
+   "thing": "pearl-carp-library-room-b-12f",
+   "holds": "pearl-carp"
+  },
+  {
+   "name": "library-room-c-12f",
+   "kind": "room:library",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 12,
+   "height": 39.8,
+   "thing": "coral-carp-library-room-c-12f",
+   "holds": "coral-carp"
+  },
+  {
+   "name": "library-room-d-12f",
+   "kind": "room:library",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 12,
+   "height": 39.8,
+   "thing": "onyx-carp-library-room-d-12f",
+   "holds": "onyx-carp"
+  },
+  {
+   "name": "library-room-e-12f",
+   "kind": "room:library",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 12,
+   "height": 39.8,
+   "thing": "copper-carp-library-room-e-12f",
+   "holds": "copper-carp"
+  },
+  {
+   "name": "library-room-f-12f",
+   "kind": "room:library",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 12,
+   "height": 39.8,
+   "thing": "emerald-carp-library-room-f-12f",
+   "holds": "emerald-carp"
+  },
+  {
+   "name": "library-room-g-12f",
+   "kind": "room:library",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 12,
+   "height": 39.8,
+   "thing": "ruby-carp-library-room-g-12f",
+   "holds": "ruby-carp"
+  },
+  {
+   "name": "library-room-h-12f",
+   "kind": "room:library",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 12,
+   "height": 39.8,
+   "thing": "sapphire-carp-library-room-h-12f",
+   "holds": "sapphire-carp"
+  },
+  {
+   "name": "hall-13f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 13,
+   "height": 43.4,
+   "thing": "floor-13f"
+  },
+  {
+   "name": "workshop-room-a-13f",
+   "kind": "room:workshop",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 13,
+   "height": 43.4,
+   "thing": "quartz-carp-workshop-room-a-13f",
+   "holds": "quartz-carp"
+  },
+  {
+   "name": "workshop-room-b-13f",
+   "kind": "room:workshop",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 13,
+   "height": 43.4,
+   "thing": "ebony-carp-workshop-room-b-13f",
+   "holds": "ebony-carp"
+  },
+  {
+   "name": "workshop-room-c-13f",
+   "kind": "room:workshop",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 13,
+   "height": 43.4,
+   "thing": "turquoise-carp-workshop-room-c-13f",
+   "holds": "turquoise-carp"
+  },
+  {
+   "name": "workshop-room-d-13f",
+   "kind": "room:workshop",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 13,
+   "height": 43.4,
+   "thing": "saffron-carp-workshop-room-d-13f",
+   "holds": "saffron-carp"
+  },
+  {
+   "name": "workshop-room-e-13f",
+   "kind": "room:workshop",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 13,
+   "height": 43.4,
+   "thing": "jade-otter-workshop-room-e-13f",
+   "holds": "jade-otter"
+  },
+  {
+   "name": "workshop-room-f-13f",
+   "kind": "room:workshop",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 13,
+   "height": 43.4,
+   "thing": "amber-otter-workshop-room-f-13f",
+   "holds": "amber-otter"
+  },
+  {
+   "name": "workshop-room-g-13f",
+   "kind": "room:workshop",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 13,
+   "height": 43.4,
+   "thing": "obsidian-otter-workshop-room-g-13f",
+   "holds": "obsidian-otter"
+  },
+  {
+   "name": "workshop-room-h-13f",
+   "kind": "room:workshop",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 13,
+   "height": 43.4,
+   "thing": "ivory-otter-workshop-room-h-13f",
+   "holds": "ivory-otter"
+  },
+  {
+   "name": "hall-14f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 14,
+   "height": 47,
+   "thing": "floor-14f"
+  },
+  {
+   "name": "gallery-room-a-14f",
+   "kind": "room:gallery",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 14,
+   "height": 47,
+   "thing": "cobalt-otter-gallery-room-a-14f",
+   "holds": "cobalt-otter"
+  },
+  {
+   "name": "gallery-room-b-14f",
+   "kind": "room:gallery",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 14,
+   "height": 47,
+   "thing": "crimson-otter-gallery-room-b-14f",
+   "holds": "crimson-otter"
+  },
+  {
+   "name": "gallery-room-c-14f",
+   "kind": "room:gallery",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 14,
+   "height": 47,
+   "thing": "silver-otter-gallery-room-c-14f",
+   "holds": "silver-otter"
+  },
+  {
+   "name": "gallery-room-d-14f",
+   "kind": "room:gallery",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 14,
+   "height": 47,
+   "thing": "golden-otter-gallery-room-d-14f",
+   "holds": "golden-otter"
+  },
+  {
+   "name": "gallery-room-e-14f",
+   "kind": "room:gallery",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 14,
+   "height": 47,
+   "thing": "bronze-otter-gallery-room-e-14f",
+   "holds": "bronze-otter"
+  },
+  {
+   "name": "gallery-room-f-14f",
+   "kind": "room:gallery",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 14,
+   "height": 47,
+   "thing": "pearl-otter-gallery-room-f-14f",
+   "holds": "pearl-otter"
+  },
+  {
+   "name": "gallery-room-g-14f",
+   "kind": "room:gallery",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 14,
+   "height": 47,
+   "thing": "coral-otter-gallery-room-g-14f",
+   "holds": "coral-otter"
+  },
+  {
+   "name": "gallery-room-h-14f",
+   "kind": "room:gallery",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 14,
+   "height": 47,
+   "thing": "onyx-otter-gallery-room-h-14f",
+   "holds": "onyx-otter"
+  },
+  {
+   "name": "hall-15f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 15,
+   "height": 50.6,
+   "thing": "floor-15f"
+  },
+  {
+   "name": "kitchen-room-a-15f",
+   "kind": "room:kitchen",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 15,
+   "height": 50.6,
+   "thing": "copper-otter-kitchen-room-a-15f",
+   "holds": "copper-otter"
+  },
+  {
+   "name": "kitchen-room-b-15f",
+   "kind": "room:kitchen",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 15,
+   "height": 50.6,
+   "thing": "emerald-otter-kitchen-room-b-15f",
+   "holds": "emerald-otter"
+  },
+  {
+   "name": "kitchen-room-c-15f",
+   "kind": "room:kitchen",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 15,
+   "height": 50.6,
+   "thing": "ruby-otter-kitchen-room-c-15f",
+   "holds": "ruby-otter"
+  },
+  {
+   "name": "kitchen-room-d-15f",
+   "kind": "room:kitchen",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 15,
+   "height": 50.6,
+   "thing": "sapphire-otter-kitchen-room-d-15f",
+   "holds": "sapphire-otter"
+  },
+  {
+   "name": "kitchen-room-e-15f",
+   "kind": "room:kitchen",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 15,
+   "height": 50.6,
+   "thing": "quartz-otter-kitchen-room-e-15f",
+   "holds": "quartz-otter"
+  },
+  {
+   "name": "kitchen-room-f-15f",
+   "kind": "room:kitchen",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 15,
+   "height": 50.6,
+   "thing": "ebony-otter-kitchen-room-f-15f",
+   "holds": "ebony-otter"
+  },
+  {
+   "name": "kitchen-room-g-15f",
+   "kind": "room:kitchen",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 15,
+   "height": 50.6,
+   "thing": "turquoise-otter-kitchen-room-g-15f",
+   "holds": "turquoise-otter"
+  },
+  {
+   "name": "kitchen-room-h-15f",
+   "kind": "room:kitchen",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 15,
+   "height": 50.6,
+   "thing": "saffron-otter-kitchen-room-h-15f",
+   "holds": "saffron-otter"
+  },
+  {
+   "name": "hall-16f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 16,
+   "height": 54.2,
+   "thing": "floor-16f"
+  },
+  {
+   "name": "observatory-room-a-16f",
+   "kind": "room:observatory",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 16,
+   "height": 54.2,
+   "thing": "jade-swan-observatory-room-a-16f",
+   "holds": "jade-swan"
+  },
+  {
+   "name": "observatory-room-b-16f",
+   "kind": "room:observatory",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 16,
+   "height": 54.2,
+   "thing": "amber-swan-observatory-room-b-16f",
+   "holds": "amber-swan"
+  },
+  {
+   "name": "observatory-room-c-16f",
+   "kind": "room:observatory",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 16,
+   "height": 54.2,
+   "thing": "obsidian-swan-observatory-room-c-16f",
+   "holds": "obsidian-swan"
+  },
+  {
+   "name": "observatory-room-d-16f",
+   "kind": "room:observatory",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 16,
+   "height": 54.2,
+   "thing": "ivory-swan-observatory-room-d-16f",
+   "holds": "ivory-swan"
+  },
+  {
+   "name": "observatory-room-e-16f",
+   "kind": "room:observatory",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 16,
+   "height": 54.2,
+   "thing": "cobalt-swan-observatory-room-e-16f",
+   "holds": "cobalt-swan"
+  },
+  {
+   "name": "observatory-room-f-16f",
+   "kind": "room:observatory",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 16,
+   "height": 54.2,
+   "thing": "crimson-swan-observatory-room-f-16f",
+   "holds": "crimson-swan"
+  },
+  {
+   "name": "observatory-room-g-16f",
+   "kind": "room:observatory",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 16,
+   "height": 54.2,
+   "thing": "silver-swan-observatory-room-g-16f",
+   "holds": "silver-swan"
+  },
+  {
+   "name": "observatory-room-h-16f",
+   "kind": "room:observatory",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 16,
+   "height": 54.2,
+   "thing": "golden-swan-observatory-room-h-16f",
+   "holds": "golden-swan"
+  },
+  {
+   "name": "hall-17f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 17,
+   "height": 57.8,
+   "thing": "floor-17f"
+  },
+  {
+   "name": "music-room-a-17f",
+   "kind": "room:music",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 17,
+   "height": 57.8,
+   "thing": "bronze-swan-music-room-a-17f",
+   "holds": "bronze-swan"
+  },
+  {
+   "name": "music-room-b-17f",
+   "kind": "room:music",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 17,
+   "height": 57.8,
+   "thing": "pearl-swan-music-room-b-17f",
+   "holds": "pearl-swan"
+  },
+  {
+   "name": "music-room-c-17f",
+   "kind": "room:music",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 17,
+   "height": 57.8,
+   "thing": "coral-swan-music-room-c-17f",
+   "holds": "coral-swan"
+  },
+  {
+   "name": "music-room-d-17f",
+   "kind": "room:music",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 17,
+   "height": 57.8,
+   "thing": "onyx-swan-music-room-d-17f",
+   "holds": "onyx-swan"
+  },
+  {
+   "name": "music-room-e-17f",
+   "kind": "room:music",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 17,
+   "height": 57.8,
+   "thing": "copper-swan-music-room-e-17f",
+   "holds": "copper-swan"
+  },
+  {
+   "name": "music-room-f-17f",
+   "kind": "room:music",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 17,
+   "height": 57.8,
+   "thing": "emerald-swan-music-room-f-17f",
+   "holds": "emerald-swan"
+  },
+  {
+   "name": "music-room-g-17f",
+   "kind": "room:music",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 17,
+   "height": 57.8,
+   "thing": "ruby-swan-music-room-g-17f",
+   "holds": "ruby-swan"
+  },
+  {
+   "name": "music-room-h-17f",
+   "kind": "room:music",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 17,
+   "height": 57.8,
+   "thing": "sapphire-swan-music-room-h-17f",
+   "holds": "sapphire-swan"
+  },
+  {
+   "name": "hall-18f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 18,
+   "height": 61.4,
+   "thing": "floor-18f"
+  },
+  {
+   "name": "garden-room-a-18f",
+   "kind": "room:garden",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 18,
+   "height": 61.4,
+   "thing": "quartz-swan-garden-room-a-18f",
+   "holds": "quartz-swan"
+  },
+  {
+   "name": "garden-room-b-18f",
+   "kind": "room:garden",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 18,
+   "height": 61.4,
+   "thing": "ebony-swan-garden-room-b-18f",
+   "holds": "ebony-swan"
+  },
+  {
+   "name": "garden-room-c-18f",
+   "kind": "room:garden",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 18,
+   "height": 61.4,
+   "thing": "turquoise-swan-garden-room-c-18f",
+   "holds": "turquoise-swan"
+  },
+  {
+   "name": "garden-room-d-18f",
+   "kind": "room:garden",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 18,
+   "height": 61.4,
+   "thing": "saffron-swan-garden-room-d-18f",
+   "holds": "saffron-swan"
+  },
+  {
+   "name": "garden-room-e-18f",
+   "kind": "room:garden",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 18,
+   "height": 61.4,
+   "thing": "jade-tortoise-garden-room-e-18f",
+   "holds": "jade-tortoise"
+  },
+  {
+   "name": "garden-room-f-18f",
+   "kind": "room:garden",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 18,
+   "height": 61.4,
+   "thing": "amber-tortoise-garden-room-f-18f",
+   "holds": "amber-tortoise"
+  },
+  {
+   "name": "garden-room-g-18f",
+   "kind": "room:garden",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 18,
+   "height": 61.4,
+   "thing": "obsidian-tortoise-garden-room-g-18f",
+   "holds": "obsidian-tortoise"
+  },
+  {
+   "name": "garden-room-h-18f",
+   "kind": "room:garden",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 18,
+   "height": 61.4,
+   "thing": "ivory-tortoise-garden-room-h-18f",
+   "holds": "ivory-tortoise"
+  },
+  {
+   "name": "hall-19f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 19,
+   "height": 65,
+   "thing": "floor-19f"
+  },
+  {
+   "name": "archive-room-a-19f",
+   "kind": "room:archive",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 19,
+   "height": 65,
+   "thing": "cobalt-tortoise-archive-room-a-19f",
+   "holds": "cobalt-tortoise"
+  },
+  {
+   "name": "archive-room-b-19f",
+   "kind": "room:archive",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 19,
+   "height": 65,
+   "thing": "crimson-tortoise-archive-room-b-19f",
+   "holds": "crimson-tortoise"
+  },
+  {
+   "name": "archive-room-c-19f",
+   "kind": "room:archive",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 19,
+   "height": 65,
+   "thing": "silver-tortoise-archive-room-c-19f",
+   "holds": "silver-tortoise"
+  },
+  {
+   "name": "archive-room-d-19f",
+   "kind": "room:archive",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 19,
+   "height": 65,
+   "thing": "golden-tortoise-archive-room-d-19f",
+   "holds": "golden-tortoise"
+  },
+  {
+   "name": "archive-room-e-19f",
+   "kind": "room:archive",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 19,
+   "height": 65,
+   "thing": "bronze-tortoise-archive-room-e-19f",
+   "holds": "bronze-tortoise"
+  },
+  {
+   "name": "archive-room-f-19f",
+   "kind": "room:archive",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 19,
+   "height": 65,
+   "thing": "pearl-tortoise-archive-room-f-19f",
+   "holds": "pearl-tortoise"
+  },
+  {
+   "name": "archive-room-g-19f",
+   "kind": "room:archive",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 19,
+   "height": 65,
+   "thing": "coral-tortoise-archive-room-g-19f",
+   "holds": "coral-tortoise"
+  },
+  {
+   "name": "archive-room-h-19f",
+   "kind": "room:archive",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 19,
+   "height": 65,
+   "thing": "onyx-tortoise-archive-room-h-19f",
+   "holds": "onyx-tortoise"
+  },
+  {
+   "name": "hall-20f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 20,
+   "height": 68.6,
+   "thing": "floor-20f"
+  },
+  {
+   "name": "tea-room-a-20f",
+   "kind": "room:tea",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 20,
+   "height": 68.6,
+   "thing": "copper-tortoise-tea-room-a-20f",
+   "holds": "copper-tortoise"
+  },
+  {
+   "name": "tea-room-b-20f",
+   "kind": "room:tea",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 20,
+   "height": 68.6,
+   "thing": "emerald-tortoise-tea-room-b-20f",
+   "holds": "emerald-tortoise"
+  },
+  {
+   "name": "tea-room-c-20f",
+   "kind": "room:tea",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 20,
+   "height": 68.6,
+   "thing": "ruby-tortoise-tea-room-c-20f",
+   "holds": "ruby-tortoise"
+  },
+  {
+   "name": "tea-room-d-20f",
+   "kind": "room:tea",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 20,
+   "height": 68.6,
+   "thing": "sapphire-tortoise-tea-room-d-20f",
+   "holds": "sapphire-tortoise"
+  },
+  {
+   "name": "tea-room-e-20f",
+   "kind": "room:tea",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 20,
+   "height": 68.6,
+   "thing": "quartz-tortoise-tea-room-e-20f",
+   "holds": "quartz-tortoise"
+  },
+  {
+   "name": "tea-room-f-20f",
+   "kind": "room:tea",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 20,
+   "height": 68.6,
+   "thing": "ebony-tortoise-tea-room-f-20f",
+   "holds": "ebony-tortoise"
+  },
+  {
+   "name": "tea-room-g-20f",
+   "kind": "room:tea",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 20,
+   "height": 68.6,
+   "thing": "turquoise-tortoise-tea-room-g-20f",
+   "holds": "turquoise-tortoise"
+  },
+  {
+   "name": "tea-room-h-20f",
+   "kind": "room:tea",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 20,
+   "height": 68.6,
+   "thing": "saffron-tortoise-tea-room-h-20f",
+   "holds": "saffron-tortoise"
+  },
+  {
+   "name": "hall-21f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 21,
+   "height": 72.2,
+   "thing": "floor-21f"
+  },
+  {
+   "name": "zen-room-a-21f",
+   "kind": "room:zen",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 21,
+   "height": 72.2,
+   "thing": "jade-lion-zen-room-a-21f",
+   "holds": "jade-lion"
+  },
+  {
+   "name": "zen-room-b-21f",
+   "kind": "room:zen",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 21,
+   "height": 72.2,
+   "thing": "amber-lion-zen-room-b-21f",
+   "holds": "amber-lion"
+  },
+  {
+   "name": "zen-room-c-21f",
+   "kind": "room:zen",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 21,
+   "height": 72.2,
+   "thing": "obsidian-lion-zen-room-c-21f",
+   "holds": "obsidian-lion"
+  },
+  {
+   "name": "zen-room-d-21f",
+   "kind": "room:zen",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 21,
+   "height": 72.2,
+   "thing": "ivory-lion-zen-room-d-21f",
+   "holds": "ivory-lion"
+  },
+  {
+   "name": "zen-room-e-21f",
+   "kind": "room:zen",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 21,
+   "height": 72.2,
+   "thing": "cobalt-lion-zen-room-e-21f",
+   "holds": "cobalt-lion"
+  },
+  {
+   "name": "zen-room-f-21f",
+   "kind": "room:zen",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 21,
+   "height": 72.2,
+   "thing": "crimson-lion-zen-room-f-21f",
+   "holds": "crimson-lion"
+  },
+  {
+   "name": "zen-room-g-21f",
+   "kind": "room:zen",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 21,
+   "height": 72.2,
+   "thing": "silver-lion-zen-room-g-21f",
+   "holds": "silver-lion"
+  },
+  {
+   "name": "zen-room-h-21f",
+   "kind": "room:zen",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 21,
+   "height": 72.2,
+   "thing": "golden-lion-zen-room-h-21f",
+   "holds": "golden-lion"
+  },
+  {
+   "name": "hall-22f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 22,
+   "height": 75.8,
+   "thing": "floor-22f"
+  },
+  {
+   "name": "library-room-a-22f",
+   "kind": "room:library",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 22,
+   "height": 75.8,
+   "thing": "bronze-lion-library-room-a-22f",
+   "holds": "bronze-lion"
+  },
+  {
+   "name": "library-room-b-22f",
+   "kind": "room:library",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 22,
+   "height": 75.8,
+   "thing": "pearl-lion-library-room-b-22f",
+   "holds": "pearl-lion"
+  },
+  {
+   "name": "library-room-c-22f",
+   "kind": "room:library",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 22,
+   "height": 75.8,
+   "thing": "coral-lion-library-room-c-22f",
+   "holds": "coral-lion"
+  },
+  {
+   "name": "library-room-d-22f",
+   "kind": "room:library",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 22,
+   "height": 75.8,
+   "thing": "onyx-lion-library-room-d-22f",
+   "holds": "onyx-lion"
+  },
+  {
+   "name": "library-room-e-22f",
+   "kind": "room:library",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 22,
+   "height": 75.8,
+   "thing": "copper-lion-library-room-e-22f",
+   "holds": "copper-lion"
+  },
+  {
+   "name": "library-room-f-22f",
+   "kind": "room:library",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 22,
+   "height": 75.8,
+   "thing": "emerald-lion-library-room-f-22f",
+   "holds": "emerald-lion"
+  },
+  {
+   "name": "library-room-g-22f",
+   "kind": "room:library",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 22,
+   "height": 75.8,
+   "thing": "ruby-lion-library-room-g-22f",
+   "holds": "ruby-lion"
+  },
+  {
+   "name": "library-room-h-22f",
+   "kind": "room:library",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 22,
+   "height": 75.8,
+   "thing": "sapphire-lion-library-room-h-22f",
+   "holds": "sapphire-lion"
+  },
+  {
+   "name": "hall-23f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 23,
+   "height": 79.4,
+   "thing": "floor-23f"
+  },
+  {
+   "name": "workshop-room-a-23f",
+   "kind": "room:workshop",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 23,
+   "height": 79.4,
+   "thing": "quartz-lion-workshop-room-a-23f",
+   "holds": "quartz-lion"
+  },
+  {
+   "name": "workshop-room-b-23f",
+   "kind": "room:workshop",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 23,
+   "height": 79.4,
+   "thing": "ebony-lion-workshop-room-b-23f",
+   "holds": "ebony-lion"
+  },
+  {
+   "name": "workshop-room-c-23f",
+   "kind": "room:workshop",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 23,
+   "height": 79.4,
+   "thing": "turquoise-lion-workshop-room-c-23f",
+   "holds": "turquoise-lion"
+  },
+  {
+   "name": "workshop-room-d-23f",
+   "kind": "room:workshop",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 23,
+   "height": 79.4,
+   "thing": "saffron-lion-workshop-room-d-23f",
+   "holds": "saffron-lion"
+  },
+  {
+   "name": "workshop-room-e-23f",
+   "kind": "room:workshop",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 23,
+   "height": 79.4,
+   "thing": "jade-falcon-workshop-room-e-23f",
+   "holds": "jade-falcon"
+  },
+  {
+   "name": "workshop-room-f-23f",
+   "kind": "room:workshop",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 23,
+   "height": 79.4,
+   "thing": "amber-falcon-workshop-room-f-23f",
+   "holds": "amber-falcon"
+  },
+  {
+   "name": "workshop-room-g-23f",
+   "kind": "room:workshop",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 23,
+   "height": 79.4,
+   "thing": "obsidian-falcon-workshop-room-g-23f",
+   "holds": "obsidian-falcon"
+  },
+  {
+   "name": "workshop-room-h-23f",
+   "kind": "room:workshop",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 23,
+   "height": 79.4,
+   "thing": "ivory-falcon-workshop-room-h-23f",
+   "holds": "ivory-falcon"
+  },
+  {
+   "name": "hall-24f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 24,
+   "height": 83,
+   "thing": "floor-24f"
+  },
+  {
+   "name": "gallery-room-a-24f",
+   "kind": "room:gallery",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 24,
+   "height": 83,
+   "thing": "cobalt-falcon-gallery-room-a-24f",
+   "holds": "cobalt-falcon"
+  },
+  {
+   "name": "gallery-room-b-24f",
+   "kind": "room:gallery",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 24,
+   "height": 83,
+   "thing": "crimson-falcon-gallery-room-b-24f",
+   "holds": "crimson-falcon"
+  },
+  {
+   "name": "gallery-room-c-24f",
+   "kind": "room:gallery",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 24,
+   "height": 83,
+   "thing": "silver-falcon-gallery-room-c-24f",
+   "holds": "silver-falcon"
+  },
+  {
+   "name": "gallery-room-d-24f",
+   "kind": "room:gallery",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 24,
+   "height": 83,
+   "thing": "golden-falcon-gallery-room-d-24f",
+   "holds": "golden-falcon"
+  },
+  {
+   "name": "gallery-room-e-24f",
+   "kind": "room:gallery",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 24,
+   "height": 83,
+   "thing": "bronze-falcon-gallery-room-e-24f",
+   "holds": "bronze-falcon"
+  },
+  {
+   "name": "gallery-room-f-24f",
+   "kind": "room:gallery",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 24,
+   "height": 83,
+   "thing": "pearl-falcon-gallery-room-f-24f",
+   "holds": "pearl-falcon"
+  },
+  {
+   "name": "gallery-room-g-24f",
+   "kind": "room:gallery",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 24,
+   "height": 83,
+   "thing": "coral-falcon-gallery-room-g-24f",
+   "holds": "coral-falcon"
+  },
+  {
+   "name": "gallery-room-h-24f",
+   "kind": "room:gallery",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 24,
+   "height": 83,
+   "thing": "onyx-falcon-gallery-room-h-24f",
+   "holds": "onyx-falcon"
+  },
+  {
+   "name": "hall-25f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 25,
+   "height": 86.6,
+   "thing": "floor-25f"
+  },
+  {
+   "name": "kitchen-room-a-25f",
+   "kind": "room:kitchen",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 25,
+   "height": 86.6,
+   "thing": "copper-falcon-kitchen-room-a-25f",
+   "holds": "copper-falcon"
+  },
+  {
+   "name": "kitchen-room-b-25f",
+   "kind": "room:kitchen",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 25,
+   "height": 86.6,
+   "thing": "emerald-falcon-kitchen-room-b-25f",
+   "holds": "emerald-falcon"
+  },
+  {
+   "name": "kitchen-room-c-25f",
+   "kind": "room:kitchen",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 25,
+   "height": 86.6,
+   "thing": "ruby-falcon-kitchen-room-c-25f",
+   "holds": "ruby-falcon"
+  },
+  {
+   "name": "kitchen-room-d-25f",
+   "kind": "room:kitchen",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 25,
+   "height": 86.6,
+   "thing": "sapphire-falcon-kitchen-room-d-25f",
+   "holds": "sapphire-falcon"
+  },
+  {
+   "name": "kitchen-room-e-25f",
+   "kind": "room:kitchen",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 25,
+   "height": 86.6,
+   "thing": "quartz-falcon-kitchen-room-e-25f",
+   "holds": "quartz-falcon"
+  },
+  {
+   "name": "kitchen-room-f-25f",
+   "kind": "room:kitchen",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 25,
+   "height": 86.6,
+   "thing": "ebony-falcon-kitchen-room-f-25f",
+   "holds": "ebony-falcon"
+  },
+  {
+   "name": "kitchen-room-g-25f",
+   "kind": "room:kitchen",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 25,
+   "height": 86.6,
+   "thing": "turquoise-falcon-kitchen-room-g-25f",
+   "holds": "turquoise-falcon"
+  },
+  {
+   "name": "kitchen-room-h-25f",
+   "kind": "room:kitchen",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 25,
+   "height": 86.6,
+   "thing": "saffron-falcon-kitchen-room-h-25f",
+   "holds": "saffron-falcon"
+  },
+  {
+   "name": "hall-26f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 26,
+   "height": 90.2,
+   "thing": "floor-26f"
+  },
+  {
+   "name": "observatory-room-a-26f",
+   "kind": "room:observatory",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 26,
+   "height": 90.2,
+   "thing": "jade-seal-observatory-room-a-26f",
+   "holds": "jade-seal"
+  },
+  {
+   "name": "observatory-room-b-26f",
+   "kind": "room:observatory",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 26,
+   "height": 90.2,
+   "thing": "amber-seal-observatory-room-b-26f",
+   "holds": "amber-seal"
+  },
+  {
+   "name": "observatory-room-c-26f",
+   "kind": "room:observatory",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 26,
+   "height": 90.2,
+   "thing": "obsidian-seal-observatory-room-c-26f",
+   "holds": "obsidian-seal"
+  },
+  {
+   "name": "observatory-room-d-26f",
+   "kind": "room:observatory",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 26,
+   "height": 90.2,
+   "thing": "ivory-seal-observatory-room-d-26f",
+   "holds": "ivory-seal"
+  },
+  {
+   "name": "observatory-room-e-26f",
+   "kind": "room:observatory",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 26,
+   "height": 90.2,
+   "thing": "cobalt-seal-observatory-room-e-26f",
+   "holds": "cobalt-seal"
+  },
+  {
+   "name": "observatory-room-f-26f",
+   "kind": "room:observatory",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 26,
+   "height": 90.2,
+   "thing": "crimson-seal-observatory-room-f-26f",
+   "holds": "crimson-seal"
+  },
+  {
+   "name": "observatory-room-g-26f",
+   "kind": "room:observatory",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 26,
+   "height": 90.2,
+   "thing": "silver-seal-observatory-room-g-26f",
+   "holds": "silver-seal"
+  },
+  {
+   "name": "observatory-room-h-26f",
+   "kind": "room:observatory",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 26,
+   "height": 90.2,
+   "thing": "golden-seal-observatory-room-h-26f",
+   "holds": "golden-seal"
+  },
+  {
+   "name": "hall-27f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 27,
+   "height": 93.8,
+   "thing": "floor-27f"
+  },
+  {
+   "name": "music-room-a-27f",
+   "kind": "room:music",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 27,
+   "height": 93.8,
+   "thing": "bronze-seal-music-room-a-27f",
+   "holds": "bronze-seal"
+  },
+  {
+   "name": "music-room-b-27f",
+   "kind": "room:music",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 27,
+   "height": 93.8,
+   "thing": "pearl-seal-music-room-b-27f",
+   "holds": "pearl-seal"
+  },
+  {
+   "name": "music-room-c-27f",
+   "kind": "room:music",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 27,
+   "height": 93.8,
+   "thing": "coral-seal-music-room-c-27f",
+   "holds": "coral-seal"
+  },
+  {
+   "name": "music-room-d-27f",
+   "kind": "room:music",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 27,
+   "height": 93.8,
+   "thing": "onyx-seal-music-room-d-27f",
+   "holds": "onyx-seal"
+  },
+  {
+   "name": "music-room-e-27f",
+   "kind": "room:music",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 27,
+   "height": 93.8,
+   "thing": "copper-seal-music-room-e-27f",
+   "holds": "copper-seal"
+  },
+  {
+   "name": "music-room-f-27f",
+   "kind": "room:music",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 27,
+   "height": 93.8,
+   "thing": "emerald-seal-music-room-f-27f",
+   "holds": "emerald-seal"
+  },
+  {
+   "name": "music-room-g-27f",
+   "kind": "room:music",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 27,
+   "height": 93.8,
+   "thing": "ruby-seal-music-room-g-27f",
+   "holds": "ruby-seal"
+  },
+  {
+   "name": "music-room-h-27f",
+   "kind": "room:music",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 27,
+   "height": 93.8,
+   "thing": "sapphire-seal-music-room-h-27f",
+   "holds": "sapphire-seal"
+  },
+  {
+   "name": "hall-28f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 28,
+   "height": 97.4,
+   "thing": "floor-28f"
+  },
+  {
+   "name": "garden-room-a-28f",
+   "kind": "room:garden",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 28,
+   "height": 97.4,
+   "thing": "quartz-seal-garden-room-a-28f",
+   "holds": "quartz-seal"
+  },
+  {
+   "name": "garden-room-b-28f",
+   "kind": "room:garden",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 28,
+   "height": 97.4,
+   "thing": "ebony-seal-garden-room-b-28f",
+   "holds": "ebony-seal"
+  },
+  {
+   "name": "garden-room-c-28f",
+   "kind": "room:garden",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 28,
+   "height": 97.4,
+   "thing": "turquoise-seal-garden-room-c-28f",
+   "holds": "turquoise-seal"
+  },
+  {
+   "name": "garden-room-d-28f",
+   "kind": "room:garden",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 28,
+   "height": 97.4,
+   "thing": "saffron-seal-garden-room-d-28f",
+   "holds": "saffron-seal"
+  },
+  {
+   "name": "garden-room-e-28f",
+   "kind": "room:garden",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 28,
+   "height": 97.4,
+   "thing": "jade-owl-garden-room-e-28f",
+   "holds": "jade-owl"
+  },
+  {
+   "name": "garden-room-f-28f",
+   "kind": "room:garden",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 28,
+   "height": 97.4,
+   "thing": "amber-owl-garden-room-f-28f",
+   "holds": "amber-owl"
+  },
+  {
+   "name": "garden-room-g-28f",
+   "kind": "room:garden",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 28,
+   "height": 97.4,
+   "thing": "obsidian-owl-garden-room-g-28f",
+   "holds": "obsidian-owl"
+  },
+  {
+   "name": "garden-room-h-28f",
+   "kind": "room:garden",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 28,
+   "height": 97.4,
+   "thing": "ivory-owl-garden-room-h-28f",
+   "holds": "ivory-owl"
+  },
+  {
+   "name": "hall-29f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 29,
+   "height": 101,
+   "thing": "floor-29f"
+  },
+  {
+   "name": "archive-room-a-29f",
+   "kind": "room:archive",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 29,
+   "height": 101,
+   "thing": "cobalt-owl-archive-room-a-29f",
+   "holds": "cobalt-owl"
+  },
+  {
+   "name": "archive-room-b-29f",
+   "kind": "room:archive",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 29,
+   "height": 101,
+   "thing": "crimson-owl-archive-room-b-29f",
+   "holds": "crimson-owl"
+  },
+  {
+   "name": "archive-room-c-29f",
+   "kind": "room:archive",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 29,
+   "height": 101,
+   "thing": "silver-owl-archive-room-c-29f",
+   "holds": "silver-owl"
+  },
+  {
+   "name": "archive-room-d-29f",
+   "kind": "room:archive",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 29,
+   "height": 101,
+   "thing": "golden-owl-archive-room-d-29f",
+   "holds": "golden-owl"
+  },
+  {
+   "name": "archive-room-e-29f",
+   "kind": "room:archive",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 29,
+   "height": 101,
+   "thing": "bronze-owl-archive-room-e-29f",
+   "holds": "bronze-owl"
+  },
+  {
+   "name": "archive-room-f-29f",
+   "kind": "room:archive",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 29,
+   "height": 101,
+   "thing": "pearl-owl-archive-room-f-29f",
+   "holds": "pearl-owl"
+  },
+  {
+   "name": "archive-room-g-29f",
+   "kind": "room:archive",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 29,
+   "height": 101,
+   "thing": "coral-owl-archive-room-g-29f",
+   "holds": "coral-owl"
+  },
+  {
+   "name": "archive-room-h-29f",
+   "kind": "room:archive",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 29,
+   "height": 101,
+   "thing": "onyx-owl-archive-room-h-29f",
+   "holds": "onyx-owl"
+  },
+  {
+   "name": "hall-30f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 30,
+   "height": 104.6,
+   "thing": "floor-30f"
+  },
+  {
+   "name": "tea-room-a-30f",
+   "kind": "room:tea",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 30,
+   "height": 104.6,
+   "thing": "copper-owl-tea-room-a-30f",
+   "holds": "copper-owl"
+  },
+  {
+   "name": "tea-room-b-30f",
+   "kind": "room:tea",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 30,
+   "height": 104.6,
+   "thing": "emerald-owl-tea-room-b-30f",
+   "holds": "emerald-owl"
+  },
+  {
+   "name": "tea-room-c-30f",
+   "kind": "room:tea",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 30,
+   "height": 104.6,
+   "thing": "ruby-owl-tea-room-c-30f",
+   "holds": "ruby-owl"
+  },
+  {
+   "name": "tea-room-d-30f",
+   "kind": "room:tea",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 30,
+   "height": 104.6,
+   "thing": "sapphire-owl-tea-room-d-30f",
+   "holds": "sapphire-owl"
+  },
+  {
+   "name": "tea-room-e-30f",
+   "kind": "room:tea",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 30,
+   "height": 104.6,
+   "thing": "quartz-owl-tea-room-e-30f",
+   "holds": "quartz-owl"
+  },
+  {
+   "name": "tea-room-f-30f",
+   "kind": "room:tea",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 30,
+   "height": 104.6,
+   "thing": "ebony-owl-tea-room-f-30f",
+   "holds": "ebony-owl"
+  },
+  {
+   "name": "tea-room-g-30f",
+   "kind": "room:tea",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 30,
+   "height": 104.6,
+   "thing": "turquoise-owl-tea-room-g-30f",
+   "holds": "turquoise-owl"
+  },
+  {
+   "name": "tea-room-h-30f",
+   "kind": "room:tea",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 30,
+   "height": 104.6,
+   "thing": "saffron-owl-tea-room-h-30f",
+   "holds": "saffron-owl"
+  },
+  {
+   "name": "hall-31f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 31,
+   "height": 108.2,
+   "thing": "floor-31f"
+  },
+  {
+   "name": "zen-room-a-31f",
+   "kind": "room:zen",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 31,
+   "height": 108.2,
+   "thing": "jade-lynx-zen-room-a-31f",
+   "holds": "jade-lynx"
+  },
+  {
+   "name": "zen-room-b-31f",
+   "kind": "room:zen",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 31,
+   "height": 108.2,
+   "thing": "amber-lynx-zen-room-b-31f",
+   "holds": "amber-lynx"
+  },
+  {
+   "name": "zen-room-c-31f",
+   "kind": "room:zen",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 31,
+   "height": 108.2,
+   "thing": "obsidian-lynx-zen-room-c-31f",
+   "holds": "obsidian-lynx"
+  },
+  {
+   "name": "zen-room-d-31f",
+   "kind": "room:zen",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 31,
+   "height": 108.2,
+   "thing": "ivory-lynx-zen-room-d-31f",
+   "holds": "ivory-lynx"
+  },
+  {
+   "name": "zen-room-e-31f",
+   "kind": "room:zen",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 31,
+   "height": 108.2,
+   "thing": "cobalt-lynx-zen-room-e-31f",
+   "holds": "cobalt-lynx"
+  },
+  {
+   "name": "zen-room-f-31f",
+   "kind": "room:zen",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 31,
+   "height": 108.2,
+   "thing": "crimson-lynx-zen-room-f-31f",
+   "holds": "crimson-lynx"
+  },
+  {
+   "name": "zen-room-g-31f",
+   "kind": "room:zen",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 31,
+   "height": 108.2,
+   "thing": "silver-lynx-zen-room-g-31f",
+   "holds": "silver-lynx"
+  },
+  {
+   "name": "zen-room-h-31f",
+   "kind": "room:zen",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 31,
+   "height": 108.2,
+   "thing": "golden-lynx-zen-room-h-31f",
+   "holds": "golden-lynx"
+  },
+  {
+   "name": "hall-32f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 32,
+   "height": 111.8,
+   "thing": "floor-32f"
+  },
+  {
+   "name": "library-room-a-32f",
+   "kind": "room:library",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 32,
+   "height": 111.8,
+   "thing": "bronze-lynx-library-room-a-32f",
+   "holds": "bronze-lynx"
+  },
+  {
+   "name": "library-room-b-32f",
+   "kind": "room:library",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 32,
+   "height": 111.8,
+   "thing": "pearl-lynx-library-room-b-32f",
+   "holds": "pearl-lynx"
+  },
+  {
+   "name": "library-room-c-32f",
+   "kind": "room:library",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 32,
+   "height": 111.8,
+   "thing": "coral-lynx-library-room-c-32f",
+   "holds": "coral-lynx"
+  },
+  {
+   "name": "library-room-d-32f",
+   "kind": "room:library",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 32,
+   "height": 111.8,
+   "thing": "onyx-lynx-library-room-d-32f",
+   "holds": "onyx-lynx"
+  },
+  {
+   "name": "library-room-e-32f",
+   "kind": "room:library",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 32,
+   "height": 111.8,
+   "thing": "copper-lynx-library-room-e-32f",
+   "holds": "copper-lynx"
+  },
+  {
+   "name": "library-room-f-32f",
+   "kind": "room:library",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 32,
+   "height": 111.8,
+   "thing": "emerald-lynx-library-room-f-32f",
+   "holds": "emerald-lynx"
+  },
+  {
+   "name": "library-room-g-32f",
+   "kind": "room:library",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 32,
+   "height": 111.8,
+   "thing": "ruby-lynx-library-room-g-32f",
+   "holds": "ruby-lynx"
+  },
+  {
+   "name": "library-room-h-32f",
+   "kind": "room:library",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 32,
+   "height": 111.8,
+   "thing": "sapphire-lynx-library-room-h-32f",
+   "holds": "sapphire-lynx"
+  },
+  {
+   "name": "hall-33f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 33,
+   "height": 115.4,
+   "thing": "floor-33f"
+  },
+  {
+   "name": "workshop-room-a-33f",
+   "kind": "room:workshop",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 33,
+   "height": 115.4,
+   "thing": "quartz-lynx-workshop-room-a-33f",
+   "holds": "quartz-lynx"
+  },
+  {
+   "name": "workshop-room-b-33f",
+   "kind": "room:workshop",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 33,
+   "height": 115.4,
+   "thing": "ebony-lynx-workshop-room-b-33f",
+   "holds": "ebony-lynx"
+  },
+  {
+   "name": "workshop-room-c-33f",
+   "kind": "room:workshop",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 33,
+   "height": 115.4,
+   "thing": "turquoise-lynx-workshop-room-c-33f",
+   "holds": "turquoise-lynx"
+  },
+  {
+   "name": "workshop-room-d-33f",
+   "kind": "room:workshop",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 33,
+   "height": 115.4,
+   "thing": "saffron-lynx-workshop-room-d-33f",
+   "holds": "saffron-lynx"
+  },
+  {
+   "name": "workshop-room-e-33f",
+   "kind": "room:workshop",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 33,
+   "height": 115.4,
+   "thing": "jade-boar-workshop-room-e-33f",
+   "holds": "jade-boar"
+  },
+  {
+   "name": "workshop-room-f-33f",
+   "kind": "room:workshop",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 33,
+   "height": 115.4,
+   "thing": "amber-boar-workshop-room-f-33f",
+   "holds": "amber-boar"
+  },
+  {
+   "name": "workshop-room-g-33f",
+   "kind": "room:workshop",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 33,
+   "height": 115.4,
+   "thing": "obsidian-boar-workshop-room-g-33f",
+   "holds": "obsidian-boar"
+  },
+  {
+   "name": "workshop-room-h-33f",
+   "kind": "room:workshop",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 33,
+   "height": 115.4,
+   "thing": "ivory-boar-workshop-room-h-33f",
+   "holds": "ivory-boar"
+  },
+  {
+   "name": "hall-34f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 34,
+   "height": 119,
+   "thing": "floor-34f"
+  },
+  {
+   "name": "gallery-room-a-34f",
+   "kind": "room:gallery",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 34,
+   "height": 119,
+   "thing": "cobalt-boar-gallery-room-a-34f",
+   "holds": "cobalt-boar"
+  },
+  {
+   "name": "gallery-room-b-34f",
+   "kind": "room:gallery",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 34,
+   "height": 119,
+   "thing": "crimson-boar-gallery-room-b-34f",
+   "holds": "crimson-boar"
+  },
+  {
+   "name": "gallery-room-c-34f",
+   "kind": "room:gallery",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 34,
+   "height": 119,
+   "thing": "silver-boar-gallery-room-c-34f",
+   "holds": "silver-boar"
+  },
+  {
+   "name": "gallery-room-d-34f",
+   "kind": "room:gallery",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 34,
+   "height": 119,
+   "thing": "golden-boar-gallery-room-d-34f",
+   "holds": "golden-boar"
+  },
+  {
+   "name": "gallery-room-e-34f",
+   "kind": "room:gallery",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 34,
+   "height": 119,
+   "thing": "bronze-boar-gallery-room-e-34f",
+   "holds": "bronze-boar"
+  },
+  {
+   "name": "gallery-room-f-34f",
+   "kind": "room:gallery",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 34,
+   "height": 119,
+   "thing": "pearl-boar-gallery-room-f-34f",
+   "holds": "pearl-boar"
+  },
+  {
+   "name": "gallery-room-g-34f",
+   "kind": "room:gallery",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 34,
+   "height": 119,
+   "thing": "coral-boar-gallery-room-g-34f",
+   "holds": "coral-boar"
+  },
+  {
+   "name": "gallery-room-h-34f",
+   "kind": "room:gallery",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 34,
+   "height": 119,
+   "thing": "onyx-boar-gallery-room-h-34f",
+   "holds": "onyx-boar"
+  },
+  {
+   "name": "hall-35f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 35,
+   "height": 122.6,
+   "thing": "floor-35f"
+  },
+  {
+   "name": "kitchen-room-a-35f",
+   "kind": "room:kitchen",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 35,
+   "height": 122.6,
+   "thing": "copper-boar-kitchen-room-a-35f",
+   "holds": "copper-boar"
+  },
+  {
+   "name": "kitchen-room-b-35f",
+   "kind": "room:kitchen",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 35,
+   "height": 122.6,
+   "thing": "emerald-boar-kitchen-room-b-35f",
+   "holds": "emerald-boar"
+  },
+  {
+   "name": "kitchen-room-c-35f",
+   "kind": "room:kitchen",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 35,
+   "height": 122.6,
+   "thing": "ruby-boar-kitchen-room-c-35f",
+   "holds": "ruby-boar"
+  },
+  {
+   "name": "kitchen-room-d-35f",
+   "kind": "room:kitchen",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 35,
+   "height": 122.6,
+   "thing": "sapphire-boar-kitchen-room-d-35f",
+   "holds": "sapphire-boar"
+  },
+  {
+   "name": "kitchen-room-e-35f",
+   "kind": "room:kitchen",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 35,
+   "height": 122.6,
+   "thing": "quartz-boar-kitchen-room-e-35f",
+   "holds": "quartz-boar"
+  },
+  {
+   "name": "kitchen-room-f-35f",
+   "kind": "room:kitchen",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 35,
+   "height": 122.6,
+   "thing": "ebony-boar-kitchen-room-f-35f",
+   "holds": "ebony-boar"
+  },
+  {
+   "name": "kitchen-room-g-35f",
+   "kind": "room:kitchen",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 35,
+   "height": 122.6,
+   "thing": "turquoise-boar-kitchen-room-g-35f",
+   "holds": "turquoise-boar"
+  },
+  {
+   "name": "kitchen-room-h-35f",
+   "kind": "room:kitchen",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 35,
+   "height": 122.6,
+   "thing": "saffron-boar-kitchen-room-h-35f",
+   "holds": "saffron-boar"
+  },
+  {
+   "name": "hall-36f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 36,
+   "height": 126.2,
+   "thing": "floor-36f"
+  },
+  {
+   "name": "observatory-room-a-36f",
+   "kind": "room:observatory",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 36,
+   "height": 126.2,
+   "thing": "jade-fox-observatory-room-a-36f",
+   "holds": "jade-fox"
+  },
+  {
+   "name": "observatory-room-b-36f",
+   "kind": "room:observatory",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 36,
+   "height": 126.2,
+   "thing": "amber-fox-observatory-room-b-36f",
+   "holds": "amber-fox"
+  },
+  {
+   "name": "observatory-room-c-36f",
+   "kind": "room:observatory",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 36,
+   "height": 126.2,
+   "thing": "obsidian-fox-observatory-room-c-36f",
+   "holds": "obsidian-fox"
+  },
+  {
+   "name": "observatory-room-d-36f",
+   "kind": "room:observatory",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 36,
+   "height": 126.2,
+   "thing": "ivory-fox-observatory-room-d-36f",
+   "holds": "ivory-fox"
+  },
+  {
+   "name": "observatory-room-e-36f",
+   "kind": "room:observatory",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 36,
+   "height": 126.2,
+   "thing": "cobalt-fox-observatory-room-e-36f",
+   "holds": "cobalt-fox"
+  },
+  {
+   "name": "observatory-room-f-36f",
+   "kind": "room:observatory",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 36,
+   "height": 126.2,
+   "thing": "crimson-fox-observatory-room-f-36f",
+   "holds": "crimson-fox"
+  },
+  {
+   "name": "observatory-room-g-36f",
+   "kind": "room:observatory",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 36,
+   "height": 126.2,
+   "thing": "silver-fox-observatory-room-g-36f",
+   "holds": "silver-fox"
+  },
+  {
+   "name": "observatory-room-h-36f",
+   "kind": "room:observatory",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 36,
+   "height": 126.2,
+   "thing": "golden-fox-observatory-room-h-36f",
+   "holds": "golden-fox"
+  },
+  {
+   "name": "hall-37f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 37,
+   "height": 129.8,
+   "thing": "floor-37f"
+  },
+  {
+   "name": "music-room-a-37f",
+   "kind": "room:music",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 37,
+   "height": 129.8,
+   "thing": "bronze-fox-music-room-a-37f",
+   "holds": "bronze-fox"
+  },
+  {
+   "name": "music-room-b-37f",
+   "kind": "room:music",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 37,
+   "height": 129.8,
+   "thing": "pearl-fox-music-room-b-37f",
+   "holds": "pearl-fox"
+  },
+  {
+   "name": "music-room-c-37f",
+   "kind": "room:music",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 37,
+   "height": 129.8,
+   "thing": "coral-fox-music-room-c-37f",
+   "holds": "coral-fox"
+  },
+  {
+   "name": "music-room-d-37f",
+   "kind": "room:music",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 37,
+   "height": 129.8,
+   "thing": "onyx-fox-music-room-d-37f",
+   "holds": "onyx-fox"
+  },
+  {
+   "name": "music-room-e-37f",
+   "kind": "room:music",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 37,
+   "height": 129.8,
+   "thing": "copper-fox-music-room-e-37f",
+   "holds": "copper-fox"
+  },
+  {
+   "name": "music-room-f-37f",
+   "kind": "room:music",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 37,
+   "height": 129.8,
+   "thing": "emerald-fox-music-room-f-37f",
+   "holds": "emerald-fox"
+  },
+  {
+   "name": "music-room-g-37f",
+   "kind": "room:music",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 37,
+   "height": 129.8,
+   "thing": "ruby-fox-music-room-g-37f",
+   "holds": "ruby-fox"
+  },
+  {
+   "name": "music-room-h-37f",
+   "kind": "room:music",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 37,
+   "height": 129.8,
+   "thing": "sapphire-fox-music-room-h-37f",
+   "holds": "sapphire-fox"
+  },
+  {
+   "name": "hall-38f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 38,
+   "height": 133.4,
+   "thing": "floor-38f"
+  },
+  {
+   "name": "garden-room-a-38f",
+   "kind": "room:garden",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 38,
+   "height": 133.4,
+   "thing": "quartz-fox-garden-room-a-38f",
+   "holds": "quartz-fox"
+  },
+  {
+   "name": "garden-room-b-38f",
+   "kind": "room:garden",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 38,
+   "height": 133.4,
+   "thing": "ebony-fox-garden-room-b-38f",
+   "holds": "ebony-fox"
+  },
+  {
+   "name": "garden-room-c-38f",
+   "kind": "room:garden",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 38,
+   "height": 133.4,
+   "thing": "turquoise-fox-garden-room-c-38f",
+   "holds": "turquoise-fox"
+  },
+  {
+   "name": "garden-room-d-38f",
+   "kind": "room:garden",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 38,
+   "height": 133.4,
+   "thing": "saffron-fox-garden-room-d-38f",
+   "holds": "saffron-fox"
+  },
+  {
+   "name": "garden-room-e-38f",
+   "kind": "room:garden",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 38,
+   "height": 133.4,
+   "thing": "jade-moth-garden-room-e-38f",
+   "holds": "jade-moth"
+  },
+  {
+   "name": "garden-room-f-38f",
+   "kind": "room:garden",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 38,
+   "height": 133.4,
+   "thing": "amber-moth-garden-room-f-38f",
+   "holds": "amber-moth"
+  },
+  {
+   "name": "garden-room-g-38f",
+   "kind": "room:garden",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 38,
+   "height": 133.4,
+   "thing": "obsidian-moth-garden-room-g-38f",
+   "holds": "obsidian-moth"
+  },
+  {
+   "name": "garden-room-h-38f",
+   "kind": "room:garden",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 38,
+   "height": 133.4,
+   "thing": "ivory-moth-garden-room-h-38f",
+   "holds": "ivory-moth"
+  },
+  {
+   "name": "hall-39f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 39,
+   "height": 137,
+   "thing": "floor-39f"
+  },
+  {
+   "name": "archive-room-a-39f",
+   "kind": "room:archive",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 39,
+   "height": 137,
+   "thing": "cobalt-moth-archive-room-a-39f",
+   "holds": "cobalt-moth"
+  },
+  {
+   "name": "archive-room-b-39f",
+   "kind": "room:archive",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 39,
+   "height": 137,
+   "thing": "crimson-moth-archive-room-b-39f",
+   "holds": "crimson-moth"
+  },
+  {
+   "name": "archive-room-c-39f",
+   "kind": "room:archive",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 39,
+   "height": 137,
+   "thing": "silver-moth-archive-room-c-39f",
+   "holds": "silver-moth"
+  },
+  {
+   "name": "archive-room-d-39f",
+   "kind": "room:archive",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 39,
+   "height": 137,
+   "thing": "golden-moth-archive-room-d-39f",
+   "holds": "golden-moth"
+  },
+  {
+   "name": "archive-room-e-39f",
+   "kind": "room:archive",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 39,
+   "height": 137,
+   "thing": "bronze-moth-archive-room-e-39f",
+   "holds": "bronze-moth"
+  },
+  {
+   "name": "archive-room-f-39f",
+   "kind": "room:archive",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 39,
+   "height": 137,
+   "thing": "pearl-moth-archive-room-f-39f",
+   "holds": "pearl-moth"
+  },
+  {
+   "name": "archive-room-g-39f",
+   "kind": "room:archive",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 39,
+   "height": 137,
+   "thing": "coral-moth-archive-room-g-39f",
+   "holds": "coral-moth"
+  },
+  {
+   "name": "archive-room-h-39f",
+   "kind": "room:archive",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 39,
+   "height": 137,
+   "thing": "onyx-moth-archive-room-h-39f",
+   "holds": "onyx-moth"
+  },
+  {
+   "name": "hall-40f",
+   "kind": "hall",
+   "at": [
+    10,
+    0
+   ],
+   "floor": 40,
+   "height": 140.6,
+   "thing": "floor-40f"
+  },
+  {
+   "name": "tea-room-a-40f",
+   "kind": "room:tea",
+   "at": [
+    -12,
+    -8
+   ],
+   "floor": 40,
+   "height": 140.6,
+   "thing": "copper-moth-tea-room-a-40f",
+   "holds": "copper-moth"
+  },
+  {
+   "name": "tea-room-b-40f",
+   "kind": "room:tea",
+   "at": [
+    -4,
+    -8
+   ],
+   "floor": 40,
+   "height": 140.6,
+   "thing": "emerald-moth-tea-room-b-40f",
+   "holds": "emerald-moth"
+  },
+  {
+   "name": "tea-room-c-40f",
+   "kind": "room:tea",
+   "at": [
+    4,
+    -8
+   ],
+   "floor": 40,
+   "height": 140.6,
+   "thing": "ruby-moth-tea-room-c-40f",
+   "holds": "ruby-moth"
+  },
+  {
+   "name": "tea-room-d-40f",
+   "kind": "room:tea",
+   "at": [
+    12,
+    -8
+   ],
+   "floor": 40,
+   "height": 140.6,
+   "thing": "sapphire-moth-tea-room-d-40f",
+   "holds": "sapphire-moth"
+  },
+  {
+   "name": "tea-room-e-40f",
+   "kind": "room:tea",
+   "at": [
+    -12,
+    8
+   ],
+   "floor": 40,
+   "height": 140.6,
+   "thing": "quartz-moth-tea-room-e-40f",
+   "holds": "quartz-moth"
+  },
+  {
+   "name": "tea-room-f-40f",
+   "kind": "room:tea",
+   "at": [
+    -4,
+    8
+   ],
+   "floor": 40,
+   "height": 140.6,
+   "thing": "ebony-moth-tea-room-f-40f",
+   "holds": "ebony-moth"
+  },
+  {
+   "name": "tea-room-g-40f",
+   "kind": "room:tea",
+   "at": [
+    4,
+    8
+   ],
+   "floor": 40,
+   "height": 140.6,
+   "thing": "turquoise-moth-tea-room-g-40f",
+   "holds": "turquoise-moth"
+  },
+  {
+   "name": "tea-room-h-40f",
+   "kind": "room:tea",
+   "at": [
+    12,
+    8
+   ],
+   "floor": 40,
+   "height": 140.6,
+   "thing": "saffron-moth-tea-room-h-40f",
+   "holds": "saffron-moth"
+  }
+ ]
+}
